@@ -1,0 +1,1243 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Into English S5 Revision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: study binder — sticky tab strip, one reading column, exercise cards marked with a highlighter */
+:root{
+  --paper:#f5f7fb; --card:#ffffff; --ink:#15203b; --muted:#5a6479; --line:#d8deea;
+  --accent:#2742b0; --accent-ink:#ffffff; --mark:#ffe24a; --mark-soft:#fff3a8;
+  --good:#1d7f47; --good-bg:#e3f4ea; --bad:#b9312a; --bad-bg:#fbe7e5;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f1526; --card:#182139; --ink:#e7ebf5; --muted:#9ca6bf; --line:#2b3655;
+  --accent:#93a6ff; --accent-ink:#0f1526; --mark:#e9c93a; --mark-soft:#4a4320;
+  --good:#6fd39a; --good-bg:#17382a; --bad:#ff8a80; --bad-bg:#3d1f22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f1526; --card:#182139; --ink:#e7ebf5; --muted:#9ca6bf; --line:#2b3655;
+  --accent:#93a6ff; --accent-ink:#0f1526; --mark:#e9c93a; --mark-soft:#4a4320;
+  --good:#6fd39a; --good-bg:#17382a; --bad:#ff8a80; --bad-bg:#3d1f22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-direction:column;gap:8px;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand a{font:800 1.2rem/1 var(--display);color:var(--ink);text-decoration:none}
+.brand span{font:500 .72rem var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;font:500 .8rem var(--mono);text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.tabs a:hover{border-color:var(--accent)}
+main{padding-block:24px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-lg{display:flex;flex-direction:column;gap:32px}
+.eyebrow{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:62ch}
+mark,.hl{background:linear-gradient(transparent 55%,var(--mark-soft) 55%);color:inherit;padding:0 2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel h3+*{margin-top:8px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.unitcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.unitcard:hover{border-color:var(--accent)}
+.unitcard .num{font:500 .75rem var(--mono);color:var(--accent)}
+.unitcard .gram{font-size:.88rem;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good);width:0}
+.meter-label{font:500 .72rem var(--mono);color:var(--muted)}
+.cta-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cta{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:10px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cta strong{font:700 1.1rem var(--display)}
+.cta small{color:var(--muted)}
+.cta.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cta.primary small{color:inherit;opacity:.85}
+.subtabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.subtabs button{font:700 .92rem var(--body);background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:8px 10px;cursor:pointer}
+.subtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--mark)}
+button,.btn{font:700 .9rem var(--body);cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rule{border-left:4px solid var(--mark);padding:2px 0 2px 14px}
+.rule p+p,.rule ul{margin-top:6px}
+ul.tight{margin:6px 0 0;padding-left:1.2em}
+ul.tight li+li{margin-top:2px}
+.ex{color:var(--muted);font-style:italic}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.bad-line{color:var(--bad);text-decoration:line-through}
+.good-line{color:var(--good);font-weight:700}
+/* flashcards */
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.flash{min-height:108px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px;border-radius:10px;font-weight:400}
+.flash .w{font:700 1.08rem var(--display)}
+.flash .d{font-size:.9rem;color:var(--muted)}
+.flash .hint{font:500 .68rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.flash.open{border-color:var(--accent);background:var(--mark-soft)}
+.flash.open .d{color:var(--ink)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* quiz */
+.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:calc(env(safe-area-inset-top,0px) + 98px);z-index:3;background:var(--paper);padding-block:8px}
+.score b{font:800 1.6rem var(--display);font-variant-numeric:tabular-nums}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.q .qn{font:500 .72rem var(--mono);color:var(--muted)}
+.q .qt{font-size:1.02rem}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{text-align:left;font-weight:400}
+.opts button.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opts button.right{background:var(--good-bg);border-color:var(--good);color:var(--ink)}
+.opts button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--ink)}
+.gaprow{display:flex;gap:8px;flex-wrap:wrap}
+.gaprow input{flex:1 1 200px;min-width:0;font:400 1rem var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.gaprow input.right{border-color:var(--good);background:var(--good-bg)}
+.gaprow input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.fb{font-size:.92rem;border-radius:8px;padding:8px 10px}
+.fb.ok{background:var(--good-bg)} .fb.no{background:var(--bad-bg)}
+.fb strong{display:block}
+.tag{display:inline-block;font:500 .66rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+/* letter */
+.letter{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px;font-size:.95rem;display:flex;flex-direction:column;gap:14px;max-width:62ch}
+.letter .part{position:relative}
+.letter .lab{font:500 .66rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);display:block}
+.letter p{white-space:pre-line}
+details.model{background:var(--card);border:1px solid var(--line);border-radius:10px}
+details.model summary{cursor:pointer;padding:14px 16px;font:700 1rem var(--display);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.model summary::after{content:"+";font-family:var(--mono);color:var(--accent)}
+details.model[open] summary::after{content:"−"}
+details.model .inner{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.modeltext p{white-space:pre-line;max-width:65ch}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.two>*{min-width:0}
+.result{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.result .big{font:800 3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.btn{text-decoration:none;display:inline-block}
+.fillq input{font:400 .95rem var(--body);width:9.5em;max-width:100%;padding:2px 8px;margin:2px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.fillq input.right{border-color:var(--good);background:var(--good-bg)}
+.fillq input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.wslist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.wsbtn{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-weight:400;padding:14px}
+.wsbtn strong{font:700 1.02rem/1.25 var(--display)}
+.wsbtn:hover{border-color:var(--accent)}
+select{font:400 .95rem var(--body);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+textarea#wc-text{width:100%;min-height:260px;font:400 1rem/1.6 var(--body);padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+.issue{border-left:4px solid var(--bad);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:2px}
+.issue.chk{border-left-color:var(--mark)}
+.issue.tip{border-left-color:var(--accent)}
+.issue.okk{border-left-color:var(--good)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font:500 .75rem var(--mono);color:var(--muted)}
+.stats b{font:800 1.4rem/1.1 var(--display);color:var(--ink);display:block;font-variant-numeric:tabular-nums}
+@media (min-width:700px){.cta.primary{grid-column:span 2}}
+.reading p{max-width:68ch;line-height:1.7}
+.reading p+p{margin-top:10px}
+.pn{display:inline-block;min-width:1.6em;font:500 .72rem var(--mono);color:var(--accent);vertical-align:1px}
+.ropt{display:flex;gap:8px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+.ropt input,.q .toolbar input{accent-color:var(--accent)}
+.q .toolbar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+textarea.ans{width:100%;font:400 1rem/1.5 var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+textarea.big-ans{min-height:280px}
+.timer{font:800 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.timer.late{color:var(--bad)}
+.cta-row{grid-template-columns:1fr}
+@media (min-width:700px){.cta-row{grid-template-columns:1fr 1fr}}
+footer{color:var(--muted);font-size:.85rem;padding-block:24px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.flash{transition:background .15s,border-color .15s}}
+@media (max-width:520px){.score{top:calc(env(safe-area-inset-top,0px) + 92px)}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><a href="#home">Into English · S5</a><span>FSBM · Final exam revision</span></div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="wrap"><footer>Built from your course material: the S5 polycopiés by Pr. Arharbi and Pr. El Imadi &amp; Pr. Khatib, the formal letter guide, and your professor's worksheets and slides. Your scores and mistakes are saved in this browser only.</footer></div>
+
+<script>
+/* ---------- helpers ---------- */
+const mc=(q,o,a,why)=>({t:"mc",q,o,a,why});
+const gap=(q,a,why)=>({t:"gap",q,a:Array.isArray(a)?a:[a],why});
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+/* ---------- course data ---------- */
+const UNITS=[
+{n:1,title:"Introducing Yourself and University",grammarName:"Adverbs of frequency",
+reading:[
+ {src:"Pr. El Imadi",title:"My First Day at University",gist:"Salma, 18, comes from Mohammedia and studies at FSBM in Casablanca. She was nervous on her first day, got lost on the big campus and was helped by Youssef, a student in her group.",keys:["She comes from <b>Mohammedia</b>, not Casablanca.","Youssef is a student in her group (not her brother).","The bus usually takes forty minutes."]},
+ {src:"Pr. Arharbi",title:"The First Day at University",gist:"Salma, a fifth-semester chemistry student, sees the first day as a transition to independent higher education. She values time management, participation and building a professional network.",keys:["Transition = a period of change from one stage to another.","Self-discipline = managing your own time and responsibilities.","Professional network / academic relationships = connections that support a future career."]}
+],
+grammar:`
+<div class="rule"><h3>The scale</h3>
+<div class="tbl"><table><tr><th>Adverb</th><th>How often</th></tr>
+<tr><td>always</td><td class="num">100%</td></tr><tr><td>usually</td><td class="num">90%</td></tr><tr><td>often / normally</td><td class="num">80%</td></tr><tr><td>frequently</td><td class="num">70%</td></tr><tr><td>sometimes</td><td class="num">50%</td></tr><tr><td>occasionally</td><td class="num">30%</td></tr><tr><td>rarely</td><td class="num">15%</td></tr><tr><td>seldom</td><td class="num">10%</td></tr><tr><td>hardly ever</td><td class="num">5%</td></tr><tr><td>never</td><td class="num">0%</td></tr></table></div><p class="ex">The percentages are approximate: what matters is the order.</p></div>
+<div class="rule"><h3>Where does it go?</h3>
+<ul class="tight">
+<li><b>Before the main verb:</b> <span class="ex">She <mark>often</mark> sings. I <mark>always</mark> study in the library.</span></li>
+<li><b>After the verb to be:</b> <span class="ex">He is <mark>rarely</mark> late. She is <mark>never</mark> late.</span></li>
+<li><b>After the auxiliary / modal:</b> <span class="ex">Do you <mark>often</mark> cook? He doesn't <mark>usually</mark> do his homework. I can <mark>never</mark> remember.</span></li>
+<li><b>Sometimes, usually, normally, occasionally</b> can also start the sentence, and <b>sometimes</b> and <b>occasionally</b> can also end it: <span class="ex">Sometimes I take the bus. / I take the bus sometimes.</span> <i>Always, never, rarely</i> and <i>seldom</i> do not go at the end.</li>
+<li><b>Frequency expressions</b> (every day, once a week, several times a year, from time to time) usually go at the <b>end</b>: <span class="ex">Alex meets John once a week.</span></li>
+</ul></div>
+<div class="rule"><h3>Mistakes your sheet tests</h3>
+<ul class="tight">
+<li><span class="bad-line">I go never to the gym.</span> → <span class="good-line">I never go to the gym.</span></li>
+<li><span class="bad-line">She always is happy.</span> → <span class="good-line">She is always happy.</span></li>
+<li><span class="bad-line">He usually doesn't late.</span> → <span class="good-line">He is usually not late. / He isn't usually late.</span></li>
+<li><span class="bad-line">They are sometimes go to the cinema.</span> → <span class="good-line">They sometimes go to the cinema.</span></li>
+</ul></div>
+<div class="rule"><h3>Asking about frequency</h3><p>How often do you go to the library? — <span class="ex">Twice a week. / Rarely.</span></p></div>`,
+vocab:[["campus","the land and buildings of a university"],["department","a section of a faculty that teaches one subject"],["enrol","to officially register for a course"],["freshman","a student in the first year of university"],["hometown","the town or city where you grew up"],["lecture","a formal talk given by a professor to a large group of students"],["major","the main subject a student specialises in"],["semester","half of an academic year (about four months)"],["timetable","a list of the days and times of your classes"],["syllabus","a document outlining course content and requirements"],["tutorial","a small-group teaching session focusing on discussion"],["elective","an optional course chosen in addition to core subjects"],["assessment","a method of evaluating students' performance"],["deadline","the latest time by which something must be submitted"],["facilities","buildings and equipment provided for a purpose (library, IT)"],["background","your previous studies or experience (a science background)"]],
+speak:[["Formal greeting","Good morning, it's a pleasure to meet you. / I'm delighted to make your acquaintance. / Allow me to introduce myself — my name is … / It's an honour to finally meet you."],["Semi-formal","Hello, it's great to see you again. / I don't think we've been introduced — I'm … / We haven't met before, have we?"],["Introducing yourself","My name is … / I'm studying … / My major is … / I'm in my final year. / I'm particularly interested in … / I chose this programme because … / I'm hoping to specialise in …"],["Responding","Nice to meet you. / That sounds interesting. / That experience will be useful. / What about you?"],["Ending politely","It was nice talking to you. — Likewise. See you in class."]],
+write:{name:"Scrambled sentences → a paragraph",steps:["Find the topic sentence: it introduces the main idea and has no linking word pointing back.","Follow linking words: first, then, after that, finally; in addition; as a result; these challenges (refers back).","A sentence starting with <i>These / This / As a result / In addition</i> can never be first.","Read the final order aloud to check it makes sense."],model:"intro"},
+quiz:[
+mc("Put the adverb in the right place: “She is late for lectures.” (never)",["She never is late for lectures.","She is never late for lectures.","Never she is late for lectures."],1,"With the verb <b>to be</b>, the adverb comes after it."),
+gap("Rewrite with the adverb: “We study in the cafeteria.” (sometimes) → We ______ in the cafeteria.",["sometimes study"],"Before the main verb: We sometimes study in the cafeteria."),
+gap("Rewrite: “Students are tired in the morning.” (often) → Students ______ tired in the morning.",["are often"],"After be: Students are often tired."),
+mc("Correct the mistake: “I go never to the gym.”",["I go to the gym never.","I never go to the gym.","Never I go to the gym."],1,"Adverb before the main verb."),
+mc("Correct the mistake: “They are sometimes go to the cinema.”",["They sometimes go to the cinema.","They are go sometimes to the cinema.","They sometimes are go to the cinema."],0,"There is no <i>be</i> here: the main verb is <i>go</i>."),
+mc("He ______ misses deadlines because he plans his work carefully. (this almost never happens)",["usually","hardly ever","often"],1,"Almost never = hardly ever (≈5%)."),
+gap("The sun ______ rises in the east. (100%)","always","100% = always."),
+mc("Where does “once a week” go? Alex meets John …",["Alex once a week meets John.","Alex meets once a week John.","Alex meets John once a week."],2,"Definite frequency expressions go at the end."),
+mc("Choose the correct question.",["Do often you cook?","Do you often cook?","Often do you cook?"],1,"Question: auxiliary + subject + adverb + verb."),
+gap("I ______ watch TV. I don't have one. (0%)","never","0% = never."),
+gap("Vocabulary: The ______ shows the days and times of all my classes.","timetable","Timetable = list of days and times of classes."),
+mc("Vocabulary: “an optional course chosen in addition to core subjects” is …",["a major","an elective","a syllabus"],1,"Elective = optional course."),
+mc("Order the sentences: a. After that, I take the tram. b. First, I wake up at seven. c. I usually have breakfast with my family. d. Finally, I arrive at the faculty at nine.",["b – c – a – d","c – b – a – d","b – a – c – d"],0,"First → breakfast → After that → Finally."),
+mc("Order: A. As a result, they become more independent. B. During their first year, many students face new challenges. C. To cope with these demands, they must manage their time. D. In addition, universities provide support services. E. These challenges require organisational skills.",["B – C – E – D – A","B – E – C – D – A","E – B – C – A – D"],1,"B introduces the topic; E points back with “These challenges”; C “these demands”; D “In addition”; A “As a result” concludes."),
+mc("Reading (El Imadi): “Salma comes from Casablanca.”",["True","False — she comes from Mohammedia."],1,"She lives in Casablanca because she studies there, but she comes from Mohammedia."),
+mc("Which greeting is the most formal?",["Hey, what's up?","I'm delighted to make your acquaintance.","Good to see you — how's it going?"],1,"It appears in the formal greetings list.")
+]},
+{n:2,title:"Daily Routines",grammarName:"Present simple / present continuous",
+reading:[
+ {src:"Pr. El Imadi",title:"A Day in the Life of an Adult Learner",gist:"Karim, 35, works in a bank by day and studies English in the evening. At the moment he is preparing for his final exam, so he is sleeping only five hours a night; his wife is helping with the housework this week.",keys:["He works in a <b>bank</b>, not a school.","He leaves home at seven thirty.","Notice the tenses: routine = present simple; “at the moment / this week” = present continuous."]},
+ {src:"Pr. Arharbi",title:"Balancing Study and Life at University",gist:"Samir, a 35-year-old engineering student, juggles family and studies. He starts at 6:00, manages his time carefully, joins a study group to fight isolation and studies in the library after classes.",keys:["He feels isolated in group work because he is older than most students.","He sees education as an investment in the future.","The text shows perseverance, resilience and discipline."]}
+],
+grammar:`
+<div class="two">
+<div class="rule"><h3>Present simple</h3><p><b>S + V / V-s</b></p><ul class="tight"><li>Habits &amp; routines: <span class="ex">I clean the kitchen every day.</span></li><li>General truths: <span class="ex">Water boils at 100°C.</span></li><li>Permanent situations: <span class="ex">He works in a bank.</span></li><li>Timetables: <span class="ex">The bus leaves at 8:15.</span></li></ul><p><b>Signals:</b> always, usually, often, every day, on Mondays, never.</p><p><b>−</b> don't / doesn't + V &nbsp; <b>?</b> Do / Does + S + V?</p></div>
+<div class="rule"><h3>Present continuous</h3><p><b>S + am / is / are + V-ing</b></p><ul class="tight"><li>Happening now: <span class="ex">Listen! The professor is explaining.</span></li><li>Temporary, around now: <span class="ex">He is preparing for his exam this month.</span></li><li>Future arrangements: <span class="ex">We are going to the cinema this weekend.</span></li></ul><p><b>Signals:</b> now, at the moment, today, this week, Look! Listen!</p><p><b>−</b> am not / isn't / aren't + V-ing &nbsp; <b>?</b> Am / Is / Are + S + V-ing?</p></div>
+</div>
+<div class="rule"><h3>Spelling</h3><ul class="tight"><li>he/she/it: work → work<b>s</b>, go → go<b>es</b>, watch → watch<b>es</b>, study → stud<b>ies</b> (but play → plays), have → <b>has</b></li><li>-ing: make → mak<b>ing</b>, run → ru<b>nn</b>ing, sit → si<b>tt</b>ing, study → study<b>ing</b>, lie → l<b>y</b>ing</li></ul></div>
+<div class="rule"><h3>Stative verbs — no -ing</h3><p>know, like, love, hate, want, need, understand, believe, prefer, mean, belong (in their usual meaning). A few verbs such as <i>think</i>, <i>have</i> and <i>look</i> can take -ing when they describe an action: <span class="ex">I think it's useful</span> (opinion) / <span class="ex">I'm thinking about my exam</span> (action).</p><p><span class="bad-line">I am knowing the answer.</span> → <span class="good-line">I know the answer.</span></p></div>
+<div class="rule"><h3>Trap: adverb + negative</h3><p>He usually (not / do) his homework → <span class="good-line">He doesn't usually do / He usually doesn't do</span> his homework.</p></div>`,
+vocab:[["assignment","a piece of work given to students to do"],["attend","to be present at a class or event"],["burnout","extreme tiredness caused by too much work or stress"],["procrastinate","to delay doing something you should do now"],["revise","to study again before an exam"],["schedule","a plan of activities with times"],["take notes","to write down important points while listening"],["workload","the amount of work a person has to do"],["break","a short rest between activities"],["commute","to travel regularly between home and work/study"],["run errands","to do small practical tasks outside the home"],["wind down","to relax gradually at the end of the day"],["multitask","to do several tasks at the same time"],["fall behind","to fail to keep up with your work or schedule"],["stick to a schedule","to follow a planned routine"],["work flexible hours","to choose when you start and finish work"]],
+speak:[["Feelings","I feel exhausted / overwhelmed / under pressure. / I have too much work and too little time."],["Contrast routine and now","I usually … but this week I'm …"],["Advice about burnout","To avoid burnout, you should … / I try to …"],["Hearing role-play (Arharbi)","Student: “I can't study if I'm mentally exhausted.” · Professor: “Deadlines prepare students for real life.” · Counsellor: “Ignoring self-care leads to burnout and dropout.” · Parent: “I want success, but not at the cost of health.”"]],
+write:{name:"Writing a letter",steps:["<b>Formal letter</b> (replying to your professor): your address, date, professor's address, Dear Professor …, 3–5 paragraphs, Yours sincerely, your name.","<b>Informal letter</b> (to a friend): date, Dear Sara, opening line (How are you? I hope you are well.), one idea per paragraph, closing (Write soon! / Best wishes / Love), your name.","Use present simple for your routine and present continuous for this week.","Use at least five unit words: workload, deadline, burnout, revise, wind down…"],model:"burnout"},
+quiz:[
+mc("Water ______ at 100°C.",["boils","is boiling"],0,"General truth → present simple."),
+mc("Listen! The professor ______ a new rule.",["explains","is explaining"],1,"Listen! = happening now."),
+mc("Look! It ______. Take an umbrella.",["rains","is raining"],1,"Look! = happening now → present continuous."),
+gap("My brother usually (play) ______ football on Sundays.","plays","Habit with usually, he → plays."),
+gap("…but today he (study) ______ for his exam.",["is studying","'s studying"],"Today = temporary."),
+gap("What (you / do) ______ at the moment?","are you doing","At the moment → Are + S + V-ing."),
+gap("The bus (leave) ______ at 8:15 every morning.","leaves","Timetable → present simple."),
+gap("She (not / study) ______ at the moment.",["isn't studying","is not studying","'s not studying"],"Now → isn't + V-ing."),
+gap("He usually (not / do) ______ his homework.",["doesn't do","does not do"],"Habit → doesn't + base verb (usually is already in the sentence)."),
+gap("(She / go) ______ to Scotland often?","does she go","Habit question → Does + S + V."),
+gap("I (go) ______ on holiday tomorrow.",["am going","'m going"],"Fixed arrangement → present continuous."),
+gap("How long (she / stay) ______ in London?","is she staying","Temporary situation."),
+gap("We (not / drink) ______ much wine.",["don't drink","do not drink"],"General habit."),
+mc("I ______ the answer.",["know","am knowing"],0,"Know is stative: no -ing."),
+gap("Make it negative: “The library opens at 7:00 a.m.” → The library ______ at 7:00 a.m.",["doesn't open","does not open"],"doesn't + base verb (no -s)."),
+gap("Vocabulary: Do not ______! Start your homework today.","procrastinate","Procrastinate = delay."),
+mc("Vocabulary: “to relax gradually at the end of the day”",["run errands","wind down","fall behind"],1,"Wind down."),
+gap("Vocabulary: Too much work and too little rest can cause ______.","burnout","Burnout = extreme tiredness from stress.")
+]},
+{n:3,title:"Family and Social Life",grammarName:"Possessives · singular & plural nouns",
+reading:[
+ {src:"Pr. El Imadi",title:"Family and Friends in the Digital Age",gist:"Amina lives with her parents, two brothers and grandmother. Her best friend Nada lives next door; they have been friends for ten years. Social media helps, but she thinks nothing replaces a face-to-face talk.",keys:["Nada is her best friend and neighbour, not her cousin.","A real friend = a person who listens to you."]},
+ {src:"Pr. Arharbi",title:"Building Healthy Relationships",gist:"Respecting friends' privacy is fundamental. Handle shared information with care, don't spread information obtained without consent, and rely on open communication and trust.",keys:["Consent = permission. Breach = violation of trust.","Unauthorised sharing strains relationships and leads to a breach of trust.","Post-reading task: summarise the text in 50 words."]}
+],
+grammar:`
+<div class="tbl"><table><tr><th>Subject</th><th>Possessive adjective + noun</th><th>Possessive pronoun (alone)</th></tr>
+<tr><td>I</td><td>my book</td><td>mine</td></tr><tr><td>you</td><td>your car</td><td>yours</td></tr><tr><td>he</td><td>his phone</td><td>his</td></tr><tr><td>she</td><td>her house</td><td>hers</td></tr><tr><td>it</td><td>its food</td><td>—</td></tr><tr><td>we</td><td>our cat</td><td>ours</td></tr><tr><td>they</td><td>their book</td><td>theirs</td></tr></table></div>
+<div class="rule"><ul class="tight"><li>Adjectives always come before a noun; pronouns stand alone: <span class="ex">This is my book. → This book is mine.</span></li><li>No article: <span class="bad-line">the my book</span> → <span class="good-line">my book</span></li><li><b>its</b> (possessive) ≠ <b>it's</b> (it is): <span class="ex">The cat is cleaning its paws.</span></li><li>No apostrophe in pronouns: <span class="bad-line">your's, her's</span></li><li>Group nouns: <span class="ex">Each team presented <b>its</b> project.</span> <b>their</b> is also correct and very common (<span class="ex">Each team presented their project</span>), but <i>it's</i> and <i>their's</i> are always wrong here.</li></ul></div>
+<div class="rule"><h3>Plural nouns</h3><ul class="tight"><li>+s: friend → friends, book → books</li><li>+es after s, x, z, ch, sh: bus → buses, box → boxes, watch → watches, dish → dishes</li><li>consonant + y → ies: family → families, city → cities (but boy → boys)</li><li>-f / -fe → ves: wife → wives, knife → knives, leaf → leaves, life → lives</li><li>No change: sheep, fish, deer, series, species</li><li><b>Irregular:</b> man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth, mouse → mice, goose → geese, ox → oxen</li><li>-o: tomato → tomatoes, potato → potatoes, hero → heroes · but photo → photos, piano → pianos, radio → radios</li><li>-f exceptions: roof → roofs, chief → chiefs, belief → beliefs</li></ul></div>
+<div class="rule"><h3>Scientific plurals (Latin and Greek)</h3><div class="tbl"><table><tr><th>Ending</th><th>Plural</th><th>Examples</th></tr>
+<tr><td>-is</td><td>-es</td><td>analysis → analyses, thesis → theses, crisis → crises, hypothesis → hypotheses, diagnosis → diagnoses</td></tr>
+<tr><td>-on</td><td>-a</td><td>phenomenon → phenomena, criterion → criteria</td></tr>
+<tr><td>-um</td><td>-a</td><td>curriculum → curricula, medium → media, bacterium → bacteria, datum → data, memorandum → memoranda</td></tr>
+<tr><td>-us</td><td>-i</td><td>stimulus → stimuli, focus → foci, radius → radii, syllabus → syllabi, alumnus → alumni, cactus → cacti (focuses, syllabuses, cactuses are also correct)</td></tr>
+<tr><td>-ix / -ex</td><td>-ices</td><td>appendix → appendices, index → indices (indexes is also used)</td></tr>
+<tr><td>-a</td><td>-ae</td><td>formula → formulae (formulas is also correct)</td></tr></table></div><p>As a science student you will meet these in your own field: <span class="ex">The data show… · These bacteria… · Two hypotheses…</span></p></div>`,
+vocab:[["sibling","a brother or a sister"],["in-laws","the family of your husband or wife"],["nuclear family","two parents and their children"],["extended family","relatives including grandparents, aunts, uncles, cousins"],["generation gap","differences in attitudes between older and younger people"],["upbringing","the way a child is cared for and raised"],["foster parents","people who care for a child temporarily, not the biological parents"],["bond","a social or emotional connection between people"],["acquaintance","a person you know a little, not a close friend"],["reunion","a gathering of people who haven't met for a long time"],["relatives","members of your extended family"],["get along with","to have a good relationship with someone"],["neighbour","a person who lives near you"],["trust","(n.) the belief that someone is honest and reliable; (v.) to believe this"],["support","help and encouragement"],["consent","permission or agreement"]],
+speak:[["Family","I come from a big / small family. / I have two brothers and one sister."],["Relationships","We get along well. / We often argue about … / My best friend is someone who …"],["Social life","At weekends we usually … / We share our secrets and our dreams."],["Debate (Arharbi)","Topics: close friendships vs family · social media strengthens friendships · living far from family improves independence · quality over quantity in friendships. Speak in full sentences, give reasons and examples."]],
+write:{name:"Friendship portfolio",steps:["Section 1 — Profile / My closest friends: name, age, appearance, personality (possessive adjectives).","Section 2 — How we met + memories we share (regular and irregular plurals: memories, friendships, people, children).","Section 3 — Challenges we overcame / What I admire.","Section 4 — A message to my friend.","Target: 5 possessive adjectives, 3 possessive pronouns, 5 regular plurals, 3 irregular plurals."],model:"portfolio"},
+quiz:[
+gap("Amina loves ______ grandmother.","her","Amina = she → her."),
+gap("We visit ______ cousins every summer.","our","we → our."),
+gap("The cat is cleaning ______ paws.","its","it → its (no apostrophe)."),
+gap("Karim and Sara are doing ______ homework.","their","they → their."),
+gap("Excuse me, Youssef, is this ______ notebook?","your","Talking to Youssef → your."),
+mc("Daniel forgot his laptop at home, so he had to borrow ______.",["my","mine","me"],1,"Alone, no noun after → possessive pronoun."),
+mc("You can take whichever coat you prefer; the black one is ______.",["your","yours","you're"],1,"Pronoun stands alone."),
+mc("Each team presented ______ project.",["it's","its","their's"],1,"Team = it → its. (Their is also correct and common; it's and their's are always wrong.)"),
+gap("Plural of child:","children","Irregular."),
+gap("Plural of family:","families","consonant + y → ies."),
+gap("Plural of tooth:","teeth","Irregular."),
+gap("Plural of knife:","knives","-fe → ves."),
+gap("Plural of box:","boxes","+es after x."),
+gap("Plural of crisis:","crises","Greek plural: -is → -es."),
+mc("Correct sentence:",["This is the my book.","This book is mine.","This book is my."],1,"No article with possessives; pronoun alone."),
+gap("Vocabulary: I have two ______: a brother and a sister.","siblings","Siblings."),
+mc("Vocabulary: the family of your husband or wife",["relatives","in-laws","foster parents"],1,"In-laws."),
+mc("Reading (Arharbi): What can unauthorised sharing of personal information lead to?",["A stronger friendship","A breach of trust","Open communication"],1,"It strains relationships and breaks trust.")
+]},
+{n:4,title:"Home and Living",grammarName:"Prepositions of place · past simple · past continuous",
+reading:[
+ {src:"Pr. El Imadi",title:"The Changing Concept of Home",gist:"Grandparents lived in a traditional house in the old medina with a courtyard; the kitchen was behind the stairs. Today many young people live in small flats or share; home is now also a feeling of comfort and security.",keys:["Courtyard in the middle; family sat around the fountain.","Past continuous example: she was working from home while her neighbour was repairing the roof."]},
+ {src:"Pr. Arharbi",title:"The Changing Concept of Home",gist:"Home is comfort, security and personal expression. Smaller flats, shared housing and open-plan layouts are common; smart devices make life easier; the emotional value of home remains.",keys:["Open-plan layout = few or no walls between living areas.","Adults balance practicality with comfort."]}
+],
+grammar:`
+<div class="rule"><h3>Prepositions of place: at, in, on</h3>
+<div class="tbl"><table><tr><th></th><th>Use</th><th>Examples</th></tr>
+<tr><td><b>at</b></td><td>a precise point, a place seen as a point</td><td>at the bus stop, at the back of the bus, at the top / bottom of the page, at the front of the cinema, at the door</td></tr>
+<tr><td><b>in</b></td><td>inside a space, often with walls or limits around it</td><td>in the bag, in the field, in the bathtub, in the box, in the river, in the garden</td></tr>
+<tr><td><b>on</b></td><td>on a surface, horizontal or vertical</td><td>on the table, on the wall, on the ceiling, on the front cover, on the road</td></tr></table></div>
+<p><b>Fixed expressions from your worksheet:</b> at school · at home · at the cinema · in hospital · in the newspaper · on holiday · on TV · on the bus · on a chair · on the sofa</p></div>
+<div class="rule"><h3>The other prepositions of place</h3><ul class="tight">
+<li><b>over</b>: covering something (<span class="ex">He had a towel over his face.</span>), or more than with numbers (<span class="ex">over 1,000 people; over 18 years of age</span>)</li>
+<li><b>above</b>: higher than another object (<span class="ex">a light above your desk, a mirror above the washbasin</span>), or higher on a scale (<span class="ex">15 degrees above zero, 100 metres above sea level</span>)</li>
+<li><b>below</b>: lower on a scale or a page (<span class="ex">three degrees below zero; the author's name below the title</span>)</li>
+<li><b>under</b>: physically lower, often covered (<span class="ex">Her shoes were under the bed. They stood under a tree.</span>)</li>
+<li><b>near / close to</b> + noun (<span class="ex">Jane's house is near the beach.</span>) · <b>nearby</b> = not far away: alone at the end (<span class="ex">A policeman was standing nearby.</span>) or before a noun (<span class="ex">a nearby café</span>), but never <span class="bad-line">nearby the beach</span></li>
+<li><b>between</b> two people or things · <b>among</b> many (<span class="ex">a path between two rows of houses; the green apple among the red ones</span>)</li>
+<li><b>opposite</b>: facing each other (<span class="ex">Our office is opposite the police station.</span>) · for places, don't add <i>to</i>: <span class="bad-line">opposite to the station</span></li>
+<li>Also: behind · in front of · next to / beside / by · against (touching a wall) · in the middle of · inside</li></ul>
+<p class="ex">The lamp is on the table. The bathroom is between the two bedrooms. The sofa is pushed against the wall. A mirror hangs above the fireplace. A rug lies under the dining table.</p></div>
+<div class="two">
+<div class="rule"><h3>Past simple</h3><p>Finished action at a definite past time (yesterday, last year, in 2020).</p><ul class="tight"><li><b>+</b> V-ed / irregular: moved, went</li><li><b>−</b> didn't + V: <span class="ex">We didn't go.</span></li><li><b>?</b> Did + S + V: <span class="ex">Did she use her car?</span></li><li>Spelling: study → studied, stop → stopped, live → lived</li></ul></div>
+<div class="rule"><h3>Past continuous</h3><p><b>was / were + V-ing</b> — action in progress in the past, often interrupted.</p><ul class="tight"><li><span class="ex">I was cooking <b>when</b> the phone rang.</span> (long action + short action)</li><li><span class="ex"><b>While</b> she was cleaning, he was reading.</span> (two long actions)</li><li><b>?</b> What were you doing at 8 p.m.?</li><li>I / he / she / it → <b>was</b>; we / you / they → <b>were</b></li></ul></div>
+</div>
+<div class="rule"><h3>Past simple: three uses</h3><ul class="tight"><li>A finished action in the past: <span class="ex">John left two minutes ago.</span></li><li>Actions that follow each other in a story: <span class="ex">Mary walked into the room and stopped. She listened carefully. She heard a noise…</span></li><li>Habits in the past: <span class="ex">When I was young, I watched lots of television every day.</span></li></ul>
+<p><b>Time expressions:</b> yesterday · two days ago · last week / month / year · in 2019 · when I was a child · in the past</p>
+<p><b>Short answers:</b> Did you work? Yes, I did. / No, I didn't. · Were they friends? Yes, they were. / No, they weren't.</p></div>
+<div class="rule"><h3>Past continuous: four uses</h3><ul class="tight"><li>In progress at a specific time: <span class="ex">At 5 p.m. yesterday, it was raining. What were you doing at midnight?</span></li><li>In progress during a whole period: <span class="ex">Yesterday she was sitting at her desk all day.</span></li><li>A temporary situation: <span class="ex">You were working in the Sales Department last month.</span></li><li>A longer background action interrupted by a shorter one in the past simple: <span class="ex">John's daughter was sleeping when he called her at 8 p.m.</span></li></ul>
+<p>Background in a story: <span class="ex">The sun was shining and the birds were singing. I was walking along the street when I met an old friend.</span></p><p>State verbs stay simple: <span class="ex">He was in the shower</span>, not <span class="bad-line">was being</span>.</p></div>
+<div class="rule"><h3>When or while?</h3><ul class="tight"><li><b>when</b> + short action (past simple): <span class="ex">I was watching TV when Jim knocked on the door.</span></li><li><b>while</b> + long action (past continuous): <span class="ex">While I was watching TV, Jim knocked on the door.</span></li><li>Use a comma only when the when / while clause comes first.</li><li>Two past simple verbs = one action after the other: <span class="ex">When the phone rang, he answered it.</span> Compare: <span class="ex">He was taking a shower when the phone rang.</span></li></ul></div>
+<div class="rule"><h3>Spelling</h3><div class="tbl"><table><tr><th>-ed</th><th>-ing</th></tr>
+<tr><td>walk → walked, play → played</td><td>play → playing, study → studying (y + ing)</td></tr>
+<tr><td>like → liked, move → moved (+ d)</td><td>dance → dancing, make → making (drop the e)</td></tr>
+<tr><td>carry → carried, study → studied (consonant + y → ied)</td><td>see → seeing, agree → agreeing (ee + ing)</td></tr>
+<tr><td>plan → planned, stop → stopped (short verbs ending consonant + vowel + consonant double the last consonant; but visit → visited, open → opened)</td><td>die → dying, lie → lying, tie → tying (ie → ying)</td></tr>
+<tr><td>play → played (vowel + y: just add -ed)</td><td>run → running, put → putting, stop → stopping (same doubling rule; but visit → visiting, open → opening)</td></tr></table></div></div>
+<div class="rule"><h3>Irregular verbs to know by heart</h3><div class="tbl"><table><tr><th>Base</th><th>Past</th><th>Base</th><th>Past</th><th>Base</th><th>Past</th></tr>
+<tr><td>be</td><td>was/were</td><td>go</td><td>went</td><td>see</td><td>saw</td></tr>
+<tr><td>have</td><td>had</td><td>do</td><td>did</td><td>make</td><td>made</td></tr>
+<tr><td>buy</td><td>bought</td><td>bring</td><td>brought</td><td>think</td><td>thought</td></tr>
+<tr><td>teach</td><td>taught</td><td>catch</td><td>caught</td><td>find</td><td>found</td></tr>
+<tr><td>get</td><td>got</td><td>give</td><td>gave</td><td>take</td><td>took</td></tr>
+<tr><td>come</td><td>came</td><td>become</td><td>became</td><td>leave</td><td>left</td></tr>
+<tr><td>meet</td><td>met</td><td>spend</td><td>spent</td><td>send</td><td>sent</td></tr>
+<tr><td>say</td><td>said</td><td>tell</td><td>told</td><td>speak</td><td>spoke</td></tr>
+<tr><td>write</td><td>wrote</td><td>read</td><td>read (said “red”)</td><td>eat</td><td>ate</td></tr>
+<tr><td>drink</td><td>drank</td><td>swim</td><td>swam</td><td>begin</td><td>began</td></tr>
+<tr><td>know</td><td>knew</td><td>grow</td><td>grew</td><td>fly</td><td>flew</td></tr>
+<tr><td>forget</td><td>forgot</td><td>lose</td><td>lost</td><td>pay</td><td>paid</td></tr>
+<tr><td>sleep</td><td>slept</td><td>feel</td><td>felt</td><td>keep</td><td>kept</td></tr>
+<tr><td>sit</td><td>sat</td><td>stand</td><td>stood</td><td>run</td><td>ran</td></tr>
+<tr><td>put</td><td>put</td><td>cut</td><td>cut</td><td>hit</td><td>hit</td></tr>
+<tr><td>break</td><td>broke</td><td>choose</td><td>chose</td><td>go off</td><td>went off</td></tr></table></div></div>`,
+vocab:[["flat / apartment","a set of rooms in a larger building"],["studio","a single-room apartment combining living, sleeping and kitchen areas"],["duplex","a flat or house with two floors"],["hallway","a long passage connecting rooms"],["courtyard","an open space surrounded by walls inside a house"],["furniture","tables, chairs, beds… (uncountable)"],["landlord","a person who owns and rents out property"],["tenant","a person who pays rent to live in a property"],["rent","money paid regularly to live in a place you don't own"],["deposit","a refundable payment made before renting"],["utility bills","monthly costs for electricity, water and gas"],["mortgage","a loan to buy a house"],["neighbourhood","the area around where you live"],["spacious","having a lot of space"],["cosy","warm, comfortable and pleasant"],["sign a lease","to sign the official rental contract"]],
+speak:[["Describing your home","I live in a flat / house / villa in … / My room is next to … and opposite … / There is / There are … in my living room."],["Past","When I was a child, we lived in …"],["Describe the room (pairs)","Describe a picture without showing it; your partner draws it. Use next to, behind, above, between, under, by."],["Shopping story (past continuous)","I was shopping when the lights went out. People were waiting outside…"]],
+write:{name:"Descriptive paragraph",steps:["Topic sentence: name the place and give a general impression.","Supporting sentences: move in one direction (from the door to the window) with prepositions of place.","Adjectives: spacious, cosy, bright, modern, minimalist.","Linking words: next to this, on the left, opposite, in addition, finally.","Concluding sentence: why the place is special to you."],model:"room"},
+quiz:[
+gap("The books are ______ the shelf. (surface)","on","Surface → on."),
+gap("The bathroom is ______ the two bedrooms.","between","Two things → between."),
+gap("The garden is ______ the house, at the back.","behind","At the back → behind."),
+gap("The sofa is ______ the TV, so we can watch it.",["in front of","opposite","facing"],"Facing the TV: in front of or opposite."),
+gap("When guests arrive, they usually wait ______ the entrance.",["at","by","near"],"A point → at (by and near are also possible)."),
+mc("The sofa is pushed ______ the longest wall.",["against","between","inside"],0,"Touching the wall → against."),
+mc("When I ______ home, my mother ______ dinner. (She had started cooking before I arrived.)",["was arriving / cooked","arrived / was cooking","arrived / cooked"],1,"A short action interrupts a longer one. (Arrived / cooked would mean she started cooking after you arrived.)"),
+mc("While she ______ the kitchen, the phone ______.",["was cleaning / rang","cleaned / was ringing","cleaned / rang"],0,"While + long action (continuous), short action (simple)."),
+gap("They (move) ______ to a new flat last year.","moved","Finished action, last year."),
+gap("We (not / live) ______ in a villa when I was a child.",["didn't live","did not live"],"didn't + base verb."),
+gap("What (you / do) ______ at 8 p.m. yesterday?","were you doing","In progress at a past moment."),
+gap("Past simple of “buy”:","bought","Irregular."),
+gap("Past simple of “think”:","thought","Irregular."),
+mc("Correct: “Many people was buying groceries online.”",["Many people were buying groceries online.","Many people was buy groceries online.","Many people were buy groceries online."],0,"People is plural → were."),
+mc("Correct: “I wasn't check the reviews.”",["I wasn't checking the reviews.","I didn't checking the reviews.","I wasn't checked the reviews."],0,"was/wasn't + V-ing."),
+mc("Did she ______ her car?",["used","use","using"],1,"Did + base verb."),
+gap("Vocabulary: We pay the ______ on the first day of every month.","rent","Rent."),
+mc("Vocabulary: a person who pays rent",["landlord","tenant","neighbour"],1,"Tenant.")
+]},
+{n:5,title:"Shopping and Selling",grammarName:"Countable/uncountable · some/any · much/many · demonstratives",
+reading:[
+ {src:"Pr. El Imadi",title:"From the Souk to the Screen",gist:"In the souk, customers walk between shops, smell spices and bargain. Many young people now buy online to compare prices, read reviews, pay by card and get home delivery. Some sellers open both a shop and a website.",keys:["Bargaining is common in the souk.","Many people say online shopping can't replace touching a product."]},
+ {src:"Pr. Arharbi",title:"Between the Past and the Present",gist:"Shopping used to be a social, tactile event. E-commerce (Amazon, Alibaba, eBay) brings convenience but less human contact and overconsumption. Stores now offer immersive experiences; the challenge is balancing convenience with connection.",keys:["Personalisation = products adapted to each customer.","Author's attitude: balanced — gains in efficiency, losses in social warmth."]},
+ {src:"Listening (El Imadi)",title:"Interview with Mr Alami",gist:"He sells handmade ceramics (plates, teapots). About 200 customers a week in summer (tourists), about 50 in winter. Online = 30% of income. Advice: be honest about price and quality, always give a receipt.",keys:["Thirty percent online.","Most customers in summer because of the tourists."]}
+],
+grammar:`
+<div class="two">
+<div class="rule"><h3>Countable</h3><p>can be counted, singular and plural: an apple, two bottles, three shoes, a chair, friends.</p><p><b>How many?</b> many, a few, few, a couple of</p></div>
+<div class="rule"><h3>Uncountable</h3><p>no plural, no a/an: milk, money, bread, advice, information, water, furniture, rice, sugar, time.</p><p><b>How much?</b> much, a little, little, a great deal of</p><p>Count them with: <span class="ex">a piece of advice, a bottle of water, a loaf of bread, a kilo of sugar</span></p></div>
+</div>
+<div class="rule"><h3>Quantifiers</h3><ul class="tight"><li><b>some</b>: affirmative, offers, requests — <span class="ex">I need some sugar. Would you like some tea?</span></li><li><b>any</b>: negatives and questions — <span class="ex">There isn't any milk. Is there any bread?</span></li><li><b>a lot of / lots of</b>: both types, mainly affirmative.</li><li><b>a few</b> (countable) / <b>a little</b> (uncountable) = some, a small amount (positive). <b>few / little</b> = almost none (negative).</li><li><b>a / an</b> + singular countable only: <span class="ex">an orange, a chair</span> (never “an advice”).</li></ul></div>
+<div class="rule"><h3>More quantifiers (lesson slides)</h3><div class="tbl"><table><tr><th>Quantifier</th><th>Use</th><th>Example</th></tr>
+<tr><td>plenty of</td><td>more than enough (countable and uncountable)</td><td>There is plenty of time.</td></tr>
+<tr><td>fewer / less</td><td>comparing: fewer + plural countable, less + uncountable</td><td>fewer cars · less coffee</td></tr>
+<tr><td>all / both</td><td>all = the whole group (more than two) · both = exactly two</td><td>All students must attend. Both answers are correct.</td></tr>
+<tr><td>each / every</td><td>+ singular noun and singular verb · each of + plural noun (never every of)</td><td>Each of the rooms has a window. Every student is ready.</td></tr>
+<tr><td>either / neither</td><td>one or the other of two / not one and not the other</td><td>Either answer is fine. Neither Sara nor Ali was absent.</td></tr>
+<tr><td>no / none</td><td>no + noun · none (of) can stand alone</td><td>There is no milk. None of the students came.</td></tr>
+<tr><td>enough</td><td>enough + noun · adjective + enough</td><td>enough chairs · old enough</td></tr>
+<tr><td>too many / too much</td><td>more than needed: too many + plural countable, too much + uncountable</td><td>too many mistakes · too much sugar</td></tr>
+<tr><td>several / most</td><td>several = more than two, not many · most = more than half</td><td>Several students asked questions. Most of the water is clean.</td></tr>
+<tr><td>a number of / an amount of</td><td>a number of + plural noun + plural verb · an amount of + uncountable + singular verb</td><td>A number of people are waiting. A large amount of money was spent.</td></tr></table></div>
+<p><b>a few / few, a little / little:</b> <span class="ex">A few people came</span> (some came) · <span class="ex">Few people came</span> (almost nobody) · <span class="ex">A little water is left</span> (some) · <span class="ex">Little water is left</span> (almost none).</p>
+<p><b>Mistakes from the slides:</b> <span class="bad-line">much students</span> → many students · <span class="bad-line">many water</span> → much water · <span class="bad-line">a little books</span> → a few books · <span class="bad-line">every students</span> → every student · <span class="bad-line">less cars</span> → fewer cars</p></div>
+<div class="rule"><h3>Demonstratives</h3><div class="tbl"><table><tr><th></th><th>Singular / uncountable</th><th>Plural</th></tr><tr><td>here / close</td><td>this</td><td>these</td></tr><tr><td>there / far</td><td>that</td><td>those</td></tr></table></div><p><span class="bad-line">This people · These information · That shoes</span> → <span class="good-line">These people · This information · Those shoes</span></p></div>`,
+vocab:[["afford","to have enough money to buy something"],["bargain","(v.) discuss the price; (n.) something cheap and good"],["brand","the name a company gives to its products"],["cashier","the person who takes payment in a shop"],["customer","a person who buys goods or services"],["discount","a reduction in price"],["profit","money earned after paying all costs"],["receipt","a paper that proves you paid"],["refund","money given back when you return a product"],["stock","the goods a shop has available to sell"],["manufacturer","a company that makes products (a producer)"],["wholesaler","sells large quantities to shops, not to consumers"],["retailer","a shop that sells to consumers"],["warehouse","where goods are kept until delivery"],["dispatch","to send goods to a customer"],["out of stock","not available at the moment"]],
+speak:[["Seller","Can I help you? / It costs … / I can give you a discount."],["Buyer","How much is this? / Do you have it in a larger size? / It's too expensive."],["Bargaining","Could you lower the price? / My final offer is …"],["Closing the deal","I'll take it. / Can I pay by card? / Could I have a receipt?"]],
+write:{name:"Writing an inventory",steps:["An inventory lists all the goods you have with quantities and prices.","Use a table: Item – Quantity – Unit price – Total (Total = Quantity × Unit price).","Group similar items together (stationery, food, clothes).","Add notes with quantifiers: We have many chairs. There isn't much coffee left. We need some paper.","Finish with what you must reorder."],model:"inventory"},
+quiz:[
+mc("“advice” is …",["countable","uncountable"],1,"No plural: some advice, a piece of advice."),
+mc("“bottle” is …",["countable","uncountable"],0,"One bottle, two bottles."),
+gap("I need ______ sugar for the cake.","some","Affirmative → some."),
+gap("Is there ______ milk in the fridge?","any","Question → any."),
+gap("How ______ money do you have?","much","Money is uncountable."),
+gap("How ______ customers came today?","many","Customers are countable."),
+gap("There aren't ______ discounts this month.","any","Negative → any."),
+gap("Would you like ______ tea?","some","Offer → some, even in a question."),
+mc("She bought ______ oranges and ______ juice.",["some / some","any / some","some / any"],0,"Affirmative for both."),
+mc("There are (few / little) chairs left in the hall.",["few","little"],0,"Chairs are countable."),
+mc("He gave me ______ advice about the project.",["an","some","many"],1,"Uncountable → some."),
+gap("I need ______ orange for the recipe. (a/an/some/any)","an","Singular countable, vowel sound."),
+mc("Correct: “This people are waiting outside.”",["These people are waiting outside.","This peoples are waiting outside.","That people is waiting outside."],0,"People is plural → these."),
+mc("Correct: “These information is important.”",["Those informations are important.","This information is important.","These information are important."],1,"Information is uncountable → this."),
+gap("______ shoes over there are very comfortable. (far, plural)","those","There + plural → those."),
+gap("Vocabulary: Keep the ______ in case you want to return the shirt.","receipt","Receipt = proof of payment."),
+mc("Suppliers often sell large quantities to ______ who do not sell directly to consumers.",["retailers","wholesalers","manufacturers"],1,"Wholesalers."),
+mc("Listening: what share of Mr Alami's income comes from online sales?",["Thirty percent","Fifty percent","Two hundred customers"],0,"Thirty percent.")
+]},
+{n:6,title:"Leisure Time",grammarName:"Gerund and infinitive",
+reading:[
+ {src:"Pr. El Imadi",title:"A Journey of Work and Passion",gist:"Hamza, 29, is an engineer in Rabat who designs bridges. His passion is photography, which he started at 15 with his uncle's old camera. He opened an online gallery and hopes to organise his first exhibition next spring.",keys:["He has not organised an exhibition yet.","Count the gerunds and infinitives: enjoy walking, love meeting, decided to open, hopes to organise."]},
+ {src:"Pr. Arharbi",title:"A Journey of Work and Passion",gist:"A profession is a main income needing skills and training; a hobby is for enjoyment without deadlines. Platforms like YouTube and Etsy let people monetise hobbies. Balancing both reduces stress and improves well-being.",keys:["Synonyms: occupations = professions, pastime = hobby, combining = merging.","Younger generations value work-life balance."]}
+],
+grammar:`
+<div class="two">
+<div class="rule"><h3>Verb + gerund (V-ing)</h3><p>enjoy, avoid, mind, finish, suggest, keep, give up, practise, can't stand, can't help, consider, miss</p><p class="ex">I enjoy reading novels. Do you mind opening the window? She kept talking.</p></div>
+<div class="rule"><h3>Verb + infinitive (to + V)</h3><p>want, decide, hope, plan, need, learn, agree, promise, refuse, manage, offer, expect, ask, would like / I'd love</p><p class="ex">They decided to travel. He refused to eat. They asked to leave their bags.</p></div>
+</div>
+<div class="rule"><h3>Other rules</h3><ul class="tight"><li><b>After a preposition → gerund:</b> good at swimming, interested in painting, tired of waiting.</li><li><b>Gerund as subject:</b> Swimming is good for you.</li><li><b>Adjective + infinitive:</b> happy to help, sorry to hear, sad to leave.</li><li><b>Both, same meaning:</b> like, love, hate, start, begin.</li><li><b>Both, different meaning:</b><br>stop + V-ing = finish an activity (He stopped smoking) · stop + to V = stop in order to (He stopped to buy water)<br>remember + V-ing = memory of the past · remember + to V = don't forget to do</li><li><b>Careful:</b> “would love / would like” + to V, but “love” alone can take both: I love painting / I'd love to go.</li></ul></div>`,
+vocab:[["hobby / pastime","an activity you do for pleasure in your free time"],["spare time","time when you are not working or studying"],["leisure","free time for relaxing"],["passion","a very strong interest or enthusiasm"],["hiking","walking for a long distance in nature"],["jogging","running slowly for exercise"],["picnicking","eating outdoors, often in a park or by a lake"],["martial arts","fighting sports like karate or judo"],["craft","making things by hand"],["collect","to gather things as a hobby (stamps, coins)"],["volunteer","to work without payment to help others"],["hilarious","extremely funny"],["suspenseful","making you nervous about what will happen"],["spectacular","very impressive to watch"],["memorable","worth remembering"],["energetic","full of energy"]],
+speak:[["Talking about hobbies","In my free time I enjoy … / I'm keen on … / I'm into … / I started … when I was … / The best thing about … is … / I'd like to try … because …"],["Hobby Fair Pitch (Arharbi)","Persuade the class to try your hobby using 5 verbs + gerund and 5 verbs + infinitive."],["Guess my hobby","Describe it in 3–4 sentences without naming it (skills, activities, tools); partner asks up to three yes/no questions."]],
+write:{name:"Writing about hobbies / profession & hobby",steps:["Topic sentence: introduce the hobby (or the link between profession and hobby).","When and how you started; how often you practise.","Two reasons why you like it (with gerunds and infinitives).","Concluding sentence: a hope or plan for the future.","Arharbi version: discuss whether a hobby can complement a profession, and the challenges of turning a passion into a career."],model:"hobby"},
+quiz:[
+mc("I enjoy ______ novels.",["read","reading","to read"],1,"enjoy + V-ing."),
+mc("She decided ______ abroad.",["to study","studying","study"],0,"decide + to V."),
+mc("They avoid ______ out at night.",["to go","going"],1,"avoid + V-ing."),
+mc("We hope ______ Chefchaouen.",["visiting","to visit"],1,"hope + to V."),
+mc("He is good at ______.",["swim","swimming","to swim"],1,"After a preposition → gerund."),
+gap("I'd like (join) ______ a football club.","to join","would like + to V."),
+gap("Have you finished (read) ______ that book?","reading","finish + V-ing."),
+gap("He promised (call) ______ me tomorrow.","to call","promise + to V."),
+gap("Do you mind (open) ______ the window?","opening","mind + V-ing."),
+gap("I can't stand (wait) ______ in long lines.","waiting","can't stand + V-ing."),
+gap("He refused (eat) ______ the vegetables.","to eat","refuse + to V."),
+mc("They asked ______ their bags at the reception.",["leave","leaving","to leave"],2,"ask + to V."),
+mc("“He stopped to buy water” means …",["He no longer buys water.","He stopped in order to buy water."],1,"stop + to V = purpose."),
+gap("I'm interested in (paint) ______.","painting","Preposition → gerund."),
+gap("Vocabulary: On Sundays I go ______ in the Atlas Mountains.","hiking","Hiking."),
+mc("Vocabulary: The comedian was absolutely ______; nobody could stop laughing.",["boring","hilarious","suspenseful"],1,"Hilarious = extremely funny."),
+mc("Reading (El Imadi): Hamza has already organised an exhibition.",["True","False — he hopes to organise one next spring."],1,"Hope = future.")
+]},
+{n:7,title:"Getting Around",grammarName:"Prepositions of movement",
+reading:[
+ {src:"Pr. El Imadi",title:"Finding Your Way in a New City",gist:"Lina goes from the train station to the faculty: along the main avenue, past the mosque, across the bridge, second exit at the roundabout, through the park; the faculty is on the left, opposite the pharmacy. It took twenty minutes.",keys:["Opposite the pharmacy, not next to it.","Great model for a directions letter."]},
+ {src:"Pr. Arharbi",title:"Tom in Marrakech",gist:"Tom, an English tourist, comes to Marrakech for a scientific event on the environment. He gets lost, struggles with French, then Ahmed helps him get a taxi and he arrives just in time.",keys:["Synonyms: anxious = worried, venue = location, glad = happy, assist = help.","Lesson: friendly people help when you are lost."]}
+],
+grammar:`
+<div class="tbl"><table><tr><th>Preposition</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>along</td><td>following a line</td><td>Walk along the river.</td></tr>
+<tr><td>across</td><td>from one side to the other (surface)</td><td>Walk across the street / square.</td></tr>
+<tr><td>through</td><td>inside something, in one end out the other</td><td>Go through the tunnel / the park.</td></tr>
+<tr><td>past</td><td>go by without stopping</td><td>Go past the bank.</td></tr>
+<tr><td>into / out of</td><td>enter / leave</td><td>She went into the shop and came out of it.</td></tr>
+<tr><td>up / down</td><td>higher / lower</td><td>Go up the stairs. Walk down the hill.</td></tr>
+<tr><td>towards</td><td>in the direction of</td><td>Walk towards the station.</td></tr>
+<tr><td>round / around</td><td>circular movement</td><td>Walk around the building.</td></tr>
+<tr><td>over</td><td>above, to the other side</td><td>Cross over the bridge.</td></tr>
+<tr><td>onto / off</td><td>moving on to / away from a surface</td><td>The cat jumped onto the table. Keep off the grass.</td></tr></table></div>
+<div class="rule"><h3>Transport verbs</h3><p><b>get on / get off</b> a bus, a train, a tram, a plane · <b>get in / get out of</b> a car, a taxi. <span class="ex">Get off the train at Casa Voyageurs. Get out of the taxi at the main gate.</span></p></div>
+<div class="rule"><h3>Giving directions</h3><p>Go straight ahead / straight on. Turn left / right. Take the second turning on the left. At the roundabout, take the second exit. It's on your left. It's opposite … / next to … / at the end of the street. You can't miss it.</p></div>`,
+vocab:[["commute","to travel regularly between home and work"],["pedestrian","a person walking in the street"],["pavement","the path at the side of a road for pedestrians"],["congestion","heavy traffic causing delays"],["public transport","buses, trams, trains in a city"],["motorway","fast road for long-distance driving"],["roundabout","a circular junction where traffic goes around"],["junction / crossroads","a place where roads meet"],["traffic lights","red, orange and green lights that control traffic"],["landmark","a well-known building that helps you find your way"],["destination","the place you are travelling to"],["fare","the price of a journey"],["platform","where you wait for a train"],["rush hour","the busiest time of traffic"],["delay","when something happens later than planned"],["route","the way you take from one place to another"]],
+speak:[["Asking","Excuse me, how do I get to …? / Where is the nearest …? / Is it far from here?"],["Answering","It's about five minutes on foot. / Go straight on, then turn left at the traffic lights. / You can't miss it. It's next to …"],["Advising transport","It's quicker to … / You should avoid … / If you take the bus, it will …"],["Collocations","catch / miss the bus · heavy traffic · reduce pollution"]],
+write:{name:"Letter giving directions",steps:["Formal reply (Arharbi — Jessica's letter): your address, date, her address, Dear Ms Wilson, thank her, give the address, transport options, step-by-step route, closing, Best regards.","Informal (El Imadi — a friend visiting): date, Dear …, reason for writing, directions in order (first, then, after that, finally).","Mention at least two landmarks.","Use prepositions of movement: along, past, across, through, into…","End: Can't wait to see you! / I look forward to meeting you."],model:"directions"},
+quiz:[
+gap("Look both ways before you walk ______ the street.","across","From one side to the other."),
+gap("We drove ______ the tunnel under the mountain.","through","Inside, from one end to the other."),
+gap("Go ______ the bank and turn right.","past","Without stopping."),
+gap("The students walked ______ the classroom and sat down.","into","Entering."),
+gap("She came ______ the shop with two bags.","out of","Leaving."),
+gap("Walk ______ the river for ten minutes.","along","Following a line."),
+mc("Go ______ the stairs and you'll find the office on the first floor.",["over","up","across"],1,"Up the stairs."),
+mc("Walk ______ the building and you'll see the entrance at the back.",["around","into","over"],0,"Around = circular."),
+mc("To get to the hospital, walk ______ the main road for about 500 metres.",["across","along","through"],1,"Along the road."),
+mc("The quickest way is ______ the shopping mall.",["over","through","around"],1,"Through the inside."),
+mc("When you leave a train, you get ______ it.",["off","out","down"],0,"Get off the train/bus."),
+gap("Vocabulary: At the ______, take the second exit.","roundabout","Roundabout."),
+gap("Vocabulary: Pedestrians must walk on the ______, not on the road.","pavement","Pavement."),
+mc("Vocabulary: The bus ______ increased due to fuel prices.",["route","fare","platform"],1,"Fare = price."),
+mc("Collocation:",["fake a train","catch a train","drop a train"],1,"catch / miss a train."),
+mc("Reading (El Imadi): The faculty is next to the pharmacy.",["True","False — it is opposite the pharmacy."],1,"Opposite."),
+mc("Reading (Arharbi): synonym of “venue”",["location","journey","problem"],0,"Venue = place / location.")
+]},
+{n:8,title:"Health and Body Care",grammarName:"Modal verbs",
+reading:[
+ {src:"Pr. El Imadi",title:"The Key to Body and Mind",gist:"Body and mind are connected. Adults should sleep 7–8 hours; eat fruit and vegetables; don't skip breakfast; move at least 30 minutes a day; reduce exam stress with breaks and friends; see a doctor if a fever or pain continues.",keys:["Full of modals: should, ought to, shouldn't, must, can, may.","You cannot take care of others if you don't take care of yourself."]},
+ {src:"Pr. Arharbi",title:"The Key to Body and Mind",gist:"Healthy eating is hard in a fast-paced world. A balanced diet has fruits, vegetables, whole grains, lean proteins and healthy fats (olive oil, nuts, fish). How you eat matters too. Poor habits cause fatigue and diseases like diabetes.",keys:["Convenience foods = ready-made, quick foods often high in sugar, salt and fat.","“Mindful” = aware, paying full attention.","Healthy eating is a lifestyle, not a temporary diet."]}
+],
+grammar:`
+<div class="rule"><h3>Form</h3><p>Modal + base verb — no -s, no to: <span class="ex">She can swim. You should rest.</span> <span class="bad-line">She cans swim / She can to swim</span></p><p>Negative: cannot / can't, mustn't, shouldn't. Question: Can I …? Should we …? (Exception: <b>ought to</b>, <b>have to</b> keep “to”.)</p></div>
+<div class="tbl"><table><tr><th>Meaning</th><th>Modal</th><th>Example</th></tr>
+<tr><td>Ability</td><td>can / could (past)</td><td>She could run 5 km when she was young.</td></tr>
+<tr><td>Permission</td><td>can / could / may (formal)</td><td>May I open the window?</td></tr>
+<tr><td>Possibility</td><td>may / might / could / can</td><td>It might rain. This medicine may cause drowsiness.</td></tr>
+<tr><td>Obligation</td><td>must / have to</td><td>You must wear a seat belt. Healthcare workers have to wash their hands.</td></tr>
+<tr><td>Prohibition</td><td>mustn't</td><td>You mustn't smoke here.</td></tr>
+<tr><td>No necessity</td><td>don't have to</td><td>You don't have to pay; it's free.</td></tr>
+<tr><td>Advice</td><td>should / ought to / had better</td><td>You should see a doctor. You ought to drink water. You'd better stop if you feel dizzy.</td></tr></table></div>
+<div class="rule"><h3>The three rules of modal verbs (slides)</h3><ul class="tight"><li><b>No -s</b> with he / she / it: <span class="ex">He can swim.</span> <span class="bad-line">He cans swim.</span></li><li><b>No do / does</b> for negatives and questions: <span class="ex">She shouldn't stay. Why should she stay?</span> <span class="bad-line">She doesn't should stay.</span></li><li><b>No infinitive or -ing form:</b> <span class="bad-line">to can, canning, to might</span>. Use <i>be able to</i> instead: <span class="ex">I'd like to be able to swim.</span></li></ul><p>Structure: <b>subject + modal + base verb + complement</b>: <span class="ex">I must go to sleep. You should do some exercise.</span></p><p>Other forms: <span class="ex">he could be working</span> (continuous) · <span class="ex">he could have worked</span> (perfect) · <span class="ex">he could have been working</span> (perfect continuous).</p></div>
+<div class="tbl"><table><tr><th>Modal</th><th>Uses (slides)</th><th>Example</th></tr>
+<tr><td>can</td><td>ability, possibility · impossibility (can't) · permission · request</td><td>They can control their own work. We can't fix it. Can you help me?</td></tr>
+<tr><td>could</td><td>past ability · polite permission · polite request · possibility</td><td>Could I borrow your dictionary? Could you say it again more slowly?</td></tr>
+<tr><td>may</td><td>formal permission · possibility</td><td>May I have another cup of coffee? I may finish my homework.</td></tr>
+<tr><td>might</td><td>possibility (less sure)</td><td>They might be eating their dinner now.</td></tr>
+<tr><td>ought to / should</td><td>what is right or correct, advice · expectation</td><td>She ought to finish by next week. Fees should decrease next year.</td></tr>
+<tr><td>shall</td><td>offer · suggestion (with I / we)</td><td>Shall I help you with your luggage? Shall we say 2.30 then?</td></tr>
+<tr><td>will</td><td>instant decision · offer · promise</td><td>I can't see any taxis, so I'll walk. I'll come back on Monday.</td></tr>
+<tr><td>would</td><td>polite permission · request · invitation</td><td>Would you mind waiting a moment? Would you like to play basketball on Friday?</td></tr>
+<tr><td>must</td><td>obligation · strong deduction</td><td>You must wear a seat belt. He has worked all day, so he must be tired.</td></tr></table></div>
+<div class="rule"><h3>Ability: can, could or be able to?</h3><ul class="tight"><li><b>can / can't</b>: ability now. <span class="ex">He can speak 5 languages. I can't lift this box.</span></li><li><b>could / couldn't</b>: general ability in the past. <span class="ex">Julian could play golf when he was ten. I couldn't drive until I was 34.</span></li><li><b>was / were able to</b>: one specific success in the past (= managed to). <span class="ex">I searched for ages, but in the end I was able to find your house.</span> Here <span class="bad-line">could</span> is wrong. In the negative, <i>couldn't</i> is fine: <span class="ex">I couldn't find my glasses.</span></li><li><b>be able to</b> for every other tense: <span class="ex">I will be able to come. I have never been able to sing.</span></li></ul></div>
+<div class="rule"><h3>Asking, giving and responding to advice</h3><ul class="tight"><li><b>Ask:</b> What should I do about…? Could you give me some advice on…? What would you recommend? If you were in my shoes, what would you do?</li><li><b>Give:</b> You should / shouldn't… If I were you, I would… You had better + V. It might be a good idea to… Why don't you…? You ought to… My advice is…</li><li><b>Respond:</b> That's a good idea. Thanks, I'll try that. I hadn't thought of that. I'm not sure that will work for me.</li></ul></div>`,
+vocab:[["nutrition","the study or practice of eating healthy foods"],["diet","the food you usually eat"],["prescription","a written order from a doctor for medicine"],["pharmacy","a shop where you buy medicine"],["symptom","a sign of an illness"],["check-up","a general medical examination"],["fever","a high body temperature"],["cough","pushing air out of the lungs noisily"],["sore throat","a painful throat"],["headache","a pain in your head"],["chronic","lasting a long time or recurring"],["contagious","easily spread from one person to another"],["immunity","the body's ability to resist disease"],["insomnia","difficulty sleeping"],["hypertension","high blood pressure"],["rehabilitation","recovery treatment after surgery or injury"]],
+speak:[["Doctor","What's the matter? How long have you had …? You should … / You must …"],["Patient","I've got a headache / sore throat / fever. It hurts here."],["Advice","Why don't you …? If I were you, I'd … You ought to …"],["Health policy meeting (Arharbi)","Agree on two lifestyle changes (should), one habit to stop (must), one difficulty (may / might / could)."]],
+write:{name:"Opinion essay",steps:["Introduction: general statement + thesis (your main idea).","Body paragraph 1: first cause or idea, with a topic sentence and an example.","Body paragraph 2: second idea or solutions, with examples.","Conclusion: restate the thesis + final thought.","Linking words: first, moreover, however, in addition, therefore, in conclusion.","Arharbi: 180–220 words, causes + solutions. El Imadi: 150–200 words, at least five modals."],model:"essay"},
+quiz:[
+mc("You (should / mustn't) see a doctor if the fever continues.",["should","mustn't"],0,"Advice."),
+mc("You (mustn't / don't have to) smoke here; it is forbidden.",["mustn't","don't have to"],0,"Forbidden = mustn't."),
+mc("Students (don't have to / mustn't) wear a uniform at university; it's not required.",["don't have to","mustn't"],0,"Not required = no necessity."),
+mc("She (could / can) run five kilometres when she was young.",["could","can"],0,"Past ability → could."),
+mc("It (might / must) rain, so take an umbrella.",["might","must"],0,"Possibility."),
+mc("(May / Must) I open the window, please?",["May","Must"],0,"Polite permission."),
+gap("You ______ take antibiotics without a doctor's prescription.",["mustn't","must not","shouldn't","should not","can't","cannot"],"Best answer: mustn't (strong prohibition). Shouldn't (advice) and can't (not allowed) are also correct English, with slightly different meanings."),
+mc("Correct form:",["She cans swim.","She can to swim.","She can swim."],2,"Modal + base verb."),
+mc("If I ______ you, I would see a doctor.",["am","was","were"],2,"Fixed expression for advice: If I were you. (If I was you is heard in informal speech, but write were in the exam.)"),
+gap("You had better (rest) ______.","rest","had better + base verb."),
+mc("You ought ______ drink plenty of water.",["to","—","for"],0,"ought to + V."),
+gap("Vocabulary: The doctor gave me a ______ for the antibiotic.","prescription","Prescription."),
+mc("Vocabulary: easily spread from one person to another",["chronic","contagious","immune"],1,"Contagious."),
+mc("Vocabulary: difficulty sleeping for several nights",["insomnia","asthma","headache"],0,"Insomnia."),
+mc("“Hypertension” refers to …",["high blood pressure","low blood sugar","muscle weakness"],0,"Hyper = high, tension = pressure."),
+mc("Which disease is non-contagious?",["Influenza","Diabetes","Tuberculosis"],1,"Diabetes is not passed from person to person."),
+mc("Reading (El Imadi): How can students reduce stress?",["By sleeping three hours","By taking short breaks and talking to friends","By skipping breakfast"],1,"Breaks and friends.")
+]}
+];
+
+/* ---------- writing models ---------- */
+const MODELS={
+intro:{title:"Self-introduction paragraph (Unit 1)",note:"Uses adverbs of frequency in the right positions.",text:`My name is Yassine Alaoui, and I am a fifth-semester student majoring in chemistry at the Faculty of Sciences Ben M'Sick. I come from Settat, but I now live in Casablanca to be closer to the campus. I chose this programme because I have always been fascinated by how materials react. During my second year, I did a short internship in a water-treatment laboratory, so I already have some practical background. I usually revise my notes after every lecture, and I am rarely late for classes. However, I am sometimes nervous when I speak in front of a large group, so I try to practise presentations with my friends. In the future, I hope to specialise in environmental chemistry and work on clean water projects.`},
+burnout:{title:"Formal reply to your professor's letter on burnout (Unit 2)",note:"Formal layout from the guide: heading, date, inside address, greeting, body, close, name. No P.S.",letter:[["Your address","26, Hay El Mohammadi\nCasablanca, Morocco"],["Date","10 November 2026"],["Inside address","Professor Arharbi\nFaculty of Sciences Ben M'Sick\nAvenue Driss El Harti, B.P. 7955\nSidi Othmane, Casablanca"],["Greeting","Dear Professor Arharbi,"],["P1 · Why you are writing","I am writing in response to your letter about academic burnout and the importance of rest. As a fifth-semester student, I would like to share my experience this semester."],["P2 · Explain the situation","This semester, my workload is heavier than ever. I usually attend lectures from 8:30 a.m. to 6 p.m., and I often revise late at night. During the last weeks of October, I felt exhausted, I had frequent headaches and I found it difficult to concentrate. I sometimes procrastinated because the number of deadlines overwhelmed me."],["P3 · What you do / what you ask","To recover, I now stick to a weekly schedule, I take a ten-minute break every hour, and I never study after midnight. I also go walking with friends on Sundays, which helps me wind down. If possible, I would suggest spreading deadlines more evenly across the semester."],["P4 · Short closing","Thank you for your concern for our well-being. I would be happy to discuss this further, and I can be reached at the email address registered with the faculty."],["Complimentary close","Yours sincerely,"],["Name","Salma Bennani"]]},
+portfolio:{title:"Friendship portfolio (Unit 3)",note:"As you read, find and count the possessive adjectives, the possessive pronouns, and the regular and irregular plurals.",text:`1. My Closest Friend
+My best friend is Nada. Her eyes are dark and her smile is always warm. She is patient, honest and funny. Our friendship started at primary school, and her family and mine are neighbours.
+
+2. Memories We Share
+We have many memories together. Every summer, our families went to the beach, and the children played football with the men while the women prepared lunch. We spent long evenings talking about our dreams.
+
+3. Challenges We Overcame
+In our second year, Nada failed one of her exams. I lent her my notes, and she lent me hers when I was ill. Her problems became ours, and we solved them together.
+
+4. What I Appreciate in Her Friendship
+Nada respects my privacy and keeps my secrets. Her advice is honest, and her support never stops. Many people have acquaintances, but true friendships like ours are rare. My success is partly hers.`},
+room:{title:"Descriptive paragraph — my bedroom (Unit 4)",note:"Topic sentence → description from the door to the window → concluding sentence.",text:`My bedroom is small, but it is the cosiest place in our flat. When you open the door, you can see my bed against the left wall, with a soft rug under it. Next to the bed, there is a small table with a lamp and the books I am reading. Opposite the bed, my wardrobe stands in the corner, and a large mirror hangs on its door. In front of the window, I placed my desk, so I can study in natural light. Above the desk, there is a shelf where I keep my plants and some photos of my family. Between the desk and the wardrobe, I put a comfortable chair for reading. Overall, my bedroom is simple and well organised, and it is special to me because it is where I relax and dream about my future.`},
+inventory:{title:"Inventory — small stationery shop (Unit 5)",note:"Totals checked: quantity × unit price.",table:[["Notebook","40","8","320"],["Blue pens (box of 10)","15","20","300"],["Backpack","6","150","900"],["A4 paper (pack of 500)","12","45","540"],["Calculator","5","120","600"],["Highlighters (set of 4)","20","25","500"]],tableTotal:"3,160",text:`Notes: We have many notebooks and a lot of paper, so we do not need to order any this month. However, we have only a few calculators left, and there are not many backpacks in stock. We must reorder ten calculators and some backpacks before the start of the semester. Highlighters are on sale this week with a 10% discount.`},
+hobby:{title:"Paragraph about a hobby (Unit 6)",note:"Gerunds: started taking, enjoy walking, love meeting, avoid looking, interested in learning. Infinitives: decided to explore, plan to take, hope to organise.",text:`My favourite hobby is photography, and I practise it almost every weekend. I started taking photos when I was sixteen, after my uncle gave me his old camera. At first, I only photographed my family, but soon I decided to explore my city with it. I really enjoy walking through the old medina early in the morning, because the light is soft and the streets are quiet. I also love meeting people and listening to their stories while I work. Photography helps me relax after a long week of studying, and I avoid looking at my phone when I am outside with my camera. I am also interested in learning how to edit pictures, so I plan to take an online course this year. In the future, I hope to organise a small exhibition with my friends from the faculty.`},
+directions:{title:"Formal reply to Jessica — directions to FSBM (Unit 7)",note:"Replies to the letter in Pr. Arharbi's polycopié. Uses prepositions of movement and transport vocabulary.",letter:[["Your address","18 Avenue Hassan II\nMaarif District\nCasablanca 20100\nMorocco"],["Date","20 September 2024"],["Inside address","Ms Jessica Wilson\n12 High Street\nCambridge CB2 3PQ\nUnited Kingdom"],["Greeting","Dear Ms Wilson,"],["P1 · Why you are writing","Thank you for your letter of 16 September. I am pleased to help you find the Faculty of Sciences Ben M'Sick for the scientific event."],["P2 · Explain","The address is: Faculty of Sciences Ben M'Sick, Avenue Driss El Harti, B.P. 7955, Sidi Othmane, Casablanca. The faculty is in the south-east of the city, about thirty minutes by car from the city centre, depending on the traffic."],["P3 · What to do","The easiest option is a red petit taxi. Show the driver the address and ask for the Faculty of Sciences Ben M'Sick; please make sure that the meter is on. City buses also go to Sidi Othmane, but they are crowded during the rush hour, so you should avoid travelling between 8 and 9 a.m. When you arrive, walk through the main gate and go along the main path; signs will lead you past the administration building to the conference hall."],["P4 · Short closing","I hope this information is helpful. Please do not hesitate to contact me if you need any further assistance. I look forward to meeting you at the event."],["Complimentary close","Best regards,"],["Name","Fatima Benmoussa"]]},
+essay:{title:"Opinion essay — Healthy habits for university students (Unit 8)",note:"≈200 words. Modals: should, must, ought to, can, might, don't have to, had better.",text:`Healthy Habits for University Students
+
+Many students neglect their health during the semester, especially before exams. In my opinion, simple daily habits can protect both the body and the mind.
+
+First, students should sleep seven to eight hours every night. A tired brain cannot concentrate, and lack of sleep might cause anxiety and headaches. Moreover, students ought to eat balanced meals instead of convenience foods. For example, a breakfast of bread, eggs and fruit gives more energy than coffee and biscuits.
+
+In addition, physical activity is essential. Students must move at least thirty minutes a day, but they don't have to join an expensive gym: walking to the faculty or playing football with friends is enough. However, stress is also a major problem. Students had better take short breaks while revising and talk to friends or family when they feel overwhelmed.
+
+In conclusion, a healthy lifestyle is not a luxury for students; it is the key to success. If universities and students work together, they can create a campus where a healthy body supports a healthy mind.`},
+informal:{title:"Informal letter to a friend — my routine (Unit 2, El Imadi)",note:"Present simple = routine, present continuous = this week.",text:`Casablanca, 12 November 2026
+
+Dear Sara,
+
+How are you? I hope you and your family are well. Thanks for your last letter; I loved the photos of your new flat!
+
+Life at university is busy. I usually get up at six thirty, have breakfast with my sister and take the tram to the faculty. My lectures start at eight thirty and often finish at five. In the evening, I revise my notes and I rarely go to bed before eleven.
+
+This week is different, though. I am preparing for three exams, so I am studying in the library every afternoon and I am sleeping less than usual. Sometimes I feel exhausted, but my friends and I are taking short breaks together, and that helps a lot.
+
+Write soon and tell me about your new job!
+
+Love,
+Salma`}
+};
+
+/* ---------- tips ---------- */
+const TIPS=`
+<section class="stack"><span class="eyebrow">Reading comprehension</span><h2>How to answer each question type</h2>
+<div class="two">
+<div class="panel"><h3>True / False</h3><p>For a <b>False</b> answer, always write the correction from the text. <span class="ex">False — she comes from Mohammedia.</span> The justification is usually what earns the mark.</p></div>
+<div class="panel"><h3>Comprehension questions</h3><p>Answer in a full sentence, in your own words where possible, and use the tense of the question. <span class="ex">Why did she get up at six? → Because she was nervous.</span></p></div>
+<div class="panel"><h3>Find a synonym in paragraph X</h3><p>Look only in the paragraph given. Match the part of speech: an adjective for an adjective (<i>anxious → worried</i>), a noun for a noun (<i>venue → location</i>).</p></div>
+<div class="panel"><h3>What do these words refer to?</h3><p>Pronouns like <i>their, them, it, these</i> point back to a noun mentioned just before. Read the previous sentence and replace the pronoun to check it makes sense.</p></div>
+<div class="panel"><h3>Main idea / title</h3><p>Read the first and last paragraph. The main idea is usually in the first sentence of the text or the conclusion.</p></div>
+<div class="panel"><h3>Synthesise in 50 words</h3><p>Topic + 2–3 key points + conclusion. No examples, no quotes, no opinions. Count your words.</p></div>
+</div></section>
+<section class="stack"><span class="eyebrow">Writing</span><h2>Where most marks are lost</h2>
+<div class="panel"><ul class="tight">
+<li><b>Layout</b>: both letter tasks say “Respect the layout of a letter”. Check the 7 parts of a formal letter in the Writing lab.</li>
+<li><b>Paragraph form</b>: topic sentence, supporting sentences, concluding sentence. Indentation or a blank line between paragraphs.</li>
+<li><b>Target grammar</b>: each writing task asks for the unit's grammar (adverbs, tenses, modals, gerunds). Use it on purpose and use several.</li>
+<li><b>Linking words</b>: first, then, moreover, in addition, however, as a result, therefore, in conclusion.</li>
+<li><b>Word count</b>: respect the limit given (e.g. 100–120, 150–200, 180–220 words).</li>
+<li><b>Proofread for the classics</b>: he/she/it + s, didn't + base verb, modal + base verb, people/children are, information/advice have no plural.</li>
+</ul></div></section>
+<section class="stack"><span class="eyebrow">Revision plan</span><h2>A simple order of work</h2>
+<div class="panel"><ul class="tight">
+<li>Read each unit's grammar card, then do its practice until you score at least 90%.</li>
+<li>Flip the vocabulary cards: say the definition before you open each card.</li>
+<li>Take the mock exam several times; each attempt draws different questions.</li><li>Open My mistakes every day and clear the list.</li><li>Do every worksheet in each unit until you score full marks.</li><li>Paste each piece of writing into the writing checker before you compare it with the model.</li>
+<li>Write one model task from memory per day (letter, paragraph, essay) and compare with the model in the Writing lab.</li>
+</ul></div></section>`;
+
+/* ---------- rendering ---------- */
+const app=document.getElementById("app");
+const ROUTES=[["home","Home"],...UNITS.map(u=>["u"+u.n,"Unit "+u.n]),["full-exam","Full exam"],["exam","Quick quiz"],["reading","Reading"],["mistakes","My mistakes"],["writing","Writing lab"],["errors","Error clinic"],["tips","Exam tips"]];
+function renderTabs(cur){
+  document.getElementById("tabs").innerHTML=ROUTES.map(([id,l])=>`<a href="#${id}"${id===cur?' aria-current="page"':''}>${l}</a>`).join("");
+  const a=document.querySelector('#tabs a[aria-current]'); if(a) a.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function best(n){return store.get("best-u"+n,null)}
+
+function home(){
+  const examBest=store.get("best-exam",null);
+  app.innerHTML=`<div class="stack-lg">
+  <section class="stack"><span class="eyebrow">Semester 5 · 2026–2027 · Faculty of Sciences Ben M'Sick</span>
+  <h1>Everything in <mark>Into English</mark>, ready to practise.</h1>
+  <p class="lede">Eight units, both versions of the polycopié, your professor's worksheets and slides, every grammar rule, the vocabulary, more than 450 corrected questions, a writing checker and model answers for each writing task.</p></section>
+  <div class="cta-row">
+    <a class="cta primary" href="#full-exam"><strong>Full exam /20</strong><small>${(()=>{const h=store.get("full-exams",[]);return h.length?"Best mark: "+Math.max(...h.map(x=>x.m))+"/20":"Reading, language and writing, marked by Claude"})()}</small></a>
+    <a class="cta" href="#reading"><strong>Reading</strong><small>16 full texts from both polycopiés, with exam questions</small></a>
+    <a class="cta" href="#exam"><strong>Quick quiz /20</strong><small>${examBest!==null?"Best score: "+examBest+"/20":"20 mixed questions from all units"}</small></a>
+    <a class="cta" href="#mistakes"><strong>My mistakes</strong><small>${store.get("mistakes",[]).length?store.get("mistakes",[]).length+" questions to fix":"Your wrong answers, ready to retry"}</small></a>
+    <a class="cta" href="#writing"><strong>Writing lab</strong><small>Timed writing marked by Claude, checker, 9 model answers</small></a>
+    <a class="cta" href="#errors"><strong>Error clinic</strong><small>French and Darija traps, spelling, letter layout</small></a>
+    <a class="cta" href="#tips"><strong>Exam tips</strong><small>True/False, synonyms, references, writing</small></a>
+  </div>
+  <section class="stack"><h2>Units</h2>
+  <div class="grid">${UNITS.map(u=>{const b=best(u.n);const pct=b?Math.round(b[0]/b[1]*100):0;return `<a class="unitcard" href="#u${u.n}"><span class="num">UNIT ${u.n}</span><h3>${u.title}</h3><span class="gram">${u.grammarName}</span><div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div><span class="meter-label">${b?`Best practice: ${b[0]}/${b[1]}`:`${u.quiz.length} questions · not started`}</span></a>`}).join("")}</div></section>
+  </div>`;
+}
+
+let unitTab="grammar";
+function unitView(n){
+  const u=UNITS[n-1];
+  const tabs=[["grammar","Grammar"],["vocab","Vocabulary"],["reading","Reading"],["practice","Practice"],["speak","Speak & write"]];
+  if(WS[u.n])tabs.splice(4,0,["ws","Worksheets"]);
+  app.innerHTML=`<div class="stack-lg"><section class="stack"><span class="eyebrow">Unit ${u.n} · ${u.grammarName}</span><h1>${u.title}</h1></section>
+  <div class="subtabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" id="st-${k}" aria-selected="${k===unitTab}" data-k="${k}">${l}</button>`).join("")}</div>
+  <div id="pane" class="stack"></div></div>`;
+  app.querySelectorAll(".subtabs button").forEach(b=>b.onclick=()=>{unitTab=b.dataset.k;unitView(n)});
+  const pane=document.getElementById("pane");
+  if(unitTab==="grammar") pane.innerHTML=`<div class="panel stack">${u.grammar}</div><div><button class="btn-primary" id="go-prac">Practise this unit →</button></div>`;
+  if(unitTab==="vocab") vocabView(pane,u);
+  if(unitTab==="reading"&&typeof readingList==="function") {readingList(pane,u.n);} else if(unitTab==="reading") pane.innerHTML=u.reading.map(r=>`<div class="panel stack"><span class="tag">${r.src}</span><h3>${r.title}</h3><p>${r.gist}</p><ul class="tight">${r.keys.map(k=>`<li>${k}</li>`).join("")}</ul></div>`).join("")+`<p class="lede">Questions on these texts are in the Practice tab. See Exam tips for how to answer True/False, synonyms and reference questions.</p>`;
+  if(unitTab==="practice") quizView(pane,u.quiz.map(q=>Object.assign({unit:u.n},q)),{key:"best-u"+u.n});
+  if(unitTab==="speak"){
+    const m=MODELS[u.write.model];
+    pane.innerHTML=`<div class="panel stack"><h3>Useful expressions</h3>${u.speak.map(([h,t])=>`<div class="rule"><b>${h}</b><p>${t}</p></div>`).join("")}</div>
+    <div class="panel stack"><h3>Writing: ${u.write.name}</h3><ul class="tight">${u.write.steps.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+    ${modelHTML(u.write.model,true)}${u.n===2?modelHTML("informal",false):""}`;
+  }
+  if(unitTab==="ws") wsView(pane,u);
+  const gp=document.getElementById("go-prac"); if(gp) gp.onclick=()=>{unitTab="practice";unitView(n);window.scrollTo(0,0)};
+}
+
+function vocabView(pane,u){
+  pane.innerHTML=`<div class="toolbar"><button id="v-all">Show all definitions</button><button id="v-none">Hide all</button><button id="v-shuf">Shuffle</button><button id="v-test" class="btn-primary">Test me</button><span class="meter-label">Tap a word to check the definition</span></div><div class="cards" id="cards"></div>`;
+  let list=u.vocab.slice();
+  const draw=(open)=>{document.getElementById("cards").innerHTML=list.map(([w,d],i)=>`<button class="flash${open?" open":""}" data-i="${i}" aria-pressed="${!!open}"><span class="w">${w}</span><span class="d"${open?"":" hidden"}>${d}</span><span class="hint"${open?" hidden":""}>Tap to reveal</span></button>`).join("");
+    document.querySelectorAll(".flash").forEach(c=>c.onclick=()=>{const o=c.classList.toggle("open");c.setAttribute("aria-pressed",o);c.querySelector(".d").hidden=!o;c.querySelector(".hint").hidden=o})};
+  draw(false);
+  document.getElementById("v-all").onclick=()=>draw(true);
+  document.getElementById("v-none").onclick=()=>draw(false);
+  document.getElementById("v-shuf").onclick=()=>{list.sort(()=>Math.random()-.5);draw(false)};
+  document.getElementById("v-test").onclick=()=>vocabTest(pane,u);
+}
+
+function examView(){
+  const pool=[];UNITS.forEach(u=>u.quiz.forEach(q=>pool.push(Object.assign({unit:u.n},q))));
+  // balanced draw: 2 per unit + 4 random extras
+  const pick=[];UNITS.forEach(u=>{const p=pool.filter(q=>q.unit===u.n).sort(()=>Math.random()-.5);pick.push(...p.slice(0,2))});
+  const rest=pool.filter(q=>!pick.includes(q)).sort(()=>Math.random()-.5);pick.push(...rest.slice(0,4));
+  pick.sort(()=>Math.random()-.5);
+  app.innerHTML=`<div class="stack-lg"><section class="stack"><span class="eyebrow">Quick quiz · 20 questions · 1 point each</span><h1>Aim for <mark>20/20</mark></h1><p class="lede">Questions are drawn from all eight units, two or more per unit. Corrections appear only when you grade. Every new exam is a different mix.</p></section><div id="pane" class="stack"></div></div>`;
+  quizView(document.getElementById("pane"),pick,{exam:true});
+}
+
+function modelHTML(id,open){
+  const m=MODELS[id];let body="";
+  if(m.letter) body=`<div class="letter">${m.letter.map(([l,t])=>`<div class="part"><span class="lab">${l}</span><p>${esc(t)}</p></div>`).join("")}</div>`;
+  else body=`<div class="modeltext stack">${m.table?`<div class="tbl"><table><tr><th>Item</th><th>Quantity</th><th>Unit price (MAD)</th><th>Total (MAD)</th></tr>${m.table.map(r=>`<tr>${r.map((c,j)=>`<td${j?' class="num"':""}>${c}</td>`).join("")}</tr>`).join("")}<tr><td><b>Total stock value</b></td><td></td><td></td><td class="num"><b>${m.tableTotal}</b></td></tr></table></div>`:""}<p>${esc(m.text)}</p></div>`;
+  return `<details class="model"${open?" open":""}><summary>Model: ${m.title}</summary><div class="inner"><span class="meter-label">${m.note}</span>${body}</div></details>`;
+}
+
+function writingView(){
+  const parts=[["1 · Heading","Your address (the writer's), 2–3 lines, with the postal code."],["2 · Date","With a blank line above and below. e.g. 10 November 2026"],["3 · Inside address","Name and position of the person you write to, then their address."],["4 · Greeting","Dear Mr Smith / Dear Professor Arharbi / Dear Sir or Madam — the guide ends it with a colon; your professor's model letters use a comma. Choose one and be consistent."],["5 · Body","3–5 paragraphs, a blank line between each, no indentation needed."],["6 · Complimentary close","Best regards, / Yours sincerely, (name known) / Yours faithfully, (Dear Sir or Madam) — followed by a comma."],["7 · Signature line","Your signature, then your name. A formal letter never has a P.S."]];
+  const paras=[["Paragraph 1","Who you are and why you are writing. Short, about three sentences, no details."],["Paragraph 2","Details and explanation of what you mentioned in paragraph 1."],["Paragraph 3 (optional)","More information or another topic, only if really needed."],["Next paragraph","What you want the reader to do: ask for information, a refund, a meeting…"],["Last paragraph","Short: thank the reader, give your email or phone if you need a reply."]];
+  app.innerHTML=`<div class="stack-lg"><section class="stack"><span class="eyebrow">Writing lab</span><h1>Layouts and model answers</h1><p class="lede">Your exam writing tasks ask you to “respect the layout”. Learn the structure first, then read the models and try to rewrite them from memory.</p></section>
+  <section class="stack" id="timed"></section>
+  <section class="stack" id="checker"></section>
+  <section class="stack"><h2>The formal letter: 7 parts, fully blocked</h2><p class="lede">Everything is aligned to the left, with a blank line between sections. It fits on one page.</p>
+  <div class="two"><div class="letter">${parts.map(([l,t])=>`<div class="part"><span class="lab">${l}</span><p>${t}</p></div>`).join("")}</div>
+  <div class="panel stack"><h3>The body, paragraph by paragraph</h3>${paras.map(([h,t])=>`<div class="rule"><b>${h}</b><p>${t}</p></div>`).join("")}<h3>Five types of formal letter</h3><p>Complaint · job application · request for information · apology · letter to the editor.</p></div></div></section>
+  <section class="stack"><h2>Informal letter</h2><div class="panel"><ul class="tight"><li>Date (and town) at the top.</li><li>Greeting: Dear Sara, / Hi Youssef,</li><li>Opening line: How are you? I hope you are well. Thanks for your letter.</li><li>One idea per paragraph.</li><li>Closing line: Write soon! / Hope to hear from you soon. / Can't wait to see you!</li><li>Sign-off: Best wishes, / Love, + your first name.</li></ul></div></section>
+  <section class="stack"><h2>Paragraph and essay</h2><div class="two"><div class="panel"><h3>Paragraph</h3><ul class="tight"><li><b>Topic sentence</b>: the main idea.</li><li><b>Supporting sentences</b>: explanations, examples, details.</li><li><b>Concluding sentence</b>: sums up or gives a final thought.</li><li>Linking words between ideas.</li></ul></div><div class="panel"><h3>Essay</h3><ul class="tight"><li><b>Introduction</b>: general statement + thesis.</li><li><b>Body paragraphs</b>: one idea each, topic sentence + example.</li><li><b>Conclusion</b>: restate the thesis + final thought.</li><li>first, moreover, however, in addition, therefore, in conclusion.</li></ul></div></div></section>
+  <section class="stack"><h2>Model answers</h2>${["burnout","informal","directions","essay","intro","room","hobby","portfolio","inventory"].map(id=>modelHTML(id,false)).join("")}</section></div>`;
+  if(typeof renderTimed==="function")renderTimed();
+  renderChecker();
+}
+
+function tipsView(){app.innerHTML=`<div class="stack-lg"><section class="stack"><span class="eyebrow">Exam tips</span><h1>How to collect every point</h1></section>${TIPS}</div>`}
+
+function route(){
+  let h=(location.hash||"#home").slice(1);
+  if(!ROUTES.some(r=>r[0]===h))h="home";
+  renderTabs(h);
+  if(h==="home")home();
+  else if(h==="exam")examView();
+  else if(h==="writing")writingView();
+  else if(h==="tips")tipsView();
+  else if(h==="mistakes")mistakesView();
+  else if(h==="errors")errorsView();
+  else if(h==="full-exam"){if(typeof fullExamView==="function")fullExamView();else app.innerHTML='<p class="meter-label">Loading…</p>'}
+  else if(h==="reading"){if(typeof readingPage==="function")readingPage();else app.innerHTML='<p class="meter-label">Loading…</p>'}
+  else{unitTab="grammar";unitView(+h.slice(1))}
+  window.scrollTo(0,0);
+}
+/* ---------- v2: worksheets, mistakes bank, error clinic, writing checker ---------- */
+const fl=(q,a,why)=>({t:"fill",q,a:a.map(x=>Array.isArray(x)?x:[x]),why});
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const IRREG=[["be","was / were",["was/were","was","were","was / were"]],["begin","began"],["break","broke"],["bring","brought"],["buy","bought"],["catch","caught"],["choose","chose"],["come","came"],["cut","cut"],["do","did"],["drink","drank"],["drive","drove"],["eat","ate"],["fall","fell"],["feel","felt"],["find","found"],["fly","flew"],["forget","forgot"],["get","got"],["give","gave"],["go","went"],["grow","grew"],["have","had"],["hear","heard"],["hold","held"],["hurt","hurt"],["keep","kept"],["know","knew"],["leave","left"],["lose","lost"],["make","made"],["meet","met"],["pay","paid"],["put","put"],["read","read"],["ride","rode"],["ring","rang"],["run","ran"],["say","said"],["see","saw"],["sell","sold"],["send","sent"],["shine","shone"],["sing","sang"],["sit","sat"],["sleep","slept"],["speak","spoke"],["spend","spent"],["stand","stood"],["swim","swam"],["take","took"],["teach","taught"],["tell","told"],["think","thought"],["throw","threw"],["understand","understood"],["wake","woke"],["wear","wore"],["win","won"],["write","wrote"]];
+const SPELL=[["walk","-ed","walked"],["play","-ed","played"],["like","-ed","liked"],["move","-ed","moved"],["carry","-ed","carried"],["study","-ed","studied"],["plan","-ed","planned"],["stop","-ed","stopped"],["arrive","-ed","arrived"],["cry","-ed","cried"],["stay","-ed","stayed"],["travel","-ed",["travelled","traveled"]],["play","-ing","playing"],["study","-ing","studying"],["fly","-ing","flying"],["dance","-ing","dancing"],["make","-ing","making"],["write","-ing","writing"],["see","-ing","seeing"],["agree","-ing","agreeing"],["die","-ing","dying"],["lie","-ing","lying"],["tie","-ing","tying"],["run","-ing","running"],["put","-ing","putting"],["stop","-ing","stopping"],["swim","-ing","swimming"],["sit","-ing","sitting"],["begin","-ing","beginning"],["shine","-ing","shining"]];
+const WS={
+1:[
+ {id:"adv-place",src:"Worksheet · Adverbs",title:"Put the adverb in the right place",intro:"Write the whole sentence. Adverbs like always, never, often go before the main verb; expressions like once a week go at the end.",items:[
+  gap("She goes to bed early. (always)","She always goes to bed early","Before the main verb."),
+  gap("We watch TV. (never)","We never watch TV","Before the main verb."),
+  gap("Julie and Tom go to the cinema. (often)","Julie and Tom often go to the cinema","Before the main verb."),
+  gap("Alex meets John. (once a week)","Alex meets John once a week","Definite frequency goes at the end."),
+  gap("I eat fast food. (sometimes)",["I sometimes eat fast food","Sometimes I eat fast food","I eat fast food sometimes"],"Before the verb, or at the start or end."),
+  gap("They cook at home. (hardly ever)","They hardly ever cook at home","Before the main verb."),
+  gap("He studies English. (every night)","He studies English every night","Definite frequency goes at the end."),
+  gap("You drink coffee. (normally)",["You normally drink coffee","Normally you drink coffee","Normally, you drink coffee"],"Before the main verb."),
+  gap("I go to the park. (rarely)","I rarely go to the park","Before the main verb."),
+  gap("They go to a restaurant. (from time to time)",["They go to a restaurant from time to time","From time to time they go to a restaurant","From time to time, they go to a restaurant"],"At the end (or the start)."),
+  gap("You visit your parents. (several times a year)","You visit your parents several times a year","At the end."),
+  gap("She goes to museums. (seldom)","She seldom goes to museums","Before the main verb.")]},
+ {id:"adv-abcd",src:"Worksheet · Adverbs",title:"Parts A to D: choose, place, complete, correct",items:[
+  fl("I {} drink coffee in the morning. It's a daily habit. (100%)",["always"],"100% = always."),
+  fl("She {} eats meat because she is a vegetarian. (0%)",["never"],"0% = never."),
+  fl("We {} go to the beach in summer, but not every year. (50%)",["sometimes"],"50% = sometimes."),
+  fl("He {} arrives late. He is almost always on time. (10%)",[["rarely","seldom"]],"10% = rarely / seldom."),
+  fl("They {} play football on weekends. It's what they do most weeks. (80%)",[["usually","often"]],"Most weeks = usually."),
+  gap("Place the adverb: She is late for class. (often)","She is often late for class","After be."),
+  gap("Place the adverb: I check my emails in the evening. (usually)",["I usually check my emails in the evening","Usually I check my emails in the evening","Usually, I check my emails in the evening"],"Before the main verb."),
+  gap("Place the adverb: He doesn't eat breakfast. (always)","He doesn't always eat breakfast","After the auxiliary doesn't."),
+  gap("Place the adverb: My brother is angry. (rarely)","My brother is rarely angry","After be."),
+  gap("Place the adverb: We visit our grandparents on Sundays. (sometimes)",["We sometimes visit our grandparents on Sundays","Sometimes we visit our grandparents on Sundays","Sometimes, we visit our grandparents on Sundays"],"Before the main verb."),
+  fl("The sun {} rises in the east. (100%)",["always"],"A fact, 100%."),
+  fl("I {} watch TV. I don't have one. (0%)",["never"],"0%."),
+  fl("My teacher {} gives us homework, about three times a week.",[["often","usually","frequently"]],"Three times a week = often."),
+  fl("It {} snows in Casablanca. It's very rare.",[["rarely","seldom","hardly ever"]],"Very rare = rarely / hardly ever."),
+  fl("Students {} study hard before exams.",[["usually","always","often","sometimes","frequently","normally"]],"Several answers are possible."),
+  gap("Correct the mistake: I go never to the gym.","I never go to the gym","Before the main verb."),
+  gap("Correct the mistake: She always is happy.","She is always happy","After be."),
+  gap("Correct the mistake: He usually doesn't late.",["He isn't usually late","He is usually not late","He is not usually late","He usually isn't late"],"Late is an adjective, so you need be, not do."),
+  mc("Correct the word order and the meaning: “Often I drink tea in the afternoon, but I don't like it.”",["I often drink tea in the afternoon, but I don't like it.","I rarely drink tea in the afternoon because I don't like it.","I drink often tea in the afternoon, but I don't like it."],1,"The adverb goes before the main verb, and the logic must work: if you don't like tea, you rarely drink it. (I often drink tea in the afternoon because I like it is also correct.)"),
+  gap("Correct the mistake: They are sometimes go to the cinema.","They sometimes go to the cinema","No be with another main verb.")]}
+],
+2:[
+ {id:"ps-pc-sheet",src:"Worksheet · Present simple or continuous",title:"Present simple or present continuous?",intro:"Habit, fact, routine: present simple. Now, this week, a plan for the future: present continuous.",items:[
+  fl("You {} (not / like) chocolate.",[["don't like","do not like"]],"A fact about you → present simple."),
+  fl("She {} (not / study) at the moment.",[["isn't studying","is not studying","'s not studying"]],"At the moment → continuous."),
+  fl("We often {} (go) to the cinema.",["go"],"Often → simple."),
+  fl("He usually {} (not / do) his homework.",[["doesn't do","does not do"]],"Habit → doesn't + base verb."),
+  fl("They {} (not / eat) rice every day.",[["don't eat","do not eat"]],"Every day → simple."),
+  fl("We {} (not / study) every night.",[["don't study","do not study"]],"Every night → simple."),
+  fl("{} (you / like) spicy food?",["do you like"],"Like is stative → simple."),
+  fl("{} (she / go) to Scotland often?",["does she go"],"Often → simple question."),
+  fl("{} (he / eat) now?",["is he eating"],"Now → continuous."),
+  fl("We {} (go) to the cinema this weekend.",[["are going","'re going"]],"A plan for the future → continuous."),
+  fl("They {} (study) now.",[["are studying","'re studying"]],"Now."),
+  fl("I {} (clean) the kitchen every day.",["clean"],"Every day."),
+  fl("She {} (work) every Sunday.",["works"],"She + s."),
+  fl("We {} (not / sleep) now.",[["aren't sleeping","are not sleeping","'re not sleeping"]],"Now."),
+  fl("He {} (not / go) to the park very often.",[["doesn't go","does not go"]],"Very often → simple."),
+  fl("It {} (rain) a lot here.",["rains"],"General fact."),
+  fl("I {} (go) on holiday tomorrow.",[["am going","'m going"]],"An arrangement → continuous."),
+  fl("How long {} (she / stay) in London?",["is she staying"],"A temporary stay."),
+  fl("I often {} (read) at night.",["read"],"Often."),
+  fl("We {} (not / drink) much wine.",[["don't drink","do not drink"]],"General habit.")]}
+],
+3:[
+ {id:"plural-1",src:"Worksheet · Plural nouns",title:"Plural nouns, exercise 1",items:[["cat","cats","+s"],["book","books","+s"],["bus","buses","+es after s"],["box","boxes","+es after x"],["baby","babies","consonant + y → ies"],["city","cities","consonant + y → ies"],["leaf","leaves","-f → ves"],["knife","knives","-fe → ves"],["wolf","wolves","-f → ves"],["tomato","tomatoes","-o → oes"],["potato","potatoes","-o → oes"],["child","children","irregular"],["man","men","irregular"],["woman","women","irregular"],["foot","feet","irregular"],["tooth","teeth","irregular"],["mouse","mice","irregular"],["person","people","irregular"],["goose","geese","irregular"],["sheep","sheep","no change"],["deer","deer","no change"],["fish","fish","no change (fishes only for different species)"],["ox","oxen","irregular"],["cactus",["cacti","cactuses"],"-us → i (cactuses is also correct)"],["analysis","analyses","-is → es"]].map(([s,p,w])=>gap(`Plural of “${s}”`,p,w))},
+ {id:"plural-2",src:"Worksheet · Plural nouns",title:"Plural nouns, exercise 2: scientific words",intro:"Latin and Greek plurals. You will meet them in your science courses.",items:[["phenomenon","phenomena","-on → a"],["criterion","criteria","-on → a"],["curriculum",["curricula","curriculums"],"-um → a"],["medium",["media","mediums"],"-um → a"],["bacterium","bacteria","-um → a"],["thesis","theses","-is → es"],["crisis","crises","-is → es"],["hypothesis","hypotheses","-is → es"],["diagnosis","diagnoses","-is → es"],["index",["indices","indexes"],"-ex → ices (indexes also used)"],["appendix",["appendices","appendixes"],"-ix → ices"],["formula",["formulae","formulas"],"-a → ae (formulas also correct)"],["memorandum",["memoranda","memorandums"],"-um → a"],["datum","data","-um → a"],["stimulus","stimuli","-us → i"],["focus",["foci","focuses"],"-us → i (focuses also correct)"],["radius",["radii","radiuses"],"-us → i"],["syllabus",["syllabi","syllabuses"],"-us → i (syllabuses also correct)"],["alumnus","alumni","-us → i"]].map(([s,p,w])=>gap(`Plural of “${s}”`,p,w))}
+],
+4:[
+ {id:"past-sheet",src:"Worksheet · Past simple or continuous",title:"Past simple or past continuous?",intro:"Long action in progress → was / were + V-ing. Short action, or one action after another → past simple.",items:[
+  fl("What {} (you / do) when I {} (call) you last night?",["were you doing","called"],"Long action interrupted by a short one."),
+  fl("I {} (sit) in a café when you {} (call).",["was sitting","called"],"Long action + when + short action."),
+  fl("When you {} (arrive) at the party, who {} (be) there?",["arrived","was"],"Two finished facts → past simple."),
+  fl("Susie {} (watch) a film when she {} (hear) the noise.",["was watching","heard"],"Background + interruption."),
+  fl("Yesterday I {} (go) to the library, next I {} (have) a swim, later I {} (meet) Julie for a coffee.",["went","had","met"],"A sequence of finished actions → past simple."),
+  fl("We {} (play) tennis when John {} (hurt) his ankle.",["were playing","hurt"],"Hurt → hurt → hurt."),
+  fl("What {} (they / do) at 10pm last night? It {} (be) really noisy.",["were they doing","was"],"In progress at a specific time."),
+  fl("He {} (take) a shower when the telephone {} (ring).",["was taking","rang"],"Ring → rang."),
+  fl("He {} (be) in the shower when the telephone {} (ring).",["was","rang"],"Be is a state: was, not “was being”."),
+  fl("When I {} (walk) into the room, everyone {} (work).",["walked","was working"],"Everyone takes a singular verb: was."),
+  fl("It {} (be) a day last September. The sun {} (shine), the birds {} (sing). I {} (walk) along the street when I {} (meet) an old friend.",["was","was shining","were singing","was walking","met"],"Background description → continuous; the event → simple."),
+  fl("He {} (live) in Russia when the Revolution {} (start).",[["was living","lived"],"started"],"Background situation + event."),
+  fl("When her train {} (get) to the station, we {} (wait) on the platform.",["got","were waiting"],"We were already waiting."),
+  fl("He {} (be) so annoying! He {} (always / leave) his things everywhere.",["was",["was always leaving","always left"]],"always + past continuous = an annoying habit."),
+  fl("On holiday we {} (visit) Rome, {} (see) the Vatican, and {} (spend) a few days at the beach.",["visited","saw","spent"],"A list of finished actions."),
+  fl("Why {} (you / stand) on a chair when I {} (come) into the room?",["were you standing","came"],"Come → came."),
+  fl("They {} (live) in Germany when they {} (be) young.",[["lived","were living"],"were"],"A past situation."),
+  fl("At 7pm yesterday, we {} (listen) to music.",["were listening"],"Specific time → continuous."),
+  fl("When I {} (leave) the house, it {} (snow).",["left","was snowing"],"Background weather → continuous."),
+  fl("He {} (work) in a bank when he {} (meet) his wife.",["was working","met"],"Background + event.")]},
+ {id:"in-on-at",src:"Worksheet · Prepositions of place",title:"In, on or at?",intro:"at = a point · in = inside a space · on = a surface.",items:[
+  fl("He's swimming {} the river.",["in"],"Inside the water."),
+  fl("Where's Julie? She's {} school.",["at"],"Fixed: at school."),
+  fl("The plant is {} the table.",["on"],"A surface."),
+  fl("There is a spider {} the bath.",["in"],"Inside the bath."),
+  fl("Please put those apples {} the bowl.",["in"],"Inside the bowl."),
+  fl("Frank is {} holiday for three weeks.",["on"],"Fixed: on holiday."),
+  fl("There are two pockets {} this bag.",["in"],"Inside."),
+  fl("I read the story {} the newspaper.",["in"],"Fixed: in the newspaper."),
+  fl("The cat is sitting {} the chair.",["on"],"A surface."),
+  fl("Lucy was standing {} the bus stop.",["at"],"A point."),
+  fl("I'll meet you {} the cinema.",["at"],"A meeting point."),
+  fl("She hung a picture {} the wall.",["on"],"A vertical surface."),
+  fl("John is {} the garden.",["in"],"An area with limits."),
+  fl("There's nothing {} TV tonight.",["on"],"Fixed: on TV."),
+  fl("I stayed {} home all weekend.",["at"],"Fixed: at home."),
+  fl("When I called Lucy, she was {} the bus.",["on"],"Public transport: on the bus / train / plane."),
+  fl("There was a spider {} the ceiling.",["on"],"The ceiling is a surface."),
+  fl("Unfortunately, Mrs Brown is {} hospital.",["in"],"Fixed: in hospital (as a patient)."),
+  fl("Don't sit {} the table, sit {} a chair.",["on","on"],"Surfaces."),
+  fl("There are four cushions {} the sofa.",["on"],"A surface.")]},
+ {id:"place-deck",src:"Slides · Prepositions of place",title:"Over, above, below, under, between, among…",items:[
+  mc("There were ______ 1,000 people at the station.",["over","above","on"],0,"With numbers, over = more than."),
+  mc("He had a towel ______ his face.",["above","over","among"],1,"Over = covering."),
+  mc("It is fifteen degrees ______ zero today.",["over","above","on"],1,"A point on a scale → above / below."),
+  mc("The temperature fell to three degrees ______ zero.",["below","down","at"],0,"A point on a scale → below / above."),
+  mc("Her shoes were ______ the bed.",["under","below","between"],0,"Physically lower and covered → under."),
+  mc("A narrow path ran ______ two rows of houses.",["among","between","opposite"],1,"Two → between."),
+  mc("The green apple is ______ the red ones.",["between","among","next"],1,"Many → among."),
+  mc("Our office is right ______ the police station.",["opposite to","opposite","in front"],1,"Never “opposite to”."),
+  mc("I noticed a policeman standing ______.",["near","nearby","close to"],1,"Nearby can stand alone, without a noun."),
+  mc("Jane's house is ______ the beach.",["close to","nearby","among"],0,"Close to / near + noun."),
+  mc("Lucy was waiting ______ the back of the bus.",["at","in","on"],0,"at the back / front / top / bottom."),
+  mc("The picture is ______ the front cover of the magazine.",["at","in","on"],2,"On a surface."),
+  mc("There are some cows ______ the field.",["at","on","in"],2,"In an area."),
+  mc("There is a mirror ______ the washbasin.",["above","under","among"],0,"Higher than another object, not touching it → above (over is also possible).")]},
+ {id:"irregular",src:"Drill · Irregular verbs",title:"Irregular verbs: past simple",intro:"25 random verbs each time from the list in your slides. Press Start again for a new set.",count:25,items:()=>shuf(IRREG).slice(0,25).map(([b,p,alt])=>gap(`Past simple of “${b}”`,alt||[p],`${b} → ${p}`))},
+ {id:"spelling",src:"Slides · Spelling rules",title:"Spelling: -ed and -ing",intro:"Write the form asked. Check the rules in the Grammar tab: double the consonant, drop the e, y → ied, ie → ying.",items:SPELL.map(([b,e,f])=>gap(`${b} + ${e}`,f,`${b} → ${Array.isArray(f)?f[0]:f}`))}
+],
+5:[
+ {id:"quant-a",src:"Worksheet · Quantifiers",title:"Quantifiers A: choose the correct quantifier",intro:"Type the correct word from each pair.",items:[
+  fl("I didn't have {} (any / no) money, so I asked him to lend me {} (some / any).",["any","some"],"After a negative verb → any; an offer or request → some."),
+  fl("{} (All / Every) of us had eaten a big lunch, so we didn't want {} (much / many) dinner.",["All","much"],"Every is never followed by of; dinner is uncountable → much."),
+  fl("As there were {} (none / no) lessons that day, {} (none / any) of the students were at school.",["no","none"],"No + noun; none of + group."),
+  fl("Although I'd invited {} (all / every) my classmates to my party, not {} (much / many) of them turned up.",["all","many"],"All + plural noun; classmates are countable → many."),
+  fl("I baked {} (a few / little) potatoes and served them with {} (a little / lot) cheese.",["a few","a little"],"Potatoes are countable → a few; cheese is uncountable → a little.")]},
+ {id:"quant-b",src:"Worksheet · Quantifiers",title:"Quantifiers B: match the halves",intro:"Choose the right ending, with the correct quantifier.",items:[
+  mc("Do you mind waiting? I'll be with you in a …",["few minutes.","some minutes.","little free time."],0,"in a few minutes: a few + plural countable noun."),
+  mc("Now that she's got a boyfriend, she spends …",["most of her time with him.","many of her time with him.","much friends."],0,"Time is uncountable: most of her time (many is for countable nouns)."),
+  mc("The soup is vegetarian. It doesn't contain …",["any meat.","no meat.","some from the market."],0,"After a negative verb (doesn't), use any, not no."),
+  mc("We couldn't see the ground because so …",["much snow had fallen.","many snow had fallen.","a lot of weight."],0,"Snow is uncountable → so much snow."),
+  mc("Our teacher was angry because …",["none of us had done our homework.","all of us had done our homework.","no water in it at the moment."],0,"The teacher is angry, so nobody did it → none of us."),
+  mc("You can't swim in the pool. There's …",["no water in it at the moment.","any water in it at the moment.","none of us had done our homework."],0,"Affirmative verb (there's) + no; any needs a negative verb."),
+  mc("I hardly recognised Judy as she'd put on …",["a lot of weight.","much weight.","many friends."],0,"In affirmative sentences, a lot of is more natural than much."),
+  mc("Ian is not very sociable, so he doesn't have …",["many friends.","much friends.","few minutes."],0,"Friends are countable → many."),
+  mc("I really felt like some grapes, so I bought …",["some from the market.","any from the market.","no meat."],0,"Affirmative → some."),
+  mc("Since starting my new job, I've had very …",["little free time.","few free time.","many friends."],0,"Time is uncountable → very little.")]},
+ {id:"quant-c",src:"Worksheet · Quantifiers",title:"Quantifiers C: complete the sentences",intro:"Use: any, some, a lot, much, none, a few, a little, all, many, no.",items:[
+  fl("There's {} milk left in the carton. It's empty. I'll go and buy {} more.",["no","some"],"Empty → no milk; buy some more."),
+  fl("There's quite {} of petrol in the car, so we don't need to get {} today.",["a lot","any"],"quite a lot of; after a negative verb → any."),
+  fl("So {} rain had fallen that nearly {} the fields were flooded.",["much","all"],"Rain is uncountable → so much; nearly all the fields."),
+  fl("{} of us could believe that she had so {} kids. She looked too young.",["None","many"],"None of us (nobody); kids are countable → so many."),
+  fl("Apart from {} apples and {} milk, the fridge is completely empty.",["a few","a little"],"Apples are countable → a few; milk is uncountable → a little.")]},
+ {id:"quant-slides",src:"Slides · Quantifiers",title:"Quantifiers from the lesson slides",intro:"fewer / less, each / every, all / both, either / neither, no / none, enough, too much / too many, a number of / an amount of.",items:[
+  mc("There are ______ cars in the city centre today.",["fewer","less"],0,"Cars are countable → fewer."),
+  mc("I drink ______ coffee now than last year.",["fewer","less"],1,"Coffee is uncountable → less."),
+  mc("______ student must participate in the debate.",["Every","All"],0,"Every + singular noun."),
+  mc("______ of the rooms has a window.",["Each","Every"],0,"Each of + plural noun; every is never followed by of."),
+  mc("I have two sisters. ______ of them live in Rabat.",["All","Both"],1,"Two people → both."),
+  mc("You can take ______ road; they both go to the station.",["either","neither"],0,"One or the other of two → either."),
+  mc("______ Sara nor Ali was absent.",["Either","Neither"],1,"neither … nor."),
+  mc("How much juice is left? ______.",["None","No"],0,"None can stand alone; no needs a noun after it."),
+  mc("There is ______ milk in the fridge.",["no","none"],0,"No + noun."),
+  mc("She isn't ______ to drive a car.",["enough old","old enough"],1,"Adjective + enough; enough + noun."),
+  mc("We have ______ for everyone.",["enough chairs","chairs enough"],0,"Enough comes before a noun."),
+  mc("You put ______ sugar in my tea.",["too many","too much"],1,"Sugar is uncountable → too much."),
+  mc("There are ______ people here; I can't move.",["too much","too many"],1,"People is plural countable → too many."),
+  mc("______ students asked questions, but not many.",["Several","Much"],0,"Several + plural countable: more than two, but not a large number."),
+  mc("A number of students ______ absent today.",["was","were"],1,"A number of + plural noun takes a plural verb."),
+  mc("A large amount of money ______ spent on the project.",["was","were"],0,"An amount of + uncountable noun takes a singular verb."),
+  mc("We don't need to hurry. There is ______ time.",["plenty of","a few"],0,"Plenty of = more than enough; time is uncountable."),
+  mc("______ people came to the meeting, so it was cancelled.",["Few","A few"],0,"Few = almost nobody (negative), which explains the cancellation.")]}
+],
+8:[
+ {id:"modals-ability",src:"Worksheet · Modals of ability",title:"Can, can't, could, couldn't or be able to?",intro:"can / can't = now · could / couldn't = general past ability · was able to = one specific past success (managed to).",items:[
+  fl("{} you swim when you were 10?",["could"],"General ability in the past."),
+  fl("We {} get to the meeting on time yesterday because the train was delayed by one hour.",[["couldn't","could not","weren't able to","were not able to"]],"Past, negative."),
+  fl("He {} arrive at the party on time, even after missing the train, so he was very pleased.",["was able to"],"One specific success in the past → was able to, not could."),
+  fl("He's amazing. He {} speak 5 languages including Chinese.",["can"],"Ability now."),
+  fl("I {} drive a car until I was 34, then I moved to the countryside so I had to learn.",[["couldn't","could not","wasn't able to","was not able to"]],"General past inability."),
+  fl("I looked everywhere for my glasses but I {} find them anywhere.",[["couldn't","could not","wasn't able to","was not able to"]],"Negative: couldn't is fine for a specific event."),
+  fl("I searched for your house for ages. Luckily, I {} find it in the end.",["was able to"],"Managed to → was able to."),
+  fl("She's 7 years old but she {} read yet. Her parents are getting her extra lessons.",[["can't","cannot","can not"]],"Now, negative."),
+  fl("I read the book three times but I {} understand it.",[["couldn't","could not","wasn't able to","was not able to"]],"Past, negative."),
+  fl("James {} speak Japanese when he lived in Japan, but he's forgotten most of it now.",["could"],"General past ability."),
+  fl("I {} understand the chapter we had to read for homework. It was so difficult.",[["couldn't","could not","wasn't able to","was not able to"]],"Past, negative."),
+  fl("I {} lift this box. It's too heavy! Would you help me?",[["can't","cannot","can not"]],"Now, negative."),
+  fl("Lucy {} make it to our meeting after all. She's stuck in traffic at the moment.",[["can't","cannot","can not","won't be able to","will not be able to"]],"Present situation (won't be able to is also correct)."),
+  fl("John {} play tennis really well. He's champion of his club.",["can"],"Ability now."),
+  fl("Unfortunately, I really {} sing at all! No-one in my family is musical either.",[["can't","cannot","can not"]],"Ability now, negative."),
+  fl("When the car broke down, I was really pleased because I {} solve the problem.",["was able to"],"One specific success → was able to."),
+  fl("Julian {} play excellent golf when he was only ten.",["could"],"General past ability."),
+  fl("My grandmother {} use a computer until last month. Since then, she's been taking lessons at the library.",[["couldn't","could not","wasn't able to","was not able to"]],"General past inability."),
+  fl("I {} open this window. I think it's stuck!",[["can't","cannot","can not"]],"Now, negative."),
+  fl("Gill {} play the piano. She's never studied it.",[["can't","cannot","can not"]],"Ability now, negative.")]},
+ {id:"modals-uses",src:"Slides · Modal verbs",title:"Which modal? Uses and form",intro:"Based on the slides: can, could, may, might, ought to, shall, should, will, would.",items:[
+  mc("______ I help you with your luggage? (an offer)",["Shall","Must","Might"],0,"Shall I…? = an offer."),
+  mc("______ we say 2.30 then? (a suggestion)",["Would","Shall","May"],1,"Shall we…? = a suggestion."),
+  mc("I can't see any taxis, so I ______ walk. (a decision now)",["will","would","shall to"],0,"An instant decision → will ('ll)."),
+  mc("I ______ come back on Monday, I promise.",["might","will","could"],1,"A promise → will."),
+  mc("______ you mind waiting a moment?",["Would","Shall","Must"],0,"Would you mind + V-ing = a polite request."),
+  mc("______ you like to play basketball this Friday?",["Will","Would","Should"],1,"Would you like…? = an invitation."),
+  mc("We'd better phone tomorrow; they ______ be eating their dinner now.",["might","must to","shall"],0,"Possibility."),
+  mc("______ I have another cup of coffee? (formal permission)",["May","Will","Ought"],0,"May I…? = formal permission."),
+  mc("She ______ finish by next week. (it is the right thing)",["ought to","ought","oughts to"],0,"Ought keeps to."),
+  mc("Which sentence is correct?",["He cans swim.","He can swim.","He can to swim."],1,"No -s, no to after a modal."),
+  mc("Which sentence is correct?",["She doesn't should stay.","She shouldn't stay.","She shouldn't to stay."],1,"Modals make their own negative, without do / does."),
+  mc("Which question is correct?",["Why does she should stay?","Why should she stays?","Why should she stay?"],2,"Modal + subject + base verb."),
+  mc("I would like ______ speak Chinese one day.",["to can","to be able to","canning"],1,"Can has no infinitive: use to be able to."),
+  mc("He ______ have worked harder; he failed the exam. (criticism of the past)",["should","shall","may to"],0,"should have + past participle = a past mistake.")]}
+]};
+
+const ERR=[
+{c:"Grammar traps from French and Darija",w:"I have 20 years.",r:"I am 20 years old.",y:"Age takes be, not have."},
+{c:"Grammar traps from French and Darija",w:"I am agree with you.",r:"I agree with you.",y:"Agree is a verb. No am."},
+{c:"Grammar traps from French and Darija",w:"He don't like coffee.",r:"He doesn't like coffee.",y:"he / she / it → doesn't."},
+{c:"Grammar traps from French and Darija",w:"She can to swim.",r:"She can swim.",y:"Modal + base verb, no to."},
+{c:"Grammar traps from French and Darija",w:"I didn't went to class.",r:"I didn't go to class.",y:"After did / didn't, use the base verb."},
+{c:"Grammar traps from French and Darija",w:"Did you saw the film?",r:"Did you see the film?",y:"The past is already in did."},
+{c:"Grammar traps from French and Darija",w:"The people is waiting.",r:"The people are waiting.",y:"People is plural."},
+{c:"Grammar traps from French and Darija",w:"I want that you help me.",r:"I want you to help me.",y:"want + person + to + verb."},
+{c:"Grammar traps from French and Darija",w:"I enjoy to read.",r:"I enjoy reading.",y:"enjoy + V-ing."},
+{c:"Grammar traps from French and Darija",w:"It depends of the weather.",r:"It depends on the weather.",y:"depend on."},
+{c:"Grammar traps from French and Darija",w:"I'm interested by science.",r:"I'm interested in science.",y:"interested in."},
+{c:"Grammar traps from French and Darija",w:"She is married with a doctor.",r:"She is married to a doctor.",y:"married to."},
+{c:"Grammar traps from French and Darija",w:"He explained me the rule.",r:"He explained the rule to me.",y:"explain something to someone."},
+{c:"Grammar traps from French and Darija",w:"This method is more better.",r:"This method is better.",y:"Better is already a comparative."},
+{c:"Grammar traps from French and Darija",w:"The life is difficult.",r:"Life is difficult.",y:"No the with general ideas: life, health, nature."},
+{c:"Grammar traps from French and Darija",w:"I go to the faculty by foot.",r:"I go to the faculty on foot.",y:"on foot, but by bus / by car / by tram."},
+{c:"Grammar traps from French and Darija",w:"I arrived to Casablanca at noon.",r:"I arrived in Casablanca at noon.",y:"arrive in a city / at a place, never arrive to."},
+{c:"Grammar traps from French and Darija",w:"Our faculty is opposite to the bank.",r:"Our faculty is opposite the bank.",y:"opposite, without to."},
+{c:"Grammar traps from French and Darija",w:"Every morning, he is waking up at seven.",r:"Every morning, he wakes up at seven.",y:"A routine → present simple."},
+{c:"Grammar traps from French and Darija",w:"I was knowing the answer.",r:"I knew the answer.",y:"Know is stative: no -ing."},
+{c:"Grammar traps from French and Darija",w:"While I watched TV, the phone was ringing.",r:"While I was watching TV, the phone rang.",y:"while + long action (continuous), short action (simple)."},
+{c:"Grammar traps from French and Darija",w:"He gave me some advices and informations.",r:"He gave me some advice and information.",y:"Advice and information are uncountable."},
+{c:"Grammar traps from French and Darija",w:"We have many homeworks.",r:"We have a lot of homework.",y:"Homework is uncountable."},
+{c:"Grammar traps from French and Darija",w:"Each students has a card.",r:"Each student has a card.",y:"each / every + singular noun."},
+{c:"Grammar traps from French and Darija",w:"There are less cars today.",r:"There are fewer cars today.",y:"fewer + plural countable noun; less + uncountable noun."},
+{c:"Grammar traps from French and Darija",w:"Every of the students passed.",r:"Each of the students passed.",y:"every + singular noun, never every of; use each of + plural noun."},
+{c:"Vocabulary: false friends and word choice",w:"I assisted the lecture yesterday.",r:"I attended the lecture yesterday.",y:"assister à = attend. Assist = help."},
+{c:"Vocabulary: false friends and word choice",w:"Actually, I live in Rabat (= now).",r:"Currently, I live in Rabat.",y:"actuellement = currently. Actually = in fact."},
+{c:"Vocabulary: false friends and word choice",w:"I bought this novel at the library.",r:"I bought this novel at the bookshop.",y:"librairie = bookshop. Library = bibliothèque."},
+{c:"Vocabulary: false friends and word choice",w:"She is very sensible; she cries easily.",r:"She is very sensitive; she cries easily.",y:"sensible (FR) = sensitive. Sensible (EN) = reasonable."},
+{c:"Vocabulary: false friends and word choice",w:"I did a formation in chemistry.",r:"I did a training course in chemistry.",y:"formation = training."},
+{c:"Vocabulary: false friends and word choice",w:"We can eventually meet tomorrow (= maybe).",r:"We could possibly meet tomorrow.",y:"éventuellement = possibly. Eventually = in the end."},
+{c:"Vocabulary: false friends and word choice",w:"I passed my exam yesterday, but I don't know my result yet.",r:"I took my exam yesterday, but I don't know my result yet.",y:"passer un examen = take / sit an exam. Pass = succeed."},
+{c:"Vocabulary: false friends and word choice",w:"I make my homework every evening.",r:"I do my homework every evening.",y:"do homework, do exercise, do the shopping."},
+{c:"Vocabulary: false friends and word choice",w:"I did a mistake in the test.",r:"I made a mistake in the test.",y:"make a mistake, make a decision, make progress."},
+{c:"Vocabulary: false friends and word choice",w:"I propose you to come with us.",r:"I suggest that you come with us.",y:"suggest that + subject + verb, or suggest + V-ing."},
+{c:"Vocabulary: false friends and word choice",w:"My professor gave us a lot of works.",r:"My professor gave us a lot of work.",y:"Work (= tasks) is uncountable."},
+{c:"Vocabulary: false friends and word choice",w:"I have a meeting with my professor at 10 o'clock in the morning of Monday.",r:"I have a meeting with my professor on Monday at 10 a.m.",y:"on + day, at + time."},
+{c:"Spelling and punctuation",w:"i think english is useful.",r:"I think English is useful.",y:"I is always a capital, and so are languages."},
+{c:"Spelling and punctuation",w:"I study on monday and friday in september.",r:"I study on Monday and Friday in September.",y:"Days and months take a capital letter."},
+{c:"Spelling and punctuation",w:"I don't want to loose time.",r:"I don't want to lose time.",y:"lose (verb) ≠ loose (not tight)."},
+{c:"Spelling and punctuation",w:"The faculty and it's library are big.",r:"The faculty and its library are big.",y:"its = possessive, it's = it is."},
+{c:"Spelling and punctuation",w:"Their are many students in the hall.",r:"There are many students in the hall.",y:"there are, their = possessive, they're = they are."},
+{c:"Spelling and punctuation",w:"Walking is better then driving.",r:"Walking is better than driving.",y:"than for comparisons, then for time."},
+{c:"Spelling and punctuation",w:"I recieved your letter. Please wait untill Friday.",r:"I received your letter. Please wait until Friday.",y:"receive (e before i after c), until (one l)."},
+{c:"Spelling and punctuation",w:"I am studing and writting every day.",r:"I am studying and writing every day.",y:"study → studying (keep y), write → writing (one t)."},
+{c:"Spelling and punctuation",w:"I was tired, I went to bed.",r:"I was tired, so I went to bed.",y:"Join two sentences with a linking word, not just a comma."},
+{c:"Spelling and punctuation",w:"Because I was nervous.",r:"I got up early because I was nervous.",y:"A because clause alone is not a sentence."},
+{c:"Spelling and punctuation",w:"How are you ? I hope you are well !",r:"How are you? I hope you are well!",y:"No space before ? ! : ; in English (unlike French)."},
+{c:"Letters and layout",w:"Dear Sir or Madam, … Yours sincerely,",r:"Dear Sir or Madam, … Yours faithfully,",y:"Name unknown → Yours faithfully."},
+{c:"Letters and layout",w:"Dear Professor Arharbi, … Yours faithfully,",r:"Dear Professor Arharbi, … Yours sincerely,",y:"Name known → Yours sincerely (or Best regards)."},
+{c:"Letters and layout",w:"Hi Professor, I'm writing because…",r:"Dear Professor Arharbi, I am writing because…",y:"Formal letter: Dear + title + name, and no contractions."},
+{c:"Letters and layout",w:"P.S. Thank you again!",r:"Thank you again for your help.",y:"A formal letter never has a P.S. Put it in the last paragraph."},
+{c:"Letters and layout",w:"Dear Sara, Yours faithfully, Salma",r:"Dear Sara, Best wishes, Salma",y:"Informal letter: Best wishes / Love / Take care."}
+];
+
+function qKey(q){return q.q+"|"+(q.o||[]).join("|")}
+function logMistake(q,ok){const m=store.get("mistakes",[]).filter(x=>qKey(x)!==qKey(q));if(!ok)m.push(q);store.set("mistakes",m.slice(-300))}
+
+function quizView(pane,qs,opt){
+  opt=opt||{};
+  const exam=!!opt.exam; const total=qs.length;
+  const state=qs.map(()=>({done:false,ok:false,val:null}));
+  pane.innerHTML=`${opt.head||""}<div class="score"><b id="sc">0/${total}</b><span class="meter-label" id="sc-l">${exam?"Answer everything, then grade":"answered correctly"}</span><button id="q-reset">${exam?"New exam":"Start again"}</button></div>
+  <div class="stack" id="qlist">${qs.map((q,i)=>qHTML(q,i,exam)).join("")}</div>
+  ${exam?`<div class="stack" id="grade-area"><button class="btn-primary" id="grade">Grade my exam</button></div>`:""}`;
+  const upd=()=>{const c=state.filter(s=>s.ok).length;const d=state.filter(s=>s.done||s.val!==null&&s.val!=="").length;
+    document.getElementById("sc").textContent=exam?`${d}/${total}`:`${c}/${total}`;
+    if(exam)document.getElementById("sc-l").textContent="answered";
+    if(!exam&&state.every(s=>s.done)){if(opt.key){const prev=store.get(opt.key,null);if(!prev||c>prev[0])store.set(opt.key,[c,total])}document.getElementById("sc-l").textContent=c===total?"Perfect. Every answer right.":`Finished. Redo it until you get ${total}/${total}.`}};
+  const answerText=q=>q.t==="mc"?q.o[q.a]:q.t==="fill"?q.a.map(x=>x[0]).join(" · "):q.a[0];
+  const showFb=(i,ok)=>{const q=qs[i];const box=document.getElementById("fb"+i);box.hidden=false;box.className="fb "+(ok?"ok":"no");
+    box.innerHTML=`<strong>${ok?"Correct.":"Answer: "+esc(answerText(q))}</strong>${q.why||""}`;logMistake(q,ok)};
+  qs.forEach((q,i)=>{
+    if(q.t==="mc"){document.querySelectorAll(`#q${i} .opts button`).forEach(b=>b.onclick=()=>{
+      if(state[i].done)return; const k=+b.dataset.k;
+      if(exam){document.querySelectorAll(`#q${i} .opts button`).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");state[i].val=k;upd();return}
+      state[i].done=true;state[i].ok=k===q.a;b.classList.add(state[i].ok?"right":"wrong");
+      document.querySelector(`#q${i} .opts button[data-k="${q.a}"]`).classList.add("right");showFb(i,state[i].ok);upd()})}
+    else if(q.t==="fill"){const ins=[...document.querySelectorAll(`#q${i} .fillq input`)],btn=document.getElementById("ck"+i);
+      const check=()=>{if(state[i].done)return;const empty=ins.find(x=>!x.value.trim());if(empty){empty.focus();return}
+        let all=true;ins.forEach((x,k)=>{const r=q.a[k].some(a=>norm(a)===norm(x.value));x.classList.add(r?"right":"wrong");x.readOnly=true;if(!r)all=false});
+        state[i].done=true;state[i].ok=all;showFb(i,all);upd()};
+      btn.onclick=check;ins.forEach(x=>x.onkeydown=e=>{if(e.key==="Enter")check()})}
+    else{const inp=document.getElementById("in"+i),btn=document.getElementById("ck"+i);
+      const check=()=>{if(state[i].done||!inp.value.trim())return;state[i].done=true;state[i].ok=q.a.some(a=>norm(a)===norm(inp.value));inp.classList.add(state[i].ok?"right":"wrong");inp.readOnly=true;showFb(i,state[i].ok);upd()};
+      if(exam){inp.oninput=()=>{state[i].val=inp.value;upd()}}
+      else{btn.onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()}}
+      inp._check=check;}
+  });
+  document.getElementById("q-reset").onclick=()=>{if(exam){examView();window.scrollTo(0,0)}else if(opt.onReset)opt.onReset();else quizView(pane,qs,opt)};
+  if(exam)document.getElementById("grade").onclick=()=>{
+    qs.forEach((q,i)=>{if(q.t==="mc"){const k=state[i].val;state[i].done=true;state[i].ok=k===q.a;
+        document.querySelectorAll(`#q${i} .opts button`).forEach(b=>{b.classList.remove("sel");const kk=+b.dataset.k;if(kk===q.a)b.classList.add("right");else if(kk===k)b.classList.add("wrong")});showFb(i,state[i].ok)}
+      else{const inp=document.getElementById("in"+i);if(!inp.value.trim()){state[i].done=true;state[i].ok=false;inp.classList.add("wrong");inp.readOnly=true;showFb(i,false)}else inp._check()}});
+    const c=state.filter(s=>s.ok).length;const prev=store.get("best-exam",null);if(prev===null||c>prev)store.set("best-exam",c);
+    document.getElementById("sc").textContent=`${c}/20`;document.getElementById("sc-l").textContent="your mark";
+    const wrongUnits=[...new Set(qs.map((q,i)=>!state[i].ok?q.unit:null).filter(Boolean))];
+    document.getElementById("grade-area").innerHTML=`<div class="result"><span class="eyebrow">Your mark</span><span class="big">${c}/20</span><p>${c===20?"Full marks. Take another exam to confirm it.":c>=16?"Very good. Review the corrections above, then take a new exam.":"Read the corrections above, then revise these units before your next attempt."}</p>${wrongUnits.length?`<p>Revise: ${wrongUnits.sort((a,b)=>a-b).map(n=>`<a href="#u${n}">Unit ${n}</a>`).join(" · ")}. Your wrong answers are saved in <a href="#mistakes">My mistakes</a>.</p>`:""}<div><button class="btn-primary" id="again">Take a new exam</button></div></div>`;
+    document.getElementById("again").onclick=()=>{examView();window.scrollTo(0,0)};
+    document.getElementById("grade-area").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  if(opt.after)opt.after();
+}
+function qHTML(q,i,exam){
+  const head=`<span class="qn">QUESTION ${i+1}${q.unit?` · UNIT ${q.unit}`:""}</span>`;
+  let body;
+  if(q.t==="fill"){let k=0;const txt=q.q.replace(/\{\}/g,()=>`<input id="in${i}_${k++}" aria-label="Blank ${k}" autocomplete="off" autocapitalize="off" spellcheck="false">`);
+    body=`<p class="qt fillq">${txt}</p><div><button id="ck${i}">Check</button></div>`}
+  else if(q.t==="mc")body=`<p class="qt">${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</div>`;
+  else body=`<p class="qt">${q.q}</p><div class="gaprow"><input id="in${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">${exam?"":`<button id="ck${i}">Check</button>`}</div>`;
+  return `<div class="q" id="q${i}">${head}${body}<div class="fb" id="fb${i}" hidden></div></div>`;
+}
+
+function wsView(pane,u){
+  const list=WS[u.n];
+  pane.innerHTML=`<p class="lede">The exercise sheets and slides your professor shared for this unit, turned into corrected practice. Type each answer, then press Check or Enter.</p><div class="wslist">${list.map((s,k)=>{const b=store.get("best-ws-"+s.id,null);const n=typeof s.items==="function"?s.count:s.items.length;return `<button class="wsbtn" data-k="${k}"><span class="tag">${s.src}</span><strong>${s.title}</strong><span class="meter-label">${b?`Best: ${b[0]}/${b[1]}`:`${n} questions`}</span></button>`}).join("")}</div>`;
+  pane.querySelectorAll(".wsbtn").forEach(b=>b.onclick=()=>openSheet(pane,u,list[+b.dataset.k]));
+}
+function openSheet(pane,u,s){
+  const items=(typeof s.items==="function"?s.items():s.items).map(q=>Object.assign({unit:u.n},q));
+  quizView(pane,items,{key:"best-ws-"+s.id,head:`<div class="stack"><div class="toolbar"><button id="ws-back">← All worksheets</button></div><h2>${s.title}</h2>${s.intro?`<p class="lede">${s.intro}</p>`:""}</div>`,
+    after:()=>{document.getElementById("ws-back").onclick=()=>wsView(pane,u)},onReset:()=>openSheet(pane,u,s)});
+  pane.scrollIntoView({block:"start"});
+}
+const VALT={"leisure":["spare time","free time"],"spare time":["leisure","free time"]};
+function vocabTest(pane,u){
+  const qs=shuf(u.vocab).map(([w,d])=>Object.assign({unit:u.n},gap(`Which word or expression means “${d}”?`,[w,...w.split(/\s*\/\s*/),...(VALT[w]||[])],`<b>${w}</b>`)));
+  quizView(pane,qs,{key:"vtest-u"+u.n,head:`<div class="toolbar"><button id="vt-back">← Back to the cards</button><span class="meter-label">Type the word from its definition</span></div>`,
+    after:()=>{document.getElementById("vt-back").onclick=()=>vocabView(pane,u)},onReset:()=>vocabTest(pane,u)});
+}
+function mistakesView(){
+  const m=store.get("mistakes",[]);
+  app.innerHTML=`<div class="stack-lg"><section class="stack"><span class="eyebrow">My mistakes</span><h1>Fix what you got wrong</h1><p class="lede">Every question you miss anywhere in the app lands here: unit practice, worksheets, vocabulary tests, the error clinic and the mock exam. Answer it correctly and it leaves the list.${m.length?` You have <b>${m.length}</b> to fix.`:""}</p></section><div id="pane" class="stack"></div></div>`;
+  const pane=document.getElementById("pane");
+  if(!m.length){pane.innerHTML=`<div class="panel stack"><h3>Nothing to fix right now</h3><p>Do a unit's practice, a worksheet or the mock exam. Any question you miss will appear here so you can try it again until it sticks.</p><div><a class="btn btn-primary" href="#exam">Take the mock exam</a></div></div>`;return}
+  quizView(pane,shuf(m).slice(0,30),{head:m.length>30?`<p class="meter-label">Showing 30 of ${m.length}. Press Start again for the next set.</p>`:"",onReset:mistakesView});
+}
+function errorsView(){
+  const cats=[...new Set(ERR.map(e=>e.c))];
+  app.innerHTML=`<div class="stack-lg"><section class="stack"><span class="eyebrow">Error clinic</span><h1>The mistakes that cost points</h1><p class="lede">Most lost marks come from the same few errors, many of them copied from French or Darija. Learn the right form, then test yourself at the bottom of the page.</p><div><button class="btn-primary" id="to-test">Test myself</button></div></section>
+  ${cats.map(c=>`<section class="stack"><h2>${c}</h2><div class="tbl"><table><tr><th>Wrong</th><th>Right</th><th>Why</th></tr>${ERR.filter(e=>e.c===c).map(e=>`<tr><td class="bad-line">${esc(e.w)}</td><td class="good-line">${esc(e.r)}</td><td>${e.y}</td></tr>`).join("")}</table></div></section>`).join("")}
+  <section class="stack" id="err-test"><h2>Spot the correct sentence</h2><p class="lede">20 random pairs each time.</p><div id="pane" class="stack"></div></section></div>`;
+  const mk=()=>quizView(document.getElementById("pane"),shuf(ERR).slice(0,20).map(e=>{const first=Math.random()<.5;return mc("Which sentence is correct?",first?[esc(e.r),esc(e.w)]:[esc(e.w),esc(e.r)],first?0:1,e.y)}),{key:"best-errors",onReset:()=>{mk();document.getElementById("err-test").scrollIntoView()}});
+  mk();
+  document.getElementById("to-test").onclick=()=>document.getElementById("err-test").scrollIntoView({behavior:"smooth"});
+}
+
+/* writing checker */
+const TASKS=[
+ {name:"Any text",min:0,max:0},
+ {name:"Formal letter (Units 2 and 7)",min:120,max:260,kind:"formal"},
+ {name:"Informal letter, 10–12 lines (Units 2 and 7)",min:100,max:180,kind:"informal"},
+ {name:"Paragraph, 6–10 sentences (Units 1, 4, 6)",min:80,max:170,kind:"para"},
+ {name:"Essay, 150–200 words (Unit 8)",min:150,max:200,kind:"essay"},
+ {name:"Essay, 180–220 words (Unit 8, causes and solutions)",min:180,max:220,kind:"essay"}];
+const MISSPELL={beleive:"believe",recieve:"receive",recieved:"received",untill:"until",wich:"which",studing:"studying",begining:"beginning",writting:"writing",occured:"occurred",tommorow:"tomorrow",tomorow:"tomorrow",accomodation:"accommodation",adress:"address",enviroment:"environment",goverment:"government",definately:"definitely",seperate:"separate",freind:"friend",freinds:"friends",becuase:"because",knowlege:"knowledge",sucess:"success",succesful:"successful",neccessary:"necessary",necessery:"necessary",excercise:"exercise",exemple:"example",studient:"student",studients:"students",comunication:"communication",profesor:"professor",responsability:"responsibility",developement:"development",independant:"independent",realy:"really",finaly:"finally",usualy:"usually",beautifull:"beautiful",helpfull:"helpful",wellcome:"welcome",grammer:"grammar",familly:"family",appartment:"apartment",adresse:"address",personnal:"personal",professionnal:"professional",traditionnal:"traditional",medecine:"medicine",exemples:"examples",lenght:"length",strenght:"strength",payed:"paid",buyed:"bought",thinked:"thought",goed:"went",teached:"taught",catched:"caught",bringed:"brought",childs:"children",mans:"men",womans:"women",foots:"feet",tooths:"teeth",mouses:"mice",knifes:"knives",wifes:"wives",leafs:"leaves",babys:"babies",citys:"cities",familys:"families",storys:"stories",studys:"studies",informations:"information",advices:"advice",furnitures:"furniture",homeworks:"homework",equipments:"equipment",knowledges:"knowledge",luggages:"luggage",researchs:"research"};
+const RULES=[
+ [/(?<![\w'’.])i(?![\w'’.])/g,"err","Write I as a capital letter."],
+ [/\b(he|she|it)\s+(don't|do not)\b/gi,"err","He / she / it → doesn't."],
+ [/(?<!\b(?:does|did|doesn't|didn't|can|could|should|would|will|must|might|may|to|not)\s)\b(he|she|it)\s+have\b/gi,"err","He / she / it → has (have only after does, did, a modal or to)."],
+ [/\b(you|we|they)\s+was\b/gi,"err","You / we / they → were."],
+ [/\bpeople\s+(is|was|has)\b/gi,"err","People is plural: people are / were / have."],
+ [/\b(?:did|didn't|does|doesn't|do|don't)\s+(?:(?:not|you|i|he|she|it|we|they)\s+)?(went|saw|came|took|had|made|got|gave|wrote|ate|bought|knew|thought|told|said|found|left|felt|began|spoke|studied|played|worked|watched|liked|wanted|visited|lived|moved|arrived|started|finished|decided|stayed|helped|called|cooked|cleaned|goes|has|does|studies|works|wants)\b/gi,"err","After do / does / did, use the base verb: did go, didn't see, does he work."],
+ [/\b(can|could|should|must|might|may|will|would|shall)\s+(?:not\s+)?to\s+[a-z]+/gi,"err","Modal + base verb, without to (ought to and have to are the exceptions)."],
+ [/\b(can|could|should|must|might|may|will|would)\s+(?:not\s+)?(goes|does|has|went|did|had|studies|works|makes|was|were|is|are)\b/gi,"err","Modal + base verb: can go, should be, will have."],
+ [/\b(enjoy|enjoys|enjoyed|avoid|avoids|avoided|finish|finished|mind|suggest|suggested|practise|practice|can't stand)\s+to\s+(?!(?:the|a|an|my|your|his|her|our|their|this|that|it|me|him|them|us)\b)[a-z]+/gi,"err","This verb takes V-ing: enjoy reading, avoid going, suggest meeting."],
+ [/\b(want|wants|wanted|decide|decided|decides|hope|hoped|hopes|promise|promised|refuse|refused|would like|'d like|manage|managed)\s+(?!(?:(?:no|some|any|every)thing|during|morning|evening|building|meeting)\b)([a-z]+ing)\b/gi,"err","This verb takes to + verb: want to go, decide to study, hope to visit."],
+ [/\b(am|is|are)\s+agree\b/gi,"err","Agree is a verb: I agree (not I am agree)."],
+ [/\bmore\s+(better|worse|bigger|smaller|easier|happier|cheaper|faster|older|younger|larger|harder)\b/gi,"err","Drop more: better, bigger, easier are already comparatives."],
+ [/\b(have|has|had)\s+(\d+|[a-z]+(?:-[a-z]+)?)\s+years\b(?!\s+(?:of|ago|to|left))/gi,"chk","For age, use be: I am 20 years old."],
+ [/\bopposite\s+to\b/gi,"err","Opposite, without to: opposite the bank."],
+ [/\bdepend(s|ed|ing)?\s+of\b/gi,"err","Depend on."],
+ [/\binterested\s+(by|on|for)\b/gi,"err","Interested in."],
+ [/\bmarried\s+with\b/gi,"err","Married to."],
+ [/\barrive(s|d)?\s+to\b/gi,"err","Arrive in a city / at a place, never arrive to."],
+ [/\bby\s+foot\b/gi,"err","On foot."],
+ [/\bexplain(s|ed|ing)?\s+(me|him|her|us)\b/gi,"err","Explain something to someone: explain the rule to me."],
+ [/\b(make|makes|made|making)\s+(?:my|his|her|our|their|your|the|some)?\s*(homework|exercises?|sport|shopping|housework)\b/gi,"err","Do homework, do exercise, do sport, do the shopping."],
+ [/\b(do|does|did|doing|done)\s+(?:a|an|many|some|lots of|a lot of|the same|few)?\s*mistakes?\b/gi,"err","Make a mistake."],
+ [/\bassist(s|ed|ing)?\s+(?:to\s+|at\s+)?(?:all\s+)?(?:the\s+|a\s+|my\s+|our\s+)?(lectures?|class(es)?|courses?|conferences?|meetings?|events?|seminars?)\b/gi,"err","Assister à = attend: attend the lecture."],
+ [/\banswer(s|ed|ing)?\s+to\s+(?:your|my|his|her|their|our|the|this|that)\s+(letters?|emails?|questions?|messages?)\b/gi,"err","Answer has no to: answer your letter (or reply to your letter)."],
+ [/\bactually\b/gi,"chk","Actually means in fact. If you mean now, write currently."],
+ [/\beventually\b/gi,"chk","Eventually means in the end. If you mean maybe, write possibly."],
+ [/\bsensible\b/gi,"chk","Sensible means reasonable. If you mean easily hurt, write sensitive."],
+ [/\bloose\b/gi,"chk","Loose = not tight. The verb is lose."],
+ [/\bit'?s\s+(own|name|library|students|role|price|size|colou?r|members|goal|aim|campus)\b/gi,"chk","Possessive: its, without an apostrophe."],
+ [/\b(better|worse|more|less|bigger|smaller|faster|cheaper|older|younger|easier|harder|rather)\s+then\b/gi,"err","Than for comparisons (better than)."],
+ [/\btheir\s+(is|are|was|were)\b/gi,"err","There is / there are."],
+ [/\ba\s+(apple|hour|honest|idea|interesting|important|exam|engineer|orange|old|egg|answer|example|email|essay|umbrella|item|opinion|interview|office|island|assignment|art|easy|excellent|amazing)\b/gi,"err","Use an before a vowel sound: an exam, an hour."],
+ [/\ban\s+(university|uniform|user|useful|european|one|book|car|student|teacher|new|big|good|lot)\b/gi,"err","Use a before a consonant sound: a university, a student."],
+ [/\b(each|every)\s+(students|people|days|persons|teachers|members|children)\b/gi,"err","Each / every + singular noun: every student, each day."],
+ [/\b(much)\s+(students|people|books|friends|customers|problems|cars|things)\b/gi,"err","Countable plural → many."],
+ [/\b(many)\s+(money|time|information|advice|water|work|homework|furniture|traffic|stress)\b/gi,"err","Uncountable → much / a lot of."],
+ [/[  ]+[,.!?;:](?!\d)/g,"err","No space before punctuation in English: Hello! How are you?"],
+ [/,(?=[A-Za-z])/g,"err","Put a space after a comma."],
+ [/[«»]/g,"err","Use English quotation marks: “ ” or \" \"."],
+ [/\b(\w+)\s+\1\b/gi,"chk","A word is repeated."]
+];
+const CASEWORDS=/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|september|october|november|december|english|french|arabic|spanish|german|moroccan|british|american|casablanca|rabat|morocco|marrakech|fez|tangier|amazigh)\b/g;
+const LINKERS=["first","firstly","second","secondly","then","next","after that","finally","moreover","furthermore","in addition","also","however","although","because","so","therefore","as a result","for example","for instance","in conclusion","to conclude","to sum up","while","on the other hand","besides"];
+const FREQ=/\b(always|usually|often|frequently|sometimes|occasionally|rarely|seldom|hardly ever|never|normally)\b/gi;
+const MODALS=/\b(can|can't|cannot|could|may|might|must|mustn't|should|shouldn't|ought to|have to|has to|don't have to|had better|would)\b/gi;
+const MONTHS=/(january|february|march|april|may|june|july|august|september|october|november|december)/i;
+
+function checkText(raw,task){
+  const t=raw.replace(/[’‘]/g,"'").replace(/\r/g,"");
+  const words=(t.match(/[A-Za-z'][A-Za-z'-]*/g)||[]).length;
+  const sentences=t.split(/[.!?]+(?:\s|$)/).filter(s=>/[A-Za-z]/.test(s));
+  const paras=t.split(/\n\s*\n/).filter(p=>/[A-Za-z]/.test(p));
+  const linkers=LINKERS.filter(l=>new RegExp("\\b"+l+"\\b","i").test(t));
+  const freq=(t.match(FREQ)||[]).length, modals=(t.match(MODALS)||[]).length;
+  const issues=[];
+  const add=(kind,msg,hits)=>issues.push({kind,msg,hits:[...new Set(hits||[])].slice(0,4)});
+  for(const [re,kind,msg] of RULES){re.lastIndex=0;const hits=[];let m;while((m=re.exec(t))){hits.push(m[0].trim()||"(space)");if(m[0]==="")re.lastIndex++}if(hits.length)add(kind,msg,hits)}
+  const sp=[];(t.match(/[A-Za-z]+/g)||[]).forEach(w=>{const k=w.toLowerCase();if(MISSPELL[k])sp.push(`${w} → ${MISSPELL[k]}`)});
+  if(sp.length)add("err","Spelling or wrong plural / past form:",sp);
+  const caps=t.match(CASEWORDS);if(caps)add("err","Days, months, languages, nationalities and places take a capital letter:",caps);
+  const starts=[];const sre=/(?:^|[.!?]\s+|\n)([a-z][a-z']*)/g;let sm;while((sm=sre.exec(t)))if(sm[1]!=="i")starts.push(sm[1]);
+  if(starts.length)add("err","Start each sentence with a capital letter:",starts);
+  const long=sentences.filter(s=>(s.match(/[A-Za-z']+/g)||[]).length>35);
+  if(long.length)add("chk",`${long.length} very long sentence${long.length>1?"s":""} (over 35 words). Split it to avoid errors.`,long.map(s=>s.trim().slice(0,60)+"…"));
+  const k=task.kind;
+  if(k==="formal"){
+    const con=t.match(/\b(I'm|I've|I'll|I'd|you're|we're|they're|it's|don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't|couldn't|shouldn't|wouldn't|that's|there's|let's)\b/gi);
+    if(con)add("err","No contractions in a formal letter: write I am, do not, cannot.",con);
+    if(!/^\s*dear\b/im.test(t))add("err","Start with a greeting: Dear Professor …, / Dear Ms Wilson, / Dear Sir or Madam,");
+    if(/^\s*(hi|hello|hey)\b/im.test(t))add("err","Hi / Hello are informal. Use Dear …");
+    if(/dear sir or madam/i.test(t)&&/yours sincerely/i.test(t))add("err","Dear Sir or Madam goes with Yours faithfully.");
+    if(/dear\s+(mr|mrs|ms|miss|dr|professor|prof)\b/i.test(t)&&/yours faithfully/i.test(t))add("err","When you know the name, close with Yours sincerely (or Best regards).");
+    if(!/(yours sincerely|yours faithfully|best regards|kind regards)/i.test(t))add("err","Add a complimentary close: Yours sincerely, / Yours faithfully, / Best regards,");
+    if(/\bp\.\s?s\b/i.test(t))add("err","A formal letter never has a P.S.");
+    if(!(MONTHS.test(t)&&/\d/.test(t)))add("chk","Add the date (e.g. 10 November 2026) below your address.");
+    if(!/\b(i am writing|i'm writing)\b/i.test(t))add("tip","A strong first line: I am writing to … / I am writing in response to your letter about …");
+    if(!/(look forward|do not hesitate|thank you)/i.test(t))add("tip","Close the body politely: Thank you for … / I look forward to hearing from you. / Please do not hesitate to contact me.");
+    if(paras.length<4)add("chk",`Only ${paras.length} block${paras.length===1?"":"s"} found. Leave a blank line between the address, date, greeting, each paragraph and the close.`);
+  }
+  if(k==="informal"){
+    if(!/^\s*(dear|hi|hello)\b/im.test(t))add("err","Start with a greeting: Dear Sara, / Hi Youssef,");
+    if(!/(write soon|hope to hear|see you|can't wait|look forward)/i.test(t))add("chk","Add a closing line: Write soon! / Hope to hear from you soon. / Can't wait to see you!");
+    if(!/(best wishes|love|take care|all the best|see you soon)/i.test(t))add("chk","Add a sign-off before your name: Best wishes, / Love, / Take care,");
+    if(/yours faithfully/i.test(t))add("err","Yours faithfully is only for formal letters.");
+    if(!/(how are you|hope you are|hope you're|thanks for|thank you for)/i.test(t))add("tip","Open warmly: How are you? I hope you are well. Thanks for your letter.");
+  }
+  if(k==="para"){
+    if(paras.length>1)add("chk",`You wrote ${paras.length} paragraphs. The task asks for one paragraph.`);
+    if(sentences.length<6||sentences.length>10)add("chk",`You have ${sentences.length} sentences. Aim for 6–10.`);
+    if(!/(overall|in conclusion|to conclude|finally|that is why|this is why|for these reasons|in short)/i.test(t))add("tip","End with a concluding sentence: Overall, … / That is why … / For these reasons, …");
+  }
+  if(k==="essay"){
+    if(paras.length<4)add("chk",`${paras.length} paragraph${paras.length===1?"":"s"} found. An essay needs an introduction, two body paragraphs and a conclusion (leave a blank line between them).`);
+    if(!/(in conclusion|to conclude|to sum up|all in all)/i.test(t))add("chk","Start your last paragraph with In conclusion, / To sum up, and restate your main idea.");
+    if(modals<5)add("tip",`You used ${modals} modal verb${modals===1?"":"s"}. The Unit 8 task asks for at least five (should, must, can, might, ought to…).`);
+    if(!/(in my opinion|i believe|i think)/i.test(t))add("tip","State your position in the introduction: In my opinion, … / I believe that …");
+  }
+  if(linkers.length<3&&words>40)add("tip","Use more linking words: first, then, moreover, in addition, however, as a result, finally.");
+  return {words,sentences:sentences.length,paras:paras.length,linkers,freq,modals,issues};
+}
+function renderChecker(){
+  const el=document.getElementById("checker");if(!el)return;
+  el.innerHTML=`<h2>Check my writing</h2><p class="lede">Paste or type your letter, paragraph or essay. The checker counts your words and finds the most common grammar, vocabulary, spelling and layout mistakes. It can't catch everything, so always reread your text too.</p>
+  <div class="panel stack"><div class="toolbar"><label for="wc-task" class="meter-label">Task</label><select id="wc-task">${TASKS.map((t,i)=>`<option value="${i}">${t.name}</option>`).join("")}</select></div>
+  <textarea id="wc-text" placeholder="Paste your text here. Leave a blank line between paragraphs."></textarea>
+  <div class="toolbar"><button class="btn-primary" id="wc-go">Check my text</button><button id="wc-sample">Try a sample with mistakes</button><button id="wc-clear">Clear</button><button id="wc-ai">Mark it with Claude</button></div>
+  <div id="wc-out" class="stack" aria-live="polite"></div></div>`;
+  const ta=document.getElementById("wc-text"),sel=document.getElementById("wc-task");
+  ta.value=store.get("wc-draft","");sel.value=store.get("wc-task","0");
+  ta.oninput=()=>store.set("wc-draft",ta.value);sel.onchange=()=>store.set("wc-task",sel.value);
+  document.getElementById("wc-clear").onclick=()=>{ta.value="";store.set("wc-draft","");document.getElementById("wc-out").innerHTML=""};
+  document.getElementById("wc-sample").onclick=()=>{sel.value="1";store.set("wc-task","1");ta.value="Dear Professor Arharbi,\n\ni am writing to answer to your letter about burnout . Actually, my workload is very heavy and i don't have time to rest.\n\nThis semester i assisted to all the lectures and i make my homework every evening. Last week i didn't went to the library because i was very tired, my friend explained me the lesson. I am agree that students must to take breaks.\n\nThank you for your letter.\n\nYours faithfully,\nSalma";store.set("wc-draft",ta.value);run()};
+  const run=()=>{const task=TASKS[+sel.value]||TASKS[0];const r=checkText(ta.value,task);const out=document.getElementById("wc-out");
+    if(!ta.value.trim()){out.innerHTML=`<p class="meter-label">Paste a text first.</p>`;return}
+    const inRange=!task.max||(r.words>=task.min&&r.words<=task.max);
+    const errs=r.issues.filter(x=>x.kind==="err"),chks=r.issues.filter(x=>x.kind==="chk"),tips=r.issues.filter(x=>x.kind==="tip");
+    const block=(list,cls,title)=>list.length?`<div class="stack"><h3>${title}</h3>${list.map(x=>`<div class="issue ${cls}"><p>${x.msg}</p>${x.hits.length?`<p class="meter-label">Found: ${x.hits.map(esc).join(" · ")}</p>`:""}</div>`).join("")}</div>`:"";
+    out.innerHTML=`<div class="stats"><span><b>${r.words}</b>words${task.max?` (target ${task.min}–${task.max}) ${inRange?"✓":"✗"}`:""}</span><span><b>${r.sentences}</b>sentences</span><span><b>${r.paras}</b>paragraphs</span><span><b>${r.linkers.length}</b>linking words</span><span><b>${r.freq}</b>adverbs of frequency</span><span><b>${r.modals}</b>modals</span></div>
+    ${task.max&&!inRange?`<div class="issue"><p>${r.words<task.min?`Too short: add about ${task.min-r.words} words.`:`Too long: cut about ${r.words-task.max} words.`}</p></div>`:""}
+    ${errs.length||chks.length?"":`<div class="issue okk"><p>No common mistakes found. Now compare your text with the model answer below.</p></div>`}
+    ${block(errs,"","Fix these")}${block(chks,"chk","Check these")}${block(tips,"tip","To score higher")}
+    ${r.linkers.length?`<p class="meter-label">Linking words used: ${r.linkers.join(", ")}</p>`:""}`};
+  document.getElementById("wc-go").onclick=run;
+  document.getElementById("wc-ai").onclick=()=>{if(typeof aiMarkInto!=="function")return;const tk=TASKS[+sel.value]||TASKS[0];aiMarkInto(document.getElementById("wc-out"),ta.value,{id:"checker",kind:tk.name,title:tk.name,prompt:"Writing practice. Type of text: "+tk.name+". Mark it as this kind of text.",min:tk.min||50,max:tk.max||300})};
+}
+
+window.addEventListener("hashchange",route);
+route();
+</script>
+<script src="app3.js"></script>
+
+<a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body></html>

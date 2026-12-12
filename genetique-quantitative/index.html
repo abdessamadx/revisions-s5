@@ -1,0 +1,800 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fiche Génétique Quantitative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout : une colonne de lecture de 780px, sommaire en tête, cartes seulement pour formules, exercices et encadrés. */
+  :root{
+    --paper:#F7F5EE; --ink:#1E2A24; --ink-soft:#4A564E; --line:#D7D2C2;
+    --sage:#3C6653; --sage-deep:#274A3A; --amber:#A8732C; --card:#FFFFFF; --danger:#8A3B32;
+    --th-bg:#3C6653; --th-ink:#FFFFFF;
+    --tint-sage:rgba(60,102,83,0.07); --tint-sage-b:rgba(60,102,83,0.25);
+    --tint-red:rgba(138,59,50,0.07); --tint-red-b:rgba(138,59,50,0.25);
+    --tint-amber:rgba(168,115,44,0.10);
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#161B18; --ink:#EDEAE0; --ink-soft:#B9C2BB; --line:#33392F;
+      --card:#1E2521; --sage:#7FB89B; --sage-deep:#9FCFB4; --amber:#D4A056; --danger:#E08A7C;
+      --th-bg:#2F5242; --th-ink:#EDEAE0;
+      --tint-sage:rgba(127,184,155,0.10); --tint-sage-b:rgba(127,184,155,0.30);
+      --tint-red:rgba(224,138,124,0.10); --tint-red-b:rgba(224,138,124,0.30);
+      --tint-amber:rgba(212,160,86,0.12);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#161B18; --ink:#EDEAE0; --ink-soft:#B9C2BB; --line:#33392F;
+    --card:#1E2521; --sage:#7FB89B; --sage-deep:#9FCFB4; --amber:#D4A056; --danger:#E08A7C;
+    --th-bg:#2F5242; --th-ink:#EDEAE0;
+    --tint-sage:rgba(127,184,155,0.10); --tint-sage-b:rgba(127,184,155,0.30);
+    --tint-red:rgba(224,138,124,0.10); --tint-red-b:rgba(224,138,124,0.30);
+    --tint-amber:rgba(212,160,86,0.12);
+    color-scheme:dark;
+  }
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px);}
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Karla',-apple-system,sans-serif; line-height:1.6; font-size:16.5px;}
+  .wrap{max-width:780px; margin:0 auto; padding-block:48px 100px; padding-inline:20px;}
+  h1,h2,h3,h4{text-wrap:balance; font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--ink); letter-spacing:-0.01em;}
+  .kicker{color:var(--sage-deep); font-weight:600; font-size:0.92rem; margin-bottom:6px;}
+  h1{font-size:2.1rem; line-height:1.15; margin:0 0 8px;}
+  .subtitle{color:var(--ink-soft); font-size:1.06rem; max-width:58ch; margin-bottom:24px;}
+  .intro-card{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:20px 22px; margin:22px 0; font-size:0.97rem; color:var(--ink-soft);}
+  .intro-card strong{color:var(--ink);}
+  h2{font-size:1.5rem; margin:52px 0 6px; padding-bottom:10px; border-bottom:2px solid var(--sage);}
+  .chapnum{color:var(--amber); font-family:'Karla',sans-serif; font-weight:700; font-size:0.85rem; display:block; margin-bottom:2px;}
+  h3{font-size:1.16rem; margin:30px 0 8px; color:var(--sage-deep);}
+  h4{font-size:1rem; margin:20px 0 6px; color:var(--ink);}
+  p{margin:10px 0;}
+  ul,ol{padding-left:1.3em; margin:10px 0;}
+  li{margin:6px 0;}
+  sub,sup{line-height:0;}
+  a{color:var(--sage-deep);}
+  a:focus-visible, summary:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+  .part{font-weight:700; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin:64px 0 0; padding-top:18px; border-top:1px solid var(--line);}
+  .toc{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:16px 22px; margin:22px 0 10px;}
+  .toc h4{margin:0 0 8px;}
+  .toc ol{margin:0; padding-left:1.2em; columns:2; column-gap:28px; font-size:0.93rem;}
+  .toc li{margin:3px 0; break-inside:avoid;}
+  @media (max-width:560px){.toc ol{columns:1;} h1{font-size:1.75rem;}}
+  .why{border-left:3px solid var(--amber); padding:6px 0 6px 16px; margin:16px 0; color:var(--ink-soft); font-size:0.96rem;}
+  .why b{color:var(--amber);}
+  .formula{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:14px 18px; margin:14px 0; font-family:'Source Serif 4',serif; font-size:1.12rem; text-align:center; color:var(--sage-deep); overflow-x:auto;}
+  .formula small{display:block; font-family:'Karla',sans-serif; color:var(--ink-soft); font-size:0.8rem; margin-top:6px;}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:0.92rem; font-variant-numeric:tabular-nums;}
+  th,td{border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top;}
+  th{background:var(--th-bg); color:var(--th-ink); font-weight:600;}
+  tr:nth-child(even) td{background:var(--tint-sage);}
+  .table-scroll{overflow-x:auto;}
+  .trap{background:var(--tint-red); border:1px solid var(--tint-red-b); border-radius:4px; padding:12px 16px; margin:16px 0; font-size:0.95rem;}
+  .trap b{color:var(--danger);}
+  .think{background:var(--tint-sage); border:1px solid var(--tint-sage-b); border-radius:4px; padding:12px 16px; margin:16px 0; font-size:0.95rem;}
+  .think b{color:var(--sage-deep);}
+  .extra{background:var(--tint-amber); border-radius:4px; padding:12px 16px; margin:16px 0; font-size:0.93rem; color:var(--ink-soft);}
+  .extra b{color:var(--amber);}
+  .step{display:flex; gap:12px; margin:12px 0; align-items:flex-start;}
+  .step > div:last-child{min-width:0;}
+  .step .n{flex:0 0 26px; height:26px; border-radius:50%; background:var(--th-bg); color:var(--th-ink); display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700; margin-top:2px;}
+  .defs{margin:16px 0; display:grid; gap:14px;}
+  .defs dt{font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--sage-deep); font-size:1.05rem;}
+  .defs dd{margin:2px 0 0; padding-left:14px; border-left:2px solid var(--line);}
+  .duo{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:16px 0;}
+  .duo-col{min-width:0; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:4px 18px 10px; font-size:0.95rem;}
+  .duo-col h4{margin-top:14px; color:var(--sage-deep);}
+  .exo{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:6px 20px 14px; margin:22px 0;}
+  .exo h3{margin-top:14px;}
+  .tag{display:inline-block; font-size:0.74rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--amber); border:1px solid var(--amber); border-radius:3px; padding:0 6px; margin-left:6px; vertical-align:middle; font-family:'Karla',sans-serif;}
+  .enonce{color:var(--ink-soft); font-size:0.95rem;}
+  .res{font-weight:700; color:var(--sage-deep);}
+  details{margin:10px 0; border-left:2px solid var(--line); padding-left:12px;}
+  summary{cursor:pointer; color:var(--sage-deep); font-weight:600; font-size:0.94rem;}
+  .qbank{counter-reset:q; padding-left:0;}
+  .qbank > li{counter-increment:q; list-style:none; margin:18px 0;}
+  .qbank > li::before{content:"Q" counter(q) " — "; font-weight:700; color:var(--amber);}
+  .qbank details p{color:var(--ink-soft); font-size:0.94rem;}
+  figure{margin:16px 0; text-align:center;}
+  figcaption{font-size:0.84rem; color:var(--ink-soft); margin-top:4px;}
+  svg.dg{max-width:100%; height:auto;}
+  svg.dg .ln{stroke:var(--ink); stroke-width:1.6; fill:none;}
+  svg.dg .nd{stroke:var(--ink); stroke-width:1.6; fill:var(--card);}
+  svg.dg .hl{stroke:var(--amber); stroke-width:2.6; fill:var(--card);}
+  svg.dg .am{stroke:var(--amber); stroke-width:2; fill:none;}
+  svg.dg .sg{stroke:var(--sage); stroke-width:2; fill:none;}
+  svg.dg .bar{fill:var(--sage); stroke:none;}
+  svg.dg .dot{fill:var(--ink); stroke:none;}
+  svg.dg .dota{fill:var(--amber); stroke:none;}
+  svg.dg text{fill:var(--ink); font-family:'Karla',sans-serif; font-size:13px; font-weight:600; text-anchor:middle; dominant-baseline:central; stroke:none;}
+  svg.dg text.sm{font-size:11px; font-weight:500; fill:var(--ink-soft);}
+  svg.dg text.ta{fill:var(--amber);}
+  svg.dg text.ts{fill:var(--sage-deep);}
+  .mindmap{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:20px 22px; margin:20px 0;}
+  .mindmap h4{margin-top:0;}
+  .footer-note{margin-top:60px; padding-top:20px; border-top:1px solid var(--line); color:var(--ink-soft); font-size:0.85rem; text-align:center;}
+</style>
+
+<div class="wrap">
+
+  <div class="kicker">Fiche de révision · Cours du Pr A. Malki · FSBM</div>
+  <h1>Génétique quantitative et caractères multifactoriels</h1>
+  <p class="subtitle">Tout le cours dans l'ordre du polycopié, avec le raisonnement derrière chaque formule, les pièges, puis les exercices du cours corrigés pas à pas.</p>
+
+  <div class="intro-card">
+    <strong>Comment travailler avec cette fiche</strong><br>
+    Les encadrés <b style="color:var(--amber)">« Pourquoi »</b> donnent le raisonnement qui permet de reconstruire une formule oubliée. Les encadrés rouges sont les pièges d'examen. Les encadrés <b style="color:var(--amber)">« Complément »</b> vont un peu plus loin que le polycopié : utiles pour comprendre, mais à l'examen c'est la formulation du cours qui compte. Les solutions des exercices sont repliées : essaie d'abord, ouvre ensuite. Le polycopié laisse ces solutions en blanc, elles sont donc rédigées ici et à confronter à la correction faite en séance.
+  </div>
+
+  <nav class="toc" aria-label="Sommaire">
+    <h4>Sommaire</h4>
+    <ol>
+      <li><a href="#c1">Qualitatif ou quantitatif</a></li>
+      <li><a href="#c2">Mendélienne contre quantitative</a></li>
+      <li><a href="#c3">Hypothèse polygénique : le blé</a></li>
+      <li><a href="#c4">Calcul du nombre de gènes</a></li>
+      <li><a href="#c5">Types d'action des gènes</a></li>
+      <li><a href="#c6">La dominance : a, d, d/a</a></li>
+      <li><a href="#c7">Action des gènes et sélection</a></li>
+      <li><a href="#c8">Outils statistiques</a></li>
+      <li><a href="#c9">Composantes de la variance</a></li>
+      <li><a href="#c10">Héritabilité H² et h²</a></li>
+      <li><a href="#c11">Sélection : S, R, R = h²S</a></li>
+      <li><a href="#exos">Exercices du cours corrigés</a></li>
+      <li><a href="#pieges">Pièges classiques</a></li>
+      <li><a href="#test">Auto-test</a></li>
+      <li><a href="#form">Formulaire d'une page</a></li>
+    </ol>
+  </nav>
+
+  <p class="part">Partie I · Les caractères quantitatifs</p>
+
+  <h2 id="c1"><span class="chapnum">Chapitre 1</span>Qualitatif ou quantitatif</h2>
+
+  <dl class="defs">
+    <dt>Génétique quantitative</dt>
+    <dd>La branche de la génétique qui s'intéresse à l'hérédité des <strong>caractères quantitatifs</strong>. La génétique mendélienne décrit, elle, l'hérédité des caractères qualitatifs.</dd>
+    <dt>Caractères qualitatifs</dt>
+    <dd>Catégoriques, <strong>non quantifiables</strong>. Deux sortes :
+      <ul>
+        <li><strong>Dichotomiques (binaires)</strong> : présence/absence, oui/non.</li>
+        <li><strong>Nominatifs</strong> : couleur (jaune, rouge, vert…), forme (lisse, rugueuse…).</li>
+      </ul>
+    </dd>
+    <dt>Caractères quantitatifs (continus)</dt>
+    <dd>Quantifiables, <strong>mesurables par des instruments</strong>. Exemples : température, poids, distance, nombre d'épis par plante, nombre de graines par épi, nombre de ramifications.</dd>
+    <dt>Caractère discontinu</dt>
+    <dd>Un caractère discontinu (qualitatif) ne présente que quelques phénotypes bien reconnaissables. Exemple du cours : les plantes sont naines ou élancées, sans intermédiaire.</dd>
+  </dl>
+
+  <div class="think"><b>Note prise en cours :</b> un caractère qualitatif, c'est peu de gènes, peu de catégories et pas d'effet de l'environnement. Les trois vont ensemble, et c'est l'inverse pour un caractère quantitatif.</div>
+
+  <h2 id="c2"><span class="chapnum">Chapitre 2</span>Génétique mendélienne contre génétique quantitative</h2>
+
+  <div class="table-scroll">
+  <table>
+    <tr><th></th><th>Génétique mendélienne</th><th>Génétique quantitative</th></tr>
+    <tr><td>Objet</td><td>Caractères à variation <strong>discontinue</strong></td><td>Caractères plus complexes à variation <strong>continue</strong></td></tr>
+    <tr><td>Classes phénotypiques</td><td>Distinctes et en petit nombre : 3/4 – 1/4, 9/3/3/1 et dérivés</td><td>Pas de catégories distinctes ; distribution en cloche</td></tr>
+    <tr><td>Nombre de gènes</td><td>Petit : 1 à 3</td><td>Grand (polygénie)</td></tr>
+    <tr><td>Environnement</td><td>Caractères non ou moins affectés</td><td>Effet important</td></tr>
+    <tr><td>Complications</td><td>Parfois expression complexe : pénétrance, pléiotropie, épistasie</td><td>Additivité, dominance, épistasie, effet du milieu</td></tr>
+    <tr><td>Exemples</td><td>Plantes géantes ou naines ; courge allongée ou sphérique ; drosophiles aux yeux rouges ou blancs</td><td>Taille, poids, rendement, glycémie</td></tr>
+  </table>
+  </div>
+  <p class="enonce">Note prise en cours : la forme de la courge est un cas d'épistasie.</p>
+
+  <h3>Les quatre familles de caractères quantitatifs</h3>
+  <div class="duo">
+    <div class="duo-col">
+      <h4>Caractères biométriques</h4>
+      <p>Taille des individus, poids, croissance ; pression artérielle, taux de cholestérol, glycémie ; nombre de soies de l'abdomen de la drosophile.</p>
+    </div>
+    <div class="duo-col">
+      <h4>Caractères agronomiques</h4>
+      <p>Caractères à intérêt économique : taille de portée chez les animaux, production laitière, nombre de grains par épi de blé, date de floraison du blé, calibre des fruits, teneur en huile des oléagineux (soja, tournesol, colza, olives), hauteur de la plante, taux de sucres des fruits, teneur en protéines.</p>
+    </div>
+    <div class="duo-col">
+      <h4>Maladies multifactorielles</h4>
+      <p>Opposées aux maladies « monogéniques » : diabète, prédisposition à l'obésité. Elles sont dues à plusieurs gènes et à l'effet de l'environnement.</p>
+    </div>
+    <div class="duo-col">
+      <h4>Caractères d'adaptation</h4>
+      <p>Précocité de floraison, fertilité, résistance aux stress biotiques et abiotiques.</p>
+    </div>
+  </div>
+
+  <h2 id="c3"><span class="chapnum">Chapitre 3</span>L'hypothèse polygénique : la couleur du grain de blé</h2>
+  <p>Le cours part d'un exemple à deux gènes, A/a et B/b. Phrase à retenir : <strong>la couleur dépend du nombre d'allèles additifs</strong>.</p>
+  <ul>
+    <li>Dans la F2, les plantes <strong>sans allèle additif</strong> (aabb) sont blanches.</li>
+    <li>Les plantes avec <strong>4 allèles additifs</strong> (AABB) sont rouges (le rouge le plus foncé).</li>
+    <li>Les plantes avec 1, 2 ou 3 allèles additifs présentent des nuances de plus en plus rouges.</li>
+  </ul>
+
+  <h3>Construire la F2 en croisant les deux ségrégations</h3>
+  <p>Chaque gène ségrège en 1/4 – 1/2 – 1/4. On multiplie les deux ségrégations, puis on compte les allèles additifs.</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Gène A</th><th>Gène B</th><th>Génotype</th><th>Proportion</th><th>Allèles additifs</th></tr>
+    <tr><td rowspan="3">1/4 AA</td><td>1/4 BB</td><td>AABB</td><td>1/16</td><td>4</td></tr>
+    <tr><td>1/2 Bb</td><td>AABb</td><td>2/16</td><td>3</td></tr>
+    <tr><td>1/4 bb</td><td>AAbb</td><td>1/16</td><td>2</td></tr>
+    <tr><td rowspan="3">1/2 Aa</td><td>1/4 BB</td><td>AaBB</td><td>2/16</td><td>3</td></tr>
+    <tr><td>1/2 Bb</td><td>AaBb</td><td>4/16</td><td>2</td></tr>
+    <tr><td>1/4 bb</td><td>Aabb</td><td>2/16</td><td>1</td></tr>
+    <tr><td rowspan="3">1/4 aa</td><td>1/4 BB</td><td>aaBB</td><td>1/16</td><td>2</td></tr>
+    <tr><td>1/2 Bb</td><td>aaBb</td><td>2/16</td><td>1</td></tr>
+    <tr><td>1/4 bb</td><td>aabb</td><td>1/16</td><td>0</td></tr>
+  </table>
+  </div>
+
+  <p>En regroupant par nombre d'allèles additifs, on distingue <strong>5 phénotypes</strong> dans la F2 :</p>
+  <figure>
+    <svg class="dg" viewBox="0 0 440 215" width="440" role="img" aria-label="Histogramme de la F2 du blé : 1/16, 4/16, 6/16, 4/16, 1/16 pour 4, 3, 2, 1 et 0 allèles additifs">
+      <line class="ln" x1="40" y1="160" x2="400" y2="160"/>
+      <rect class="bar" x="60" y="140" width="44" height="20"/>
+      <rect class="bar" x="129" y="80" width="44" height="80"/>
+      <rect class="bar" x="198" y="40" width="44" height="120"/>
+      <rect class="bar" x="267" y="80" width="44" height="80"/>
+      <rect class="bar" x="336" y="140" width="44" height="20"/>
+      <text x="82" y="128">1/16</text>
+      <text x="151" y="68">4/16</text>
+      <text x="220" y="28">6/16</text>
+      <text x="289" y="68">4/16</text>
+      <text x="358" y="128">1/16</text>
+      <text x="82" y="175">4</text>
+      <text x="151" y="175">3</text>
+      <text x="220" y="175">2</text>
+      <text x="289" y="175">1</text>
+      <text x="358" y="175">0</text>
+      <text class="sm" x="82" y="193">rouge</text>
+      <text class="sm" x="220" y="193">intermédiaire</text>
+      <text class="sm" x="358" y="193">blanc</text>
+      <text class="sm" x="220" y="208">nombre d'allèles additifs</text>
+    </svg>
+    <figcaption>Rapport F2 à deux gènes additifs : 1 : 4 : 6 : 4 : 1.</figcaption>
+  </figure>
+
+  <div class="formula">La variation continue peut s'expliquer par une ségrégation mendélienne d'allèles additifs sur plusieurs loci.
+    <small>Conclusion encadrée du cours, à savoir restituer telle quelle.</small>
+  </div>
+
+  <h3>De 1 gène à N gènes : vers la loi normale</h3>
+  <p>L'hypothèse multigénique de l'hérédité quantitative : un caractère gouverné par N couples d'allèles, où chaque allèle favorable vaut +1 et chaque allèle défavorable −1.</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>N</th><th>Génotypes et performances</th><th>Distribution</th></tr>
+    <tr><td>1</td><td>AA = +2 (25 %), Aa = 0 (50 %), aa = −2 (25 %)</td><td>3 classes</td></tr>
+    <tr><td>2</td><td>De AABB = +4 à aabb = −4, en passant par +2, 0, −2</td><td>5 classes</td></tr>
+    <tr><td>5, 10, 20</td><td>Performances de −N×2 à +N×2</td><td>De plus en plus de classes : la distribution <strong>suit une loi normale</strong></td></tr>
+  </table>
+  </div>
+  <div class="why"><b>Pourquoi la variation devient continue :</b> plus il y a de gènes, plus il y a de classes, et plus l'écart entre deux classes voisines devient petit. Note prise en cours : « plus j'ai de gènes, plus j'aurai le phénomène de la continuité ». L'environnement efface ensuite les dernières marches de l'histogramme. C'est le <strong>modèle polygénique de Fisher (1918)</strong>.</div>
+
+  <h3>Les questions traitées par la génétique quantitative</h3>
+  <ol>
+    <li>Comment mesurer les effets génétiques et environnementaux sur le phénotype ?</li>
+    <li>Combien de gènes influencent le caractère ?</li>
+    <li>Quels sont les types et la force d'action de ces gènes ?</li>
+    <li>Comment réagit le caractère à la sélection ?</li>
+  </ol>
+  <p class="enonce">Ces quatre questions sont le plan du cours : variance et héritabilité (1), nombre de gènes (2), additivité, dominance, épistasie (3), R = h²S (4).</p>
+
+  <h2 id="c4"><span class="chapnum">Chapitre 4</span>Calcul du nombre de gènes gouvernant un caractère quantitatif</h2>
+  <p>Deux méthodes, à choisir selon la donnée de l'énoncé.</p>
+
+  <div class="duo">
+    <div class="duo-col">
+      <h4>Méthode 1 : les phénotypes extrêmes</h4>
+      <p>Soit n le nombre de gènes. La proportion des individus F2 exprimant <strong>l'un</strong> des deux caractères extrêmes (phénotypes parentaux) vaut 1/4<sup>n</sup>.</p>
+      <p>Si on connaît cette proportion, on en déduit n.</p>
+    </div>
+    <div class="duo-col">
+      <h4>Méthode 2 : le nombre de classes</h4>
+      <p>Quand le nombre de gènes est faible : 2n + 1 = nombre total de classes phénotypiques distinctes.</p>
+      <p>Donc n = (nombre de classes − 1) / 2.</p>
+    </div>
+  </div>
+
+  <div class="formula">proportion d'un extrême = 1 / 4<sup>n</sup> &nbsp;&nbsp;·&nbsp;&nbsp; nombre de classes = 2n + 1</div>
+
+  <div class="why"><b>Pourquoi 1/4<sup>n</sup> :</b> pour un gène, la F2 donne 1/4 d'homozygotes pour l'allèle additif. Pour être extrême, il faut être cet homozygote à chacun des n gènes indépendants : 1/4 × 1/4 × … = (1/4)<sup>n</sup>. <b>Pourquoi 2n + 1 :</b> avec n gènes, un individu porte entre 0 et 2n allèles additifs, soit 2n + 1 valeurs possibles.</div>
+
+  <div class="table-scroll">
+  <table>
+    <tr><th>n (gènes)</th><th>Croisement F1</th><th>Un extrême</th><th>Total F2</th><th>Classes</th><th>Rapport de F2</th></tr>
+    <tr><td>1</td><td>Aa × Aa</td><td>1/4</td><td>4 = 2²</td><td>3</td><td>1 : 2 : 1</td></tr>
+    <tr><td>2</td><td>AaBb × AaBb</td><td>1/16</td><td>16 = 2⁴</td><td>5</td><td>1 : 4 : 6 : 4 : 1</td></tr>
+    <tr><td>3</td><td>AaBbCc × AaBbCc</td><td>1/64</td><td>64 = 2⁶</td><td>7</td><td>1 : 6 : 15 : 20 : 15 : 6 : 1</td></tr>
+    <tr><td>4</td><td>AaBbCcDd × AaBbCcDd</td><td>1/256</td><td>256 = 2⁸</td><td>9</td><td>1 : 8 : 28 : 56 : 70 : 56 : 28 : 8 : 1</td></tr>
+    <tr><td>5</td><td>AaBbCcDdEe × AaBbCcDdEe</td><td>1/1024</td><td>1024 = 2¹⁰</td><td>11</td><td>1 : 10 : 45 : 120 : 210 : 252 : 210 : 120 : 45 : 10 : 1</td></tr>
+  </table>
+  </div>
+
+  <div class="think"><b>Exemple du cours :</b> 1/16 de la F2 présente des grains rouges ou blancs. 1/4<sup>n</sup> = 1/16 = 1/4², donc n = 2. Vérification par les classes : 5 classes phénotypiques, 2n + 1 = 5, donc n = 2.</div>
+
+  <div class="extra"><b>Complément :</b> les rapports de F2 sont les coefficients du binôme (ligne 2n du triangle de Pascal). Pour n = 3, la ligne 6 donne 1, 6, 15, 20, 15, 6, 1, dont la somme vaut 64. Tu peux donc retrouver n'importe quelle ligne sans l'apprendre par cœur.</div>
+
+  <div class="trap"><b>Piège :</b> 1/4<sup>n</sup> est la proportion d'<b>un seul</b> extrême. Si l'énoncé donne la proportion des deux extrêmes réunis (rouges et blancs ensemble), il faut la diviser par 2 avant de chercher n.</div>
+
+  <p class="part">Partie II · Comment agissent les gènes</p>
+
+  <h2 id="c5"><span class="chapnum">Chapitre 5</span>Types d'action des gènes</h2>
+  <p>La valeur génétique d'un caractère est le résultat de trois types d'action de gènes : additivité, dominance et épistasie.</p>
+  <div class="formula">G = A + D + E
+    <small>Écriture du polycopié. Ici E désigne l'épistasie, ailleurs notée I.</small>
+  </div>
+  <div class="trap"><b>Piège de notation :</b> dans G = A + D + E, le E est l'<b>épistasie</b>. Dans P = G + E et dans V<sub>E</sub>, le E est l'<b>environnement</b>. Pour la variance, le cours note l'épistasie V<sub>I</sub>, ce qui évite la confusion.</div>
+
+  <h3>1 — Effet additif (A)</h3>
+  <ul>
+    <li>C'est l'<strong>effet moyen d'un allèle</strong>.</li>
+    <li>Chaque gène ou allèle additionnel augmente l'expression du caractère par des <strong>incréments égaux</strong>.</li>
+    <li>Si chaque allèle additif augmente l'expression du caractère de 1 unité : aabb = 0, Aabb = 1, AABb = 3, AABB = 4.</li>
+  </ul>
+  <p>Sur un graphique valeur du caractère / génotype, l'additivité donne une <strong>droite</strong> : A⁻A⁻, A⁺A⁻, A⁺A⁺ sont séparés du même pas a<sub>A</sub>, et l'hétérozygote tombe exactement sur la moyenne m des deux homozygotes.</p>
+
+  <h3>2 — Les effets d'interaction</h3>
+  <dl class="defs">
+    <dt>Dominance (D)</dt>
+    <dd>Interaction entre <strong>allèles d'un même locus</strong> (interaction allélique). C'est la déviation de l'additivité qui fait que l'hétérozygote ressemble à un parent plus que l'autre. Trois types : dominance incomplète, dominance complète, superdominance.</dd>
+    <dt>Épistasie (I)</dt>
+    <dd>Interaction entre <strong>allèles de différents loci</strong> (interaction entre gènes différents, dite génique).</dd>
+  </dl>
+
+  <div class="table-scroll">
+  <table>
+    <tr><th>Action</th><th>Entre quoi</th><th>Transmise de façon prévisible ?</th></tr>
+    <tr><td>Additive (A)</td><td>Somme des effets de chaque allèle</td><td>Oui</td></tr>
+    <tr><td>Dominance (D)</td><td>Deux allèles du même locus</td><td>Non</td></tr>
+    <tr><td>Épistasie (I)</td><td>Allèles de loci différents</td><td>Non</td></tr>
+  </table>
+  </div>
+
+  <h2 id="c6"><span class="chapnum">Chapitre 6</span>La dominance : a, d et degré de dominance</h2>
+  <p>On place les trois génotypes sur un axe. <strong>A<sub>1</sub> est l'allèle qui augmente la valeur du caractère.</strong></p>
+  <ul>
+    <li>La valeur <strong>0</strong> de l'axe est la valeur moyenne entre les deux homozygotes : (valeur de A<sub>1</sub>A<sub>1</sub> + valeur de A<sub>2</sub>A<sub>2</sub>) / 2.</li>
+    <li>A<sub>1</sub>A<sub>1</sub> se trouve à <strong>+a</strong>, A<sub>2</sub>A<sub>2</sub> à <strong>−a</strong>.</li>
+    <li>La valeur de l'hétérozygote, <strong>d</strong>, dépend du degré de dominance.</li>
+  </ul>
+
+  <figure>
+    <svg class="dg" viewBox="0 0 440 130" width="440" role="img" aria-label="Axe de dominance : A2A2 à moins a (6), zéro à 10, A1A2 à d (12), A1A1 à plus a (14)">
+      <line class="ln" x1="50" y1="62" x2="390" y2="62"/>
+      <line class="ln" x1="50" y1="54" x2="50" y2="70"/>
+      <line class="ln" x1="220" y1="54" x2="220" y2="70"/>
+      <line class="am" x1="305" y1="52" x2="305" y2="72"/>
+      <line class="ln" x1="390" y1="54" x2="390" y2="70"/>
+      <text x="50" y="20">A₂A₂</text>
+      <text x="305" y="20" class="ta">A₁A₂</text>
+      <text x="390" y="20">A₁A₁</text>
+      <text x="50" y="40" class="sm">−a</text>
+      <text x="220" y="40" class="sm">0 (moyenne)</text>
+      <text x="305" y="40" class="ta">d</text>
+      <text x="390" y="40" class="sm">+a</text>
+      <text x="50" y="88">6</text>
+      <text x="220" y="88">10</text>
+      <text x="305" y="88" class="ta">12</text>
+      <text x="390" y="88">14</text>
+      <line class="am" x1="220" y1="106" x2="305" y2="106"/>
+      <text x="262" y="120" class="ta">d = 2</text>
+      <line class="sg" x1="220" y1="112" x2="390" y2="112" stroke-dasharray="4 3"/>
+      <text x="372" y="124" class="ts">a = 4</text>
+    </svg>
+    <figcaption>L'exemple du cours : A₂A₂ = 6, A₁A₂ = 12, A₁A₁ = 14.</figcaption>
+  </figure>
+
+  <div class="formula">a = A<sub>1</sub>A<sub>1</sub> − m &nbsp;&nbsp;·&nbsp;&nbsp; d = A<sub>1</sub>A<sub>2</sub> − m &nbsp;&nbsp;·&nbsp;&nbsp; degré de dominance = d / a
+    <small>m = (A<sub>1</sub>A<sub>1</sub> + A<sub>2</sub>A<sub>2</sub>) / 2, la moyenne des deux homozygotes</small>
+  </div>
+
+  <div class="table-scroll">
+  <table>
+    <tr><th>Valeur de d</th><th>d / a</th><th>Interprétation</th></tr>
+    <tr><td>d = 0</td><td>0</td><td>Pas de dominance : additivité. Les hétérozygotes ont des phénotypes intermédiaires entre ceux des homozygotes.</td></tr>
+    <tr><td>d &gt; 0</td><td>positif</td><td>A<sub>1</sub> dominant sur A<sub>2</sub></td></tr>
+    <tr><td>d &lt; 0</td><td>négatif</td><td>A<sub>2</sub> dominant sur A<sub>1</sub></td></tr>
+    <tr><td>0 &lt; |d| &lt; a</td><td>entre 0 et 1</td><td>Dominance incomplète</td></tr>
+    <tr><td>d = +a ou −a</td><td>1 ou −1</td><td>Dominance complète</td></tr>
+    <tr><td>d &gt; +a ou d &lt; −a</td><td>au-delà de 1</td><td>Superdominance</td></tr>
+  </table>
+  </div>
+
+  <div class="why"><b>Pourquoi mesurer depuis la moyenne des homozygotes :</b> si les gènes n'étaient qu'additifs, l'hétérozygote tomberait pile sur cette moyenne. Tout écart d par rapport à ce point est donc, par définition, ce que la dominance ajoute. Diviser par a ramène cet écart à une échelle sans unité, comparable d'un caractère à l'autre.</div>
+
+  <h2 id="c7"><span class="chapnum">Chapitre 7</span>Action des gènes et transmission de la variation génétique</h2>
+  <p>La variation génétique dans une population peut ne pas être transmissible à la génération suivante de manière prévisible. Elle se décompose en deux formes : la <strong>variation additive</strong> et la <strong>variation de dominance</strong> (non additive). <strong>Seule la variation additive est transmise prévisiblement d'un parent à ses descendants.</strong></p>
+
+  <p>Le cours le démontre avec un locus B qui contrôle le nombre de fleurs par plante. Les allèles B<sub>1</sub> et B<sub>2</sub> ont tous deux une fréquence de 0,5 ; les génotypes B<sub>1</sub>/B<sub>1</sub>, B<sub>1</sub>/B<sub>2</sub>, B<sub>2</sub>/B<sub>2</sub> ont pour fréquences 0,25, 0,50 et 0,25. Le cultivateur veut davantage de fleurs.</p>
+
+  <div class="duo">
+    <div class="duo-col">
+      <h4>Figure a : action additive (A = 1, D = 0)</h4>
+      <p>B<sub>1</sub>/B<sub>1</sub> = 1 fleur, B<sub>1</sub>/B<sub>2</sub> = 2 fleurs, B<sub>2</sub>/B<sub>2</sub> = 3 fleurs. L'hétérozygote est à mi-chemin.</p>
+      <p>m = (1 + 3) / 2 = 2 ; a = 3 − 2 = 1 ; d = 2 − 2 = 0.</p>
+      <p>Moyenne de la population : 0,25×1 + 0,5×2 + 0,25×3 = <span class="res">2,0</span>.</p>
+      <p>Les plantes à 3 fleurs sont toutes B<sub>2</sub>/B<sub>2</sub>. Croisées entre elles, tous leurs descendants sont B<sub>2</sub>/B<sub>2</sub> : moyenne <span class="res">3,0</span>.</p>
+      <p><strong>La sélection fonctionne parfaitement.</strong></p>
+    </div>
+    <div class="duo-col">
+      <h4>Figure b : action dominante (A = 1, D = 1)</h4>
+      <p>B<sub>1</sub>/B<sub>1</sub> = 1 fleur, B<sub>1</sub>/B<sub>2</sub> = 3 fleurs, B<sub>2</sub>/B<sub>2</sub> = 3 fleurs. B<sub>2</sub> est dominant sur B<sub>1</sub>.</p>
+      <p>m = 2 ; a = 1 ; d = 3 − 2 = 1 : dominance complète.</p>
+      <p>Moyenne de la population : 0,25×1 + 0,5×3 + 0,25×3 = <span class="res">2,5</span>.</p>
+      <p>Parmi les plantes à 3 fleurs, 2/3 sont B<sub>1</sub>/B<sub>2</sub> et 1/3 B<sub>2</sub>/B<sub>2</sub>.</p>
+      <p><strong>La sélection n'a pas fonctionné de manière parfaite.</strong></p>
+    </div>
+  </div>
+
+  <h3>Le calcul que le cours laisse « à calculer » (figure b)</h3>
+  <div class="step"><div class="n">1</div><div>Pourquoi 2/3 et 1/3 : les plantes à 3 fleurs représentent 0,50 + 0,25 = 0,75 de la population. Parmi elles, 0,50/0,75 = 2/3 sont hétérozygotes et 0,25/0,75 = 1/3 sont B<sub>2</sub>/B<sub>2</sub>.</div></div>
+  <div class="step"><div class="n">2</div><div>Croisements entre deux hétérozygotes : 2/3 × 2/3 = 4/9 ≈ 0,44.</div></div>
+  <div class="step"><div class="n">3</div><div>Dans ces croisements, 1/4 des descendants est B<sub>1</sub>/B<sub>1</sub> et n'a qu'une fleur : 4/9 × 1/4 = 1/9 de tous les descendants.</div></div>
+  <div class="step"><div class="n">4</div><div>Le reste, 8/9, est B<sub>1</sub>/B<sub>2</sub> ou B<sub>2</sub>/B<sub>2</sub> et a 3 fleurs.</div></div>
+  <div class="step"><div class="n">5</div><div>Moyenne des descendants = 1/9 × 1 + 8/9 × 3 = 25/9 ≈ <span class="res">2,78 fleurs</span>, inférieure à la moyenne des parents sélectionnés (3,0).</div></div>
+
+  <div class="think"><b>Conclusion du cours :</b> lorsqu'il y a dominance, on ne peut pas prédire strictement les phénotypes des descendants à partir des phénotypes parentaux. L'additivité, au contraire, permet de prévoir.</div>
+
+  <p class="part">Partie III · Mesurer la variation</p>
+
+  <h2 id="c8"><span class="chapnum">Chapitre 8</span>Caractères polygéniques et analyse statistique</h2>
+  <p>Pour un caractère quantitatif (multifactoriel), la différence phénotypique entre individus résulte de la <strong>différence génotypique</strong> entre eux ainsi que de l'<strong>effet de l'environnement</strong>. Il faut donc déterminer la part de la différence génotypique dans la variation phénotypique, d'où le recours aux outils statistiques.</p>
+
+  <dl class="defs">
+    <dt>Moyenne arithmétique</dt>
+    <dd>Donne une information sur la localisation du point central dans la gamme de variation du caractère mesuré.</dd>
+    <dt>Variance</dt>
+    <dd>C'est la moyenne arithmétique des <strong>carrés des écarts à la moyenne</strong>. Elle informe sur le degré de dispersion autour de la moyenne et permet de mesurer le degré de la variation dans la population.</dd>
+    <dt>Écart-type</dt>
+    <dd>La racine carrée de la variance observée. Il est exprimé dans la même unité que la valeur mesurée.</dd>
+    <dt>Covariance</dt>
+    <dd>Permet de rechercher la relation entre la variation de deux caractères étudiés simultanément. Elle est positive si X et Y ont tendance à varier dans le même sens, négative s'ils varient en sens contraire.</dd>
+    <dt>Coefficient de corrélation r</dt>
+    <dd>Toujours compris entre −1 et +1. S'il est proche de +1 ou de −1, X et Y sont bien corrélés.</dd>
+  </dl>
+
+  <div class="formula">x̄ = Σ x<sub>i</sub> / n
+    <small>moyenne arithmétique</small>
+  </div>
+  <div class="formula">σ² = Σ (x<sub>i</sub> − μ)² / N &nbsp;&nbsp;·&nbsp;&nbsp; s² = Σ (x<sub>i</sub> − x̄)² / (n − 1)
+    <small>variance d'une population (diviseur N) et variance d'un échantillon (diviseur n − 1)</small>
+  </div>
+  <div class="formula">s<sub>x</sub> = √(s<sub>x</sub>²) &nbsp;&nbsp;·&nbsp;&nbsp; Cov(x, y) = Σ (x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ) / (n − 1) &nbsp;&nbsp;·&nbsp;&nbsp; r = Cov(x, y) / (s<sub>x</sub> s<sub>y</sub>)</div>
+
+  <div class="why"><b>Pourquoi des carrés :</b> les écarts à la moyenne sont positifs et négatifs, et leur somme vaut toujours zéro. Les élever au carré les rend tous positifs, ce qui permet de mesurer la dispersion. La contrepartie : la variance s'exprime en unités au carré (kg²), d'où l'écart-type pour revenir à l'unité de départ.</div>
+
+  <h3>Ce que la variance dit au sélectionneur</h3>
+  <ul>
+    <li>La variance génétique mesure la dispersion des valeurs génétiques d'un caractère quantitatif dans une population. <strong>Plus la variance est élevée, plus la diversité génétique est élevée.</strong></li>
+    <li><strong>Si la variance génétique est nulle, l'amélioration d'un caractère quantitatif par sélection massale n'est pas possible.</strong></li>
+    <li>Sélection massale : méthode d'amélioration des plantes qui consiste à sélectionner les graines des meilleures plantes d'une population donnée pour les utiliser comme semence.</li>
+  </ul>
+
+  <div class="think"><b>Exemple du cours :</b> covariance entre le poids du corps et la production d'œufs chez les poules. Les valeurs de la covariance indiquent que plus les poules sont grosses, plus elles produisent d'œufs : corrélation positive. Une corrélation négative signifie que lorsqu'une valeur augmente pour un caractère, elle diminue pour l'autre.</div>
+
+  <h2 id="c9"><span class="chapnum">Chapitre 9</span>Les composantes de la variance</h2>
+  <p>La variance est une façon de mesurer l'ampleur de l'écart de certains individus par rapport à la moyenne de la population. L'étude de la variance d'un caractère permet de mesurer <strong>la contribution de chaque facteur</strong>.</p>
+
+  <div class="formula">P = G + E &nbsp;→&nbsp; V<sub>P</sub> = V<sub>G</sub> + V<sub>E</sub></div>
+  <div class="formula">V<sub>P</sub> = V<sub>G</sub> + V<sub>E</sub> + V<sub>GE</sub>
+    <small>premier niveau de décomposition</small>
+  </div>
+  <div class="formula">V<sub>P</sub> = V<sub>A</sub> + V<sub>D</sub> + V<sub>I</sub> + V<sub>E</sub> + V<sub>GE</sub>
+    <small>deuxième niveau : on ouvre V<sub>G</sub> = V<sub>A</sub> + V<sub>D</sub> + V<sub>I</sub></small>
+  </div>
+
+  <div class="table-scroll">
+  <table>
+    <tr><th>Symbole</th><th>Signification</th></tr>
+    <tr><td>V<sub>P</sub></td><td>Variance phénotypique totale</td></tr>
+    <tr><td>V<sub>G</sub></td><td>Variance génotypique</td></tr>
+    <tr><td>V<sub>E</sub></td><td>Variance due à l'environnement</td></tr>
+    <tr><td>V<sub>GE</sub></td><td>Variance due à l'interaction G×E. On estime souvent qu'elle est assez faible pour être négligée.</td></tr>
+    <tr><td>V<sub>A</sub></td><td>Variance additive</td></tr>
+    <tr><td>V<sub>D</sub></td><td>Variance de dominance</td></tr>
+    <tr><td>V<sub>I</sub></td><td>Variance d'interactions épistatiques (souvent négligeable)</td></tr>
+  </table>
+  </div>
+
+  <h3>Les composantes dictent la stratégie d'amélioration</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Si cette variance est grande…</th><th>…alors</th></tr>
+    <tr><td>Variance due à l'environnement</td><td>Le caractère devra être amélioré en optimisant les conditions de culture</td></tr>
+    <tr><td>Variance additive</td><td>On devra sélectionner les descendants supérieurs</td></tr>
+    <tr><td>Variance de dominance</td><td>On devra développer des hybrides</td></tr>
+  </table>
+  </div>
+  <div class="why"><b>Pourquoi des hybrides quand V<sub>D</sub> domine :</b> l'effet de dominance vient de l'état hétérozygote, qui ne se transmet pas tel quel (chapitre 7). On ne peut donc pas le fixer par sélection ; il faut le recréer à chaque génération en croisant deux lignées.</div>
+
+  <h3>Approche expérimentale avec des souches pures</h3>
+  <ul>
+    <li>Variations phénotypiques entre individus d'une <strong>même lignée</strong>, élevés dans des <strong>environnements différents</strong> → estimation de V<sub>E</sub>.</li>
+    <li>Variations phénotypiques entre individus provenant de <strong>souches différentes</strong>, élevés dans un <strong>même environnement</strong> → estimation de V<sub>G</sub>.</li>
+  </ul>
+  <div class="why"><b>Le principe :</b> on bloque une source de variation pour mesurer l'autre. Dans une lignée pure tous les individus ont le même génotype, donc toute différence entre eux vient du milieu.</div>
+
+  <h2 id="c10"><span class="chapnum">Chapitre 10</span>L'héritabilité</h2>
+  <p>Définition du cours : l'héritabilité est une <strong>mesure de la contribution génétique à la variation phénotypique</strong>. Elle désigne la part des gènes dans les différences interindividuelles, c'est-à-dire dans la variance d'un caractère chez une population d'individus.</p>
+
+  <h3>Le contexte : l'amélioration génétique</h3>
+  <ul>
+    <li>Amélioration génétique : sélectionner les meilleurs individus (plantes) pour obtenir une meilleure descendance à la génération suivante.</li>
+    <li>Ceci est possible quand <strong>V<sub>G</sub> &gt; V<sub>E</sub></strong>.</li>
+    <li>Les caractères quantitatifs sont difficiles à améliorer à cause de l'influence de l'environnement.</li>
+    <li>Le degré de ressemblance entre les parents et les descendants est déterminé par l'effet moyen des gènes : c'est la fraction transmissible ou héritable.</li>
+    <li>Héritabilité = proportion héritable de la variation phénotypique observée.</li>
+  </ul>
+  <p><strong>Utilité :</strong> savoir si un caractère peut être amélioré génétiquement ; déterminer la stratégie de sélection la plus efficace ; prédire le gain génétique.</p>
+
+  <h3>Héritabilité au sens large, H²</h3>
+  <div class="formula">H² = V<sub>G</sub> / V<sub>P</sub> = V<sub>G</sub> / (V<sub>G</sub> + V<sub>E</sub> + V<sub>GE</sub>) &nbsp;&nbsp;·&nbsp;&nbsp; 0 &lt; H² &lt; 1</div>
+  <ul>
+    <li>Valeurs proches de 1 → différences surtout dues aux <strong>facteurs génétiques</strong>.</li>
+    <li>Valeurs faibles ou proches de 0 → effet surtout des <strong>facteurs environnementaux</strong>.</li>
+    <li>V<sub>G</sub> inclut <strong>tous</strong> les types de variation génétique dans la population : pas de distinction entre caractères déterminés par des allèles à effet additif, dominants ou épistatiques.</li>
+  </ul>
+  <p>À retenir : l'héritabilité au sens large est une évaluation relative de la variation génétique présente, incluant les effets de dominance et d'épistasie.</p>
+
+  <h3>Héritabilité au sens étroit, h²</h3>
+  <p>h² est la proportion de la variance phénotypique due aux <strong>seuls aspects additifs</strong> de la variance génotypique. Elle mesure le degré auquel la constitution génétique des individus détermine le phénotype de leurs descendants.</p>
+  <div class="formula">V<sub>G</sub> = V<sub>A</sub> + V<sub>D</sub> + V<sub>I</sub> &nbsp;&nbsp;·&nbsp;&nbsp; h² = V<sub>A</sub> / V<sub>P</sub> = V<sub>A</sub> / (V<sub>E</sub> + V<sub>A</sub> + V<sub>D</sub>)
+    <small>V<sub>I</sub> souvent négligeable, d'où V<sub>G</sub> ≈ V<sub>A</sub> + V<sub>D</sub></small>
+  </div>
+  <p>À retenir : l'héritabilité au sens strict est une évaluation relative de la variation génétique dite additive, <strong>transmissible, accessible à la sélection naturelle ou artificielle</strong> (dirigée par l'homme).</p>
+
+  <div class="table-scroll">
+  <table>
+    <tr><th></th><th>H² (sens large)</th><th>h² (sens étroit ou strict)</th></tr>
+    <tr><td>Numérateur</td><td>V<sub>G</sub>, toute la variance génétique</td><td>V<sub>A</sub>, la seule variance additive</td></tr>
+    <tr><td>Ce qu'elle exprime</td><td>Le degré de variabilité phénotypique dû à une variation génétique, qui peut ne pas être transmissible de manière prévisible</td><td>La part transmissible de manière prévisible</td></tr>
+    <tr><td>Sert à</td><td>Dire si les différences sont plutôt génétiques ou environnementales</td><td>Prédire la réponse à la sélection</td></tr>
+  </table>
+  </div>
+
+  <div class="why"><b>Pourquoi deux héritabilités :</b> H² répond à « les gènes comptent-ils ? ». Mais un caractère peut dépendre fortement des gènes sans répondre à la sélection, si la variation vient surtout de la dominance (figure b du chapitre 7). h² ne garde que ce qui passe réellement aux descendants. On a toujours h² ≤ H², puisque V<sub>A</sub> est une partie de V<sub>G</sub>.</div>
+
+  <h3>Trois catégories de caractères en amélioration génétique</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>h² ≤ 0,15</th><th>0,2 ≤ h² ≤ 0,4</th><th>h² ≥ 0,4</th></tr>
+    <tr><td>Caractères faiblement, voire pas héritables</td><td>Caractères moyennement héritables</td><td>Caractères fortement héritables</td></tr>
+    <tr><td><em>Caractères de reproduction</em></td><td><em>Caractères de production</em></td><td><em>Caractères de qualité et de morphologie</em></td></tr>
+    <tr><td>Fertilité (ovins), fécondité (ovins)</td><td>Quantité de lait par lactation, vitesse de croissance, poids (ovins, volailles)</td><td>Rendement à l'abattage, surface du long dorsal, longueur de carcasse</td></tr>
+  </table>
+  </div>
+  <div class="think"><b>Fécondité et fertilité :</b> la fécondité fait référence aux enfants eus, la fertilité à la capacité de les avoir. On peut être fertile et n'avoir encore eu aucun enfant ; on peut aussi avoir eu des enfants par le passé (être fécond) et avoir perdu sa fertilité par après.</div>
+
+  <p class="part">Partie IV · La sélection</p>
+
+  <h2 id="c11"><span class="chapnum">Chapitre 11</span>Différentiel de sélection et réponse à la sélection</h2>
+
+  <dl class="defs">
+    <dt>Différentiel de sélection (S), ou écart sélectif</dt>
+    <dd>La différence entre la valeur moyenne des individus sélectionnés et la valeur moyenne de la population.</dd>
+    <dt>Réponse à la sélection (R), ou progrès génétique</dt>
+    <dd>La différence entre la valeur moyenne de la descendance des individus sélectionnés et celle de la génération précédente (avant la sélection). R exprime le changement de la moyenne de la population entre les générations successives.</dd>
+  </dl>
+
+  <div class="formula">S = x̄<sub>sélectionnés</sub> − x̄<sub>population</sub> &nbsp;&nbsp;·&nbsp;&nbsp; R = x̄<sub>descendants</sub> − x̄<sub>population</sub></div>
+  <div class="formula">R = h² S &nbsp;&nbsp;⇔&nbsp;&nbsp; h² = R / S
+    <small>équation de prédiction de la réponse à la sélection</small>
+  </div>
+
+  <p>La valeur de R montre que la supériorité génétique des individus sélectionnés a été transmise à leurs descendants. Le rapport R/S (réponse de sélection sur écart sélectif) mesure l'augmentation de la valeur additive, c'est-à-dire l'<strong>héritabilité du caractère considéré</strong>.</p>
+
+  <figure>
+    <svg class="dg" viewBox="0 0 440 150" width="440" role="img" aria-label="Axe du rendement du maïs : m1 à 55, m2 à 60, m1 prime à 80 ; R vaut 5 et S vaut 25">
+      <line class="am" x1="89" y1="30" x2="331" y2="30"/>
+      <line class="am" x1="89" y1="24" x2="89" y2="36"/>
+      <line class="am" x1="331" y1="24" x2="331" y2="36"/>
+      <text x="210" y="15" class="ta">S = 80 − 55 = 25</text>
+      <line class="sg" x1="89" y1="66" x2="137" y2="66"/>
+      <line class="sg" x1="89" y1="60" x2="89" y2="72"/>
+      <line class="sg" x1="137" y1="60" x2="137" y2="72"/>
+      <text x="190" y="66" class="ts">R = 60 − 55 = 5</text>
+      <line class="ln" x1="40" y1="100" x2="400" y2="100"/>
+      <circle class="dot" cx="89" cy="100" r="5"/>
+      <circle class="dot" cx="137" cy="100" r="5"/>
+      <circle class="dota" cx="331" cy="100" r="5"/>
+      <text x="89" y="118">55</text>
+      <text x="137" y="118">60</text>
+      <text x="331" y="118">80</text>
+      <text x="80" y="136" class="sm">m₁ départ</text>
+      <text x="150" y="136" class="sm">m₂ descendants</text>
+      <text x="331" y="136" class="sm">m₁′ sélectionnés</text>
+    </svg>
+    <figcaption>S et R se mesurent tous les deux depuis m₁, la moyenne de départ (rendement du maïs en qtx/ha).</figcaption>
+  </figure>
+
+  <h3>Principe de la sélection par troncature</h3>
+  <div class="step"><div class="n">1</div><div>On établit la courbe de distribution du caractère que le sélectionneur veut améliorer (génération 1).</div></div>
+  <div class="step"><div class="n">2</div><div>On fixe un <strong>point de troncature</strong>, limite du seuil de sélection : seuls les individus au-delà deviennent reproducteurs. S mesure l'écart sélectif entre leur moyenne et celle de la population.</div></div>
+  <div class="step"><div class="n">3</div><div>La génération 2 résulte du croisement entre ces reproducteurs. On observe un <strong>progrès génétique R</strong>, en réponse à la sélection.</div></div>
+  <div class="step"><div class="n">4</div><div>En conservant le même point de troncature au cours des générations successives, on enregistre à la génération X un déplacement très significatif de la courbe vers la droite : le progrès génétique est devenu, pour la majorité de la population, supérieur au point de troncature fixé au début.</div></div>
+
+  <div class="why"><b>Pourquoi R est plus petit que S :</b> les individus sélectionnés sont bons en partie grâce à leurs gènes additifs, en partie grâce à la dominance et à un milieu favorable. Seule la première part passe aux descendants. h² est précisément cette fraction : si h² = 0,2, les descendants ne gardent que 20 % de l'avance de leurs parents.</div>
+
+  <p class="part">Partie V · S'entraîner</p>
+
+  <h2 id="exos"><span class="chapnum">Exercices</span>Les exercices du cours, corrigés pas à pas</h2>
+
+  <div class="exo">
+    <h3>Exercice 1 — Degré de dominance <span class="tag">Dominance</span></h3>
+    <p class="enonce">Sur l'axe du cours : A<sub>2</sub>A<sub>2</sub> = 6, A<sub>1</sub>A<sub>2</sub> = 12, A<sub>1</sub>A<sub>1</sub> = 14. Calculez le degré de dominance.</p>
+    <details>
+      <summary>Voir la solution</summary>
+      <div class="step"><div class="n">1</div><div>Moyenne des deux homozygotes : m = (14 + 6) / 2 = 10. C'est le zéro de l'axe.</div></div>
+      <div class="step"><div class="n">2</div><div>a = A<sub>1</sub>A<sub>1</sub> − m = 14 − 10 = 4.</div></div>
+      <div class="step"><div class="n">3</div><div>d = A<sub>1</sub>A<sub>2</sub> − m = 12 − 10 = 2.</div></div>
+      <div class="step"><div class="n">4</div><div>Degré de dominance = d / a = 2 / 4 = <span class="res">0,5</span>.</div></div>
+      <p>d &gt; 0 : A<sub>1</sub> est dominant sur A<sub>2</sub>. d &lt; a : la dominance est <strong>incomplète</strong>.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice 2 — Héritabilité du poids des veaux <span class="tag">H² et h²</span></h3>
+    <p class="enonce">Dans une population, la variance génétique totale du poids des veaux âgés de 180 jours est de 250 kg². La variance due aux effets dominants est de 50 kg², celle due aux effets épistatiques est de 20 kg² et celle due à l'environnement est de 350 kg². Calculer l'héritabilité au sens large et au sens étroit du poids.</p>
+    <p class="enonce">Données : σ²<sub>G</sub> = 250 kg² ; σ²<sub>D</sub> = 50 kg² ; σ²<sub>I</sub> = 20 kg² ; σ²<sub>E</sub> = 350 kg².</p>
+    <details>
+      <summary>Voir la solution</summary>
+      <div class="step"><div class="n">1</div><div>Variance phénotypique : V<sub>P</sub> = V<sub>G</sub> + V<sub>E</sub> = 250 + 350 = 600 kg².</div></div>
+      <div class="step"><div class="n">2</div><div>H² = V<sub>G</sub> / V<sub>P</sub> = 250 / 600 ≈ <span class="res">0,42</span>.</div></div>
+      <div class="step"><div class="n">3</div><div>Variance additive : V<sub>G</sub> = V<sub>A</sub> + V<sub>D</sub> + V<sub>I</sub>, donc V<sub>A</sub> = 250 − 50 − 20 = 180 kg².</div></div>
+      <div class="step"><div class="n">4</div><div>h² = V<sub>A</sub> / V<sub>P</sub> = 180 / 600 = <span class="res">0,30</span>.</div></div>
+      <p>Interprétation : 42 % de la variation du poids est d'origine génétique, mais seulement 30 % est transmissible de façon prévisible. Avec 0,2 ≤ h² ≤ 0,4, le poids est un caractère <strong>moyennement héritable</strong>, ce qui correspond à la catégorie « caractères de production » du cours.</p>
+      <div class="trap"><b>Erreur fréquente :</b> calculer V<sub>P</sub> = 250 + 50 + 20 + 350 = 670. C'est faux : les 50 et les 20 sont déjà contenus dans les 250 de variance génétique totale.</div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice 3 — Floraison du tournesol <span class="tag">R = h²S</span></h3>
+    <p class="enonce">Une population de tournesol de base a une moyenne de 100 jours avant la floraison. Deux parents ont été sélectionnés avec une moyenne de 90 jours avant la floraison. Sachant que le caractère quantitatif « jours jusqu'à la floraison » a une héritabilité de 0,2, quelle serait la moyenne d'une population issue du croisement de ces deux parents ?</p>
+    <details>
+      <summary>Voir la solution</summary>
+      <div class="step"><div class="n">1</div><div>S = moyenne des sélectionnés − moyenne de la population = 90 − 100 = −10 jours.</div></div>
+      <div class="step"><div class="n">2</div><div>R = h² × S = 0,2 × (−10) = −2 jours.</div></div>
+      <div class="step"><div class="n">3</div><div>R = moyenne de la descendance − moyenne de la génération parentale, donc moyenne de la descendance = 100 + R = 100 − 2.</div></div>
+      <p><span class="res">La nouvelle moyenne serait de 98 jours à la floraison</span> (100 jours − 2 jours). C'est le résultat donné par le cours.</p>
+      <p>S et R sont négatifs parce qu'on sélectionne ici vers une valeur plus faible : une floraison plus précoce.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice 4 — Héritabilité du rendement chez le maïs <span class="tag">h² = R/S</span></h3>
+    <p class="enonce">Méthode du sélectionneur. Une population de maïs (génération 1) a un rendement moyen de 55 qtx/ha. Les meilleurs individus sont sélectionnés : le rendement moyen de cette population améliorée est de 80 qtx/ha (génération 1′). Les graines de ces individus sélectionnés sont semées, les plantes se développent et se croisent librement. Le rendement moyen de cette seconde génération est de 60 qtx/ha. Estimer l'héritabilité au sens étroit du rendement des maïs dans cette expérience.</p>
+    <details>
+      <summary>Voir la solution</summary>
+      <div class="step"><div class="n">1</div><div>S = écart sélectif = m<sub>1</sub>′ − m<sub>1</sub> = 80 − 55 = 25 qtx/ha. C'est la différence entre la moyenne de la population sélectionnée et celle de la population de départ.</div></div>
+      <div class="step"><div class="n">2</div><div>R = progrès génétique = m<sub>2</sub> − m<sub>1</sub> = 60 − 55 = 5 qtx/ha. C'est la différence entre la moyenne de la seconde génération et celle de la génération précédente.</div></div>
+      <div class="step"><div class="n">3</div><div>h² = R / S = 5 / 25 = <span class="res">0,2</span>.</div></div>
+      <p>Interprétation : seuls 20 % de la supériorité des parents sélectionnés ont été transmis. Le rendement est un caractère moyennement héritable, fortement influencé par l'environnement.</p>
+      <div class="trap"><b>Erreur fréquente :</b> calculer R = 80 − 60 ou R = 60 − 80. R se mesure toujours par rapport à la génération <b>avant sélection</b> (55), pas par rapport aux parents sélectionnés.</div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice 5 — Nombre de gènes chez le blé <span class="tag">1/4ⁿ et 2n + 1</span></h3>
+    <p class="enonce">Exemple du cours : 1/16 de la F2 présente des grains rouges ou blancs, et on observe 5 classes phénotypiques. Combien de gènes gouvernent la couleur du grain ?</p>
+    <details>
+      <summary>Voir la solution</summary>
+      <div class="step"><div class="n">1</div><div>Par les extrêmes : 1/4<sup>n</sup> = 1/16 = 1/4², donc n = 2.</div></div>
+      <div class="step"><div class="n">2</div><div>Par les classes : 2n + 1 = 5, donc n = (5 − 1) / 2 = 2.</div></div>
+      <p><span class="res">Deux gènes</span>, ce que confirment les deux méthodes.</p>
+    </details>
+  </div>
+
+  <h2 id="pieges"><span class="chapnum">À surveiller</span>Pièges classiques</h2>
+  <div class="trap"><b>Dominance ou épistasie.</b> Dominance = interaction entre allèles du <b>même</b> locus. Épistasie = interaction entre allèles de loci <b>différents</b>. Les deux sont des « effets d'interaction », seul le niveau change.</div>
+  <div class="trap"><b>Le E qui change de sens.</b> G = A + D + E : épistasie. P = G + E : environnement. Lis la formule entière avant de remplacer.</div>
+  <div class="trap"><b>H² ou h².</b> Majuscule = V<sub>G</sub> au numérateur. Minuscule = V<sub>A</sub> seulement. Pour passer de V<sub>G</sub> à V<sub>A</sub>, on retire V<sub>D</sub> et V<sub>I</sub>.</div>
+  <div class="trap"><b>Additionner deux fois.</b> Si l'énoncé donne la variance génétique totale, V<sub>D</sub> et V<sub>I</sub> sont déjà dedans. V<sub>P</sub> = V<sub>G</sub> + V<sub>E</sub>, rien de plus.</div>
+  <div class="trap"><b>Le point de référence de S et R.</b> Les deux se mesurent depuis la moyenne de la population de départ. S utilise les parents sélectionnés, R utilise leurs descendants.</div>
+  <div class="trap"><b>Le signe.</b> S et R sont négatifs quand on sélectionne vers le bas (précocité). Ne retire pas le signe moins : la nouvelle moyenne est bien plus faible.</div>
+  <div class="trap"><b>a et d depuis la moyenne.</b> a et d se calculent par rapport à la moyenne des deux homozygotes, pas par rapport à zéro ni à l'homozygote le plus faible. Dans l'exemple, a = 4 et non 14.</div>
+  <div class="trap"><b>Unités.</b> Variance en unités au carré (kg²), écart-type dans l'unité du caractère (kg). Une héritabilité n'a pas d'unité et reste entre 0 et 1.</div>
+  <div class="trap"><b>Un extrême ou les deux.</b> 1/4<sup>n</sup> vaut pour un seul phénotype extrême.</div>
+
+  <div class="extra"><b>Complément :</b> une héritabilité décrit une population dans un environnement donné, pas un individu ni un caractère dans l'absolu. La même variété cultivée dans un milieu plus homogène a un V<sub>E</sub> plus petit, donc une héritabilité plus grande. Et la formule 2n + 1 suppose des gènes à effets additifs égaux, sans effet du milieu : c'est pourquoi le cours la réserve au cas où le nombre de gènes est faible.</div>
+
+  <h2 id="test"><span class="chapnum">Vérification</span>Auto-test</h2>
+  <p>Réponds de tête ou sur brouillon avant d'ouvrir. Les questions chiffrées sont des entraînements supplémentaires, construits sur le modèle des exercices du cours.</p>
+  <ol class="qbank">
+    <li>Donne la définition de la génétique quantitative et cite deux différences avec la génétique mendélienne.
+      <details><summary>Réponse</summary><p>Branche de la génétique qui s'intéresse à l'hérédité des caractères quantitatifs. Différences : variation continue contre discontinue ; grand nombre de gènes contre 1 à 3 ; fort effet de l'environnement contre peu ou pas d'effet.</p></details>
+    </li>
+    <li>Dans une F2, 1/256 des individus présente le phénotype extrême le plus fort. Combien de gènes, et combien de classes phénotypiques ?
+      <details><summary>Réponse</summary><p>1/4<sup>n</sup> = 1/256 = 1/4⁴, donc n = 4. Nombre de classes = 2 × 4 + 1 = 9.</p></details>
+    </li>
+    <li>Un caractère présente 7 classes phénotypiques en F2. Quelle proportion de la F2 a le phénotype extrême le plus faible ?
+      <details><summary>Réponse</summary><p>2n + 1 = 7, donc n = 3. Proportion d'un extrême = 1/4³ = 1/64.</p></details>
+    </li>
+    <li>A<sub>2</sub>A<sub>2</sub> = 20, A<sub>1</sub>A<sub>2</sub> = 44, A<sub>1</sub>A<sub>1</sub> = 40. Quel type de dominance ?
+      <details><summary>Réponse</summary><p>m = (40 + 20) / 2 = 30 ; a = 40 − 30 = 10 ; d = 44 − 30 = 14 ; d/a = 1,4. Comme d &gt; +a, il y a superdominance : l'hétérozygote dépasse le meilleur homozygote.</p></details>
+    </li>
+    <li>Pourquoi la sélection fonctionne-t-elle parfaitement dans la figure a et pas dans la figure b ?
+      <details><summary>Réponse</summary><p>Figure a : action additive, les plantes à 3 fleurs sont toutes B<sub>2</sub>/B<sub>2</sub> et ne donnent que des B<sub>2</sub>/B<sub>2</sub>. Figure b : action dominante, 2/3 des plantes à 3 fleurs sont hétérozygotes et produisent des B<sub>1</sub>/B<sub>1</sub> à 1 fleur ; la moyenne des descendants (≈ 2,78) est inférieure à 3,0. Seule la variation additive est transmise prévisiblement.</p></details>
+    </li>
+    <li>V<sub>A</sub> = 40, V<sub>D</sub> = 10, V<sub>I</sub> = 0, V<sub>E</sub> = 50. Calcule H² et h².
+      <details><summary>Réponse</summary><p>V<sub>G</sub> = 40 + 10 + 0 = 50 ; V<sub>P</sub> = 50 + 50 = 100. H² = 50/100 = 0,5 ; h² = 40/100 = 0,4.</p></details>
+    </li>
+    <li>Un troupeau a un poids moyen de 20 kg. On garde comme reproducteurs des animaux de 26 kg en moyenne. Avec h² = 0,5, quel poids moyen attendre chez les descendants ?
+      <details><summary>Réponse</summary><p>S = 26 − 20 = 6 kg ; R = 0,5 × 6 = 3 kg ; moyenne attendue = 20 + 3 = 23 kg.</p></details>
+    </li>
+    <li>La variance de dominance d'un caractère est importante. Quelle stratégie d'amélioration choisir ? Et si c'est la variance d'environnement ?
+      <details><summary>Réponse</summary><p>Dominance importante : développer des hybrides. Environnement important : optimiser les conditions de culture. Additive importante : sélectionner les descendants supérieurs.</p></details>
+    </li>
+    <li>Comment estimer expérimentalement V<sub>E</sub> et V<sub>G</sub> avec des souches pures ?
+      <details><summary>Réponse</summary><p>V<sub>E</sub> : individus d'une même lignée élevés dans des environnements différents. V<sub>G</sub> : individus de souches différentes élevés dans un même environnement.</p></details>
+    </li>
+    <li>Classe ces caractères selon leur héritabilité : fertilité des ovins, quantité de lait par lactation, longueur de carcasse.
+      <details><summary>Réponse</summary><p>Fertilité : faiblement héritable (h² ≤ 0,15, caractère de reproduction). Lait : moyennement héritable (0,2 à 0,4, caractère de production). Longueur de carcasse : fortement héritable (h² ≥ 0,4, qualité et morphologie).</p></details>
+    </li>
+    <li>La variance génétique d'un caractère est nulle dans une population. Que peut-on en conclure pour la sélection massale ?
+      <details><summary>Réponse</summary><p>L'amélioration du caractère par sélection massale n'est pas possible : tous les individus ont la même valeur génétique, les différences observées viennent du milieu et ne se transmettent pas.</p></details>
+    </li>
+  </ol>
+
+  <h2 id="form"><span class="chapnum">Mémo</span>Formulaire d'une page</h2>
+  <div class="mindmap">
+    <h4>Nombre de gènes</h4>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Notion</th><th>Formule</th></tr>
+      <tr><td>Proportion d'un phénotype extrême en F2</td><td>1 / 4<sup>n</sup></td></tr>
+      <tr><td>Nombre de classes phénotypiques</td><td>2n + 1</td></tr>
+      <tr><td>Nombre de gènes à partir des classes</td><td>n = (classes − 1) / 2</td></tr>
+    </table>
+    </div>
+    <h4>Action des gènes</h4>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Notion</th><th>Formule</th></tr>
+      <tr><td>Valeur génétique</td><td>G = A + D + E (E = épistasie)</td></tr>
+      <tr><td>Origine de l'axe</td><td>m = (A<sub>1</sub>A<sub>1</sub> + A<sub>2</sub>A<sub>2</sub>) / 2</td></tr>
+      <tr><td>Effet additif et écart de dominance</td><td>a = A<sub>1</sub>A<sub>1</sub> − m ; d = A<sub>1</sub>A<sub>2</sub> − m</td></tr>
+      <tr><td>Degré de dominance</td><td>d / a</td></tr>
+    </table>
+    </div>
+    <h4>Statistiques</h4>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Notion</th><th>Formule</th></tr>
+      <tr><td>Moyenne</td><td>x̄ = Σ x<sub>i</sub> / n</td></tr>
+      <tr><td>Variance (population, échantillon)</td><td>σ² = Σ (x<sub>i</sub> − μ)² / N ; s² = Σ (x<sub>i</sub> − x̄)² / (n − 1)</td></tr>
+      <tr><td>Écart-type</td><td>s<sub>x</sub> = √(s<sub>x</sub>²)</td></tr>
+      <tr><td>Covariance</td><td>Cov(x, y) = Σ (x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ) / (n − 1)</td></tr>
+      <tr><td>Corrélation</td><td>r = Cov(x, y) / (s<sub>x</sub> s<sub>y</sub>), entre −1 et +1</td></tr>
+    </table>
+    </div>
+    <h4>Variance et héritabilité</h4>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Notion</th><th>Formule</th></tr>
+      <tr><td>Phénotype</td><td>P = G + E</td></tr>
+      <tr><td>Variance phénotypique</td><td>V<sub>P</sub> = V<sub>G</sub> + V<sub>E</sub> + V<sub>GE</sub></td></tr>
+      <tr><td>Variance génotypique</td><td>V<sub>G</sub> = V<sub>A</sub> + V<sub>D</sub> + V<sub>I</sub></td></tr>
+      <tr><td>Héritabilité au sens large</td><td>H² = V<sub>G</sub> / V<sub>P</sub></td></tr>
+      <tr><td>Héritabilité au sens étroit</td><td>h² = V<sub>A</sub> / V<sub>P</sub></td></tr>
+    </table>
+    </div>
+    <h4>Sélection</h4>
+    <div class="table-scroll">
+    <table>
+      <tr><th>Notion</th><th>Formule</th></tr>
+      <tr><td>Différentiel de sélection</td><td>S = x̄<sub>sélectionnés</sub> − x̄<sub>population</sub></td></tr>
+      <tr><td>Réponse à la sélection</td><td>R = x̄<sub>descendants</sub> − x̄<sub>population</sub></td></tr>
+      <tr><td>Équation de prédiction</td><td>R = h² S, donc h² = R / S</td></tr>
+      <tr><td>Nouvelle moyenne</td><td>x̄<sub>population</sub> + h² S</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <p class="footer-note">Fiche construite à partir du polycopié « Génétique quantitative et caractères multifactoriels », Pr A. Malki, Faculté des Sciences Ben M'Sik. Les solutions des exercices sont rédigées à partir des formules du cours.</p>
+
+</div>
+
+<a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body></html>

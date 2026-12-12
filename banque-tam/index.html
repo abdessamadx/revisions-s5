@@ -1,0 +1,661 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banque TAM S5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Même code couleur que la fiche : antigène rouge, anticorps violet, traceur ambre. Une colonne de lecture, sommaire en tête. */
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F2F3F8; --panel:#FFFFFF; --ink:#1A1C2E; --muted:#5A5F78; --line:#D6D9E6;
+  --ac:#4B3F9E; --ac-soft:#E9E6F7;
+  --ag:#B4323A; --ag-soft:#F9E4E5;
+  --tr:#A9700F; --tr-soft:#FBF0D8;
+  --sec:#1B7A70; --sec-soft:#DDF1EE;
+  --th:#2C2760; --th-ink:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12131C; --panel:#1B1D2A; --ink:#ECEDF5; --muted:#A6ABC4; --line:#31344A;
+    --ac:#A79CF0; --ac-soft:#27234A;
+    --ag:#F08A90; --ag-soft:#3F1F23;
+    --tr:#E9B75A; --tr-soft:#3A2D12;
+    --sec:#63CDBF; --sec-soft:#143732;
+    --th:#2C2760; --th-ink:#ECEDF5;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12131C; --panel:#1B1D2A; --ink:#ECEDF5; --muted:#A6ABC4; --line:#31344A;
+  --ac:#A79CF0; --ac-soft:#27234A;
+  --ag:#F08A90; --ag-soft:#3F1F23;
+  --tr:#E9B75A; --tr-soft:#3A2D12;
+  --sec:#63CDBF; --sec-soft:#143732;
+  --th:#2C2760; --th-ink:#ECEDF5;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16.5px;line-height:1.62}
+.wrap{max-width:780px;margin:0 auto;padding:48px 20px 100px}
+a{color:var(--ac)}
+:focus-visible{outline:3px solid var(--tr);outline-offset:2px;border-radius:4px}
+.kicker{color:var(--ac);font-weight:600;font-size:.95rem;margin:0 0 10px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.2rem,5.2vw,3.3rem);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.subtitle{color:var(--muted);font-size:1.07rem;max-width:60ch;margin:0 0 22px}
+.intro{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:22px 0;color:var(--muted)}
+.intro strong{color:var(--ink)}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:22px 0 10px}
+.toc h4{margin:0 0 8px}
+.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:28px;font-size:.95rem}
+.toc li{margin:3px 0;break-inside:avoid}
+@media (max-width:560px){.toc ol{columns:1}}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2.05rem;line-height:1.12;margin:60px 0 8px;text-wrap:balance}
+h2 .num{display:block;font-family:"Instrument Sans",sans-serif;font-size:.9rem;font-weight:700;color:var(--tr);margin-bottom:4px}
+h3{font-size:1.15rem;font-weight:700;margin:30px 0 8px;line-height:1.3}
+h4{font-size:1rem;margin:20px 0 6px}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:6px}
+.step{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--th);color:var(--th-ink);font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+dl.defs{margin:14px 0;display:grid;gap:12px}
+dl.defs dt{font-weight:700}
+dl.defs dd{margin:2px 0 0;padding-left:14px;border-left:2px solid var(--line)}
+.tablewrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--th);color:var(--th-ink);font-weight:600}
+.trap{background:var(--ag-soft);border-left:5px solid var(--ag);border-radius:12px;padding:12px 18px;margin:16px 0}
+.trap b{color:var(--ag)}
+.extra{background:var(--sec-soft);border-left:5px solid var(--sec);border-radius:12px;padding:10px 16px;margin:12px 0;font-size:.95rem}
+.extra b{color:var(--sec)}
+.exo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:22px 0}
+.exo h3{margin-top:14px}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;color:var(--tr);background:var(--tr-soft);border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle}
+.enonce{color:var(--muted)}
+.res{font-weight:700;color:var(--ac)}
+details{margin:10px 0;border-left:2px solid var(--line);padding-left:12px}
+summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:.96rem}
+.qbank{counter-reset:q;padding-left:0}
+.qbank > li{counter-increment:q;list-style:none;margin:18px 0}
+.qbank > li::before{content:"Q" counter(q) " : ";font-weight:700;color:var(--tr)}
+.qbank.vf > li::before{content:counter(q) ". "}
+.qbank details p{color:var(--muted);font-size:.96rem}
+.scorebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:16px 0;font-weight:600;color:var(--ac)}
+.scorebar button{font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+.qcm{border-top:1px solid var(--line);padding:16px 0 8px}
+.qcm .qh{font-weight:600;margin:0 0 10px}
+.qcm .qn{color:var(--tr);font-weight:700}
+.qcm .qt{font-size:.78rem;font-weight:700;color:var(--muted);margin-left:6px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;display:flex;gap:10px;min-width:0}
+.opt b{color:var(--ac);flex:0 0 auto}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--sec-soft);border-color:var(--sec);font-weight:600}
+.opt.ko{background:var(--ag-soft);border-color:var(--ag)}
+.expl{margin:10px 0 0;padding:6px 0 4px 14px;border-left:3px solid var(--tr);color:var(--muted);font-size:.95rem}
+.expl b.good{color:var(--sec)} .expl b.bad{color:var(--ag)}
+figure{margin:16px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px}
+.svgscroll{overflow-x:auto}
+figure svg{display:block;width:100%;min-width:520px;height:auto}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+svg text{font-family:"Instrument Sans",system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+svg text.s{font-size:12px;fill:var(--muted)}
+svg text.b{font-weight:700}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">Module TAM, semestre 5, cours du Pr Salih Alj. À utiliser après la fiche.</p>
+  <h1>Banque de questions : s'entraîner jusqu'à ne plus hésiter</h1>
+  <p class="subtitle">La fiche sert à comprendre. Cette banque sert à vérifier : 40 QCM notés, 20 vrai ou faux, 12 questions de cours avec une réponse modèle, 8 questions de réflexion et 10 exercices de laboratoire corrigés comme une copie d'examen.</p>
+
+  <div class="intro">
+    <strong>Comment l'utiliser</strong><br>
+    Fais chaque partie <strong>sans la fiche</strong>, note ce qui a coincé, puis retourne lire uniquement ces passages. La banque couvre la première partie du polycopié (diapos 1 à 102) et tes notes des trois premières séances. Les énoncés des exercices sont inventés pour l'entraînement ; les corrigés sont de moi, construits sur le cours. Les passages marqués <b style="color:var(--sec)">Complément</b> dépassent le polycopié.
+  </div>
+
+  <nav class="toc" aria-label="Sommaire">
+    <h4>Sommaire</h4>
+    <ol>
+      <li><a href="#methode">La méthode en 5 réflexes</a></li>
+      <li><a href="#glossaire">Glossaire (définitions du cours)</a></li>
+      <li><a href="#chiffres">Chiffres et repères clés</a></li>
+      <li><a href="#qcm">40 QCM notés</a></li>
+      <li><a href="#vf">20 vrai ou faux à justifier</a></li>
+      <li><a href="#cours">Questions de cours rédigées</a></li>
+      <li><a href="#reflexion">Questions de réflexion</a></li>
+      <li><a href="#exos">10 exercices type examen</a></li>
+      <li><a href="#points">Les erreurs qui coûtent des points</a></li>
+      <li><a href="#veille">La veille et le jour J</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="methode"><span class="num">Partie 1</span>La méthode en 5 réflexes</h2>
+  <p>Presque toutes les questions de ce module se résolvent avec la même suite de questions. Récite-la avant de commencer.</p>
+  <div class="step"><div class="n">1</div><div><strong>Quel est l'analyte ?</strong> Un antigène ou un anticorps. Antigène : diagnostic direct, on le dose. Anticorps : diagnostic indirect (sérologie), on le titre.</div></div>
+  <div class="step"><div class="n">2</div><div><strong>Quel est le réactif ?</strong> Toujours le partenaire, connu. Je cherche un antigène : le réactif est un anticorps. Je cherche un anticorps : le réactif est un antigène.</div></div>
+  <div class="step"><div class="n">3</div><div><strong>Quelle est la nature de l'antigène ?</strong> Particulaire : agglutination. Soluble et abondant : précipitation. Rare, ou haptène : traceur.</div></div>
+  <div class="step"><div class="n">4</div><div><strong>Comment lit-on le résultat ?</strong> Amas, trouble, arc, ou signal d'un traceur. Qualitatif, semi-quantitatif (titre) ou quantitatif (courbe d'étalonnage).</div></div>
+  <div class="step"><div class="n">5</div><div><strong>Dans quel sens va le signal, et qu'est-ce qui peut le fausser ?</strong> Sandwich : proportionnel. Compétition : inverse. Pièges : effet de zone, réaction croisée, lavage oublié, fenêtre sérologique.</div></div>
+
+  <h2 id="glossaire"><span class="num">Partie 2</span>Glossaire : les définitions du cours</h2>
+  <p>Cache la définition et récite. Les formulations suivent le polycopié et tes notes de séance.</p>
+
+  <h3>Bases</h3>
+  <dl class="defs">
+    <dt>Antigène</dt><dd>Substance reconnue spécifiquement par un anticorps. Mosaïque d'épitopes.</dd>
+    <dt>Épitope (déterminant antigénique)</dt><dd>Zone de l'antigène reconnue par le paratope.</dd>
+    <dt>Paratope</dt><dd>Site de l'anticorps qui lie l'épitope, formé par les domaines variables du Fab.</dd>
+    <dt>Antigénicité</dt><dd>Capacité à être reconnu par un anticorps.</dd>
+    <dt>Immunogénicité</dt><dd>Capacité à induire une réponse immunitaire.</dd>
+    <dt>Haptène</dt><dd>Substance de faible poids moléculaire qui n'induit une réponse humorale que couplée à une protéine porteuse.</dd>
+    <dt>Adjuvant</dt><dd>Substance qui augmente l'immunogénicité d'un antigène. Exemple : adjuvant de Freund.</dd>
+    <dt>Sérum</dt><dd>Liquide issu de la coagulation, en tube sec, sans fibrinogène.</dd>
+    <dt>Plasma</dt><dd>Liquide issu de la centrifugation d'un sang prélevé sur anticoagulant ; contient le fibrinogène.</dd>
+    <dt>Analyte</dt><dd>Ce que l'on recherche ou dose chez le patient.</dd>
+  </dl>
+
+  <h3>Cellules et anticorps</h3>
+  <dl class="defs">
+    <dt>Cellule pluripotente</dt><dd>Capable de se différencier en plusieurs types cellulaires et de s'auto-renouveler.</dd>
+    <dt>BCR</dt><dd>Récepteur du lymphocyte B pour l'antigène : une IgM membranaire.</dd>
+    <dt>Lymphocyte B naïf</dt><dd>Lymphocyte B mature qui n'a pas encore rencontré son antigène.</dd>
+    <dt>Plasmocyte</dt><dd>Cellule issue du lymphocyte B activé, qui sécrète les anticorps.</dd>
+    <dt>Expansion clonale</dt><dd>Prolifération d'un lymphocyte activé en cellules identiques.</dd>
+    <dt>Anticorps polyclonaux</dt><dd>Mélange d'anticorps issus de plusieurs clones de lymphocytes B, dirigés contre des épitopes différents.</dd>
+    <dt>Anticorps monoclonal</dt><dd>Anticorps issu d'un seul clone, dirigé contre un seul épitope.</dd>
+    <dt>Hybridome</dt><dd>Cellule née de la fusion d'un lymphocyte B et d'une cellule de myélome : immortelle et productrice d'un anticorps unique.</dd>
+    <dt>Allo-anticorps</dt><dd>Anticorps dirigé contre un antigène d'un autre individu de la même espèce.</dd>
+    <dt>Auto-anticorps</dt><dd>Anticorps dirigé contre un constituant du soi.</dd>
+    <dt>Séroconversion</dt><dd>Apparition des anticorps spécifiques dans le sérum : la sérologie passe de négative à positive.</dd>
+  </dl>
+
+  <h3>Réaction antigène-anticorps</h3>
+  <dl class="defs">
+    <dt>Spécificité</dt><dd>Un anticorps reconnaît un épitope donné.</dd>
+    <dt>Affinité</dt><dd>Force et stabilité de la liaison entre un paratope et un épitope, mesurée par Ka = [Ag-Ac] / [Ag][Ac].</dd>
+    <dt>Avidité</dt><dd>Résultante de l'affinité intrinsèque et du nombre de valences de l'anticorps et de l'antigène.</dd>
+    <dt>Réaction croisée</dt><dd>Reconnaissance par un anticorps de deux antigènes non identiques qui partagent une communauté antigénique partielle.</dd>
+    <dt>Élution</dt><dd>Dissociation du complexe Ag-Ac par la chaleur, l'acidification ou l'apport d'ions.</dd>
+    <dt>Titre</dt><dd>Inverse de la dernière dilution du sérum qui donne encore une réaction positive.</dd>
+  </dl>
+
+  <h3>Techniques sans traceur</h3>
+  <dl class="defs">
+    <dt>Agglutination active (directe)</dt><dd>L'antigène est présent naturellement sur la particule.</dd>
+    <dt>Agglutination passive (indirecte)</dt><dd>L'antigène ou l'anticorps est adsorbé sur un support : latex, charbon, cristaux de cholestérol, billes de verre, hématies.</dd>
+    <dt>Potentiel zêta</dt><dd>Différence de potentiel due au nuage de cations qui entoure l'hématie, chargée négativement ; il tient les hématies à distance.</dd>
+    <dt>Antiglobuline</dt><dd>Anticorps anti-immunoglobuline humaine, qui relie des IgG fixées sur des hématies.</dd>
+    <dt>Zone d'équivalence</dt><dd>Proportions d'antigène et d'anticorps qui donnent le précipité maximal.</dd>
+    <dt>Néphélémétrie</dt><dd>Mesure de la lumière diffusée par les complexes, hors de l'axe du faisceau.</dd>
+    <dt>Turbidimétrie</dt><dd>Mesure de la diminution de la lumière transmise dans l'axe du faisceau.</dd>
+    <dt>Immunofixation</dt><dd>Électrophorèse suivie du dépôt d'antisérums spécifiques sur les pistes, qui fixent l'immunoglobuline correspondante.</dd>
+  </dl>
+
+  <h3>Techniques avec traceur</h3>
+  <dl class="defs">
+    <dt>Traceur (marqueur)</dt><dd>Molécule fixée à l'antigène ou à l'anticorps, qui émet un signal mesurable.</dd>
+    <dt>Phase hétérogène</dt><dd>Technique avec une étape de séparation des fractions libre et liée.</dd>
+    <dt>Phase homogène</dt><dd>Technique sans séparation : la liaison modifie directement le signal.</dd>
+    <dt>Compétition</dt><dd>L'antigène de l'échantillon et un antigène marqué se disputent un nombre limité de sites anticorps.</dd>
+    <dt>Sandwich</dt><dd>L'antigène est pris entre un anticorps de capture fixé et un anticorps de détection marqué.</dd>
+    <dt>Immunophénotypage</dt><dd>Identification de cellules par leurs marqueurs CD, avec des anticorps monoclonaux fluorescents, en cytométrie en flux.</dd>
+  </dl>
+
+  <h2 id="chiffres"><span class="num">Partie 3</span>Chiffres et repères clés</h2>
+  <p>Ce sont les nombres que la prof a écrits sur ses diapos. Un chiffre exact dans une copie fait la différence.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Thème</th><th>Chiffre</th></tr>
+    <tr><td>Anticorps dans une goutte de sang</td><td>13 billions</td></tr>
+    <tr><td>Préparation du sérum, du plasma</td><td>Plus de 3 h ; moins de 15 min</td></tr>
+    <tr><td>Part des IgG, IgA, IgM dans les Ig sériques</td><td>75 %, 15 %, 10 %</td></tr>
+    <tr><td>Masse de l'IgG, de l'IgM</td><td>150 kDa ; 950 kDa</td></tr>
+    <tr><td>Ka des anticorps très affins, peu affins</td><td>10¹⁰ à 10¹³ ; 10⁷ à 10¹⁰ L/mol</td></tr>
+    <tr><td>Ka enzyme-substrat</td><td>10⁴ à 10⁶ L/mol</td></tr>
+    <tr><td>Effet de bonus de l'avidité</td><td>× 10³ pour l'IgG, × 10⁷ pour l'IgM</td></tr>
+    <tr><td>Envergure de l'IgM, de l'IgG</td><td>35 nm ; 12 nm</td></tr>
+    <tr><td>Monoclonal, polyclonal : temps de synthèse</td><td>3 à 6 mois ; 1 à 2 mois</td></tr>
+    <tr><td>A101 et B101</td><td>7 nucléotides, 4 acides aminés : 176, 235, 266, 268</td></tr>
+    <tr><td>Allèle O01</td><td>Délétion du nucléotide 261</td></tr>
+    <tr><td>Fréquences ABO au Maroc</td><td>A 45 %, O 43 %, B 9 %, AB 3 %</td></tr>
+    <tr><td>Système Rhésus</td><td>RHD et RHCE sur le chromosome 1, RHAG sur le 6 ; 12 domaines transmembranaires</td></tr>
+    <tr><td>Maladie hémolytique du nouveau-né</td><td>4 pour 1 000 naissances (France)</td></tr>
+    <tr><td>Transfusion de CGR</td><td>Indiquée à 6 g/dL ou moins ; pas d'indication à 10 g/dL ou plus</td></tr>
+    <tr><td>Rendement d'un CGR chez l'adulte</td><td>Environ 1 g/dL d'hémoglobine</td></tr>
+    <tr><td>Coombs indirect</td><td>Incubation à 37 °C</td></tr>
+    <tr><td>Facteur rhumatoïde chez les sujets sains</td><td>1 à 5 %</td></tr>
+    <tr><td>Néphélémétrie ; turbidimétrie</td><td>250 et 350 nm ; 620 et 670 nm</td></tr>
+    <tr><td>Électrophorèse sur gel</td><td>pH 8,6 à 9,2 ; noir amide lu à 570 nm</td></tr>
+    <tr><td>Électrophorèse capillaire</td><td>pH 10 ; UV à 200 nm</td></tr>
+    <tr><td>Protides totaux ; gammaglobulines</td><td>60 à 83 g/L ; 8,0 à 13,5 g/L</td></tr>
+    <tr><td>Délai avant de refaire une EPP</td><td>Plus de 21 jours</td></tr>
+    <tr><td>Immunoanalyse dans le coût des analyses</td><td>40 % (biochimie 25 %, microbiologie 20 %)</td></tr>
+    <tr><td>Limite de détection</td><td>10⁻⁹ mol/L en néphélémétrie ; 10⁻¹⁹ en luminescence</td></tr>
+    <tr><td>Lecture de l'EMIT</td><td>NADH à 340 nm</td></tr>
+  </table></div>
+
+  <h2 id="qcm"><span class="num">Partie 4</span>40 QCM notés</h2>
+  <p>Une seule bonne réponse par question. Clique sur ta réponse : la correction s'affiche et le score se met à jour. Vise 36 sur 40 avant l'examen.</p>
+  <div id="qcm-zone">
+  <div class="scorebar" id="scorebar" aria-live="polite">
+    <span id="score-text">Score : 0 / 0 répondues sur 40</span>
+    <button type="button" id="qcm-reset">Recommencer</button>
+  </div>
+  <div id="qcm-list"></div>
+  </div>
+
+  <h2 id="vf"><span class="num">Partie 5</span>20 vrai ou faux à justifier</h2>
+  <p>À l'examen, un « faux » sans justification ne rapporte rien. Entraîne-toi à corriger la phrase.</p>
+  <ol class="qbank vf">
+    <li>Tout antigène est immunogène.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> L'haptène est antigénique mais non immunogène. C'est l'inverse qui est vrai : tout immunogène est antigénique.</p></details></li>
+    <li>Le plasma contient du fibrinogène, le sérum non.
+      <details><summary>Réponse</summary><p><strong>Vrai.</strong> Dans le tube sec, le fibrinogène est consommé par la coagulation.</p></details></li>
+    <li>Le fragment Fc porte le site de liaison à l'antigène.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> C'est le Fab qui porte le paratope. Le Fc porte les fonctions effectrices : complément, récepteurs cellulaires.</p></details></li>
+    <li>Une IgM pentamérique possède dix sites de liaison.
+      <details><summary>Réponse</summary><p><strong>Vrai.</strong> Cinq monomères à deux sites chacun. Sa valence efficace sur un antigène multivalent est toutefois de 5 selon le cours.</p></details></li>
+    <li>Les IgM traversent le placenta.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Seules les IgG le traversent. C'est ce qui rend l'anti-D dangereux pour le fœtus.</p></details></li>
+    <li>La réponse secondaire est plus rapide et plus intense que la réponse primaire.
+      <details><summary>Réponse</summary><p><strong>Vrai.</strong> Elle repose sur les lymphocytes B mémoires et produit surtout des IgG.</p></details></li>
+    <li>Un anticorps monoclonal reconnaît plusieurs épitopes du même antigène.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Il vient d'un seul clone et reconnaît un seul épitope. Ce sont les polyclonaux qui en reconnaissent plusieurs.</p></details></li>
+    <li>Dans la technique des hybridomes, le polyéthylène glycol sélectionne les cellules fusionnées.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Le PEG provoque la fusion. La sélection est faite par le milieu HAT.</p></details></li>
+    <li>La liaison antigène-anticorps est covalente.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Elle repose sur quatre liaisons faibles, non covalentes : hydrogène, électrostatiques, van der Waals, hydrophobes. D'où sa réversibilité.</p></details></li>
+    <li>L'affinité d'un anticorps dépend de son nombre de valences.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> L'affinité concerne un seul site. C'est l'avidité qui dépend du nombre de valences.</p></details></li>
+    <li>En milieu salin, les IgG agglutinent spontanément les hématies.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Elles se fixent mais sont trop courtes (12 nm) pour ponter deux hématies tenues à distance par le potentiel zêta. Il faut la papaïne ou une antiglobuline.</p></details></li>
+    <li>L'épreuve de Simonin recherche les anticorps naturels du sérum.
+      <details><summary>Réponse</summary><p><strong>Vrai.</strong> Sérum du patient et hématies tests A1, A2, B et O. L'épreuve de Beth-Vincent, elle, recherche les antigènes.</p></details></li>
+    <li>Un sujet de groupe AB possède des anti-A et des anti-B.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Il n'en possède aucun, puisqu'il porte les deux antigènes. C'est le sujet O qui possède les deux.</p></details></li>
+    <li>Un sujet D faible fabrique en général des anti-D.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Son antigène D est complet, simplement peu exprimé. C'est le sujet D partiel, dont l'antigène est incomplet, qui peut en fabriquer.</p></details></li>
+    <li>Le test de Coombs indirect se pratique sur les hématies du patient.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Il se pratique sur son sérum, mis avec des hématies tests. Les hématies du patient servent au Coombs direct.</p></details></li>
+    <li>Le TPHA est une hémagglutination passive.
+      <details><summary>Réponse</summary><p><strong>Vrai.</strong> Les hématies aviaires ont été sensibilisées par des antigènes de <i>Treponema pallidum</i> : l'antigène n'y est pas naturel.</p></details></li>
+    <li>Un facteur rhumatoïde positif affirme une polyarthrite rhumatoïde.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> Il n'est pas spécifique : autres maladies auto-immunes, infections, cirrhose, cancers, et 1 à 5 % des sujets sains.</p></details></li>
+    <li>La quantité de précipité est proportionnelle à la quantité d'antigène.
+      <details><summary>Réponse</summary><p><strong>Faux.</strong> La courbe de Heidelberger est en cloche : le précipité diminue en excès d'antigène.</p></details></li>
+    <li>La turbidimétrie mesure la lumière transmise.
+      <details><summary>Réponse</summary><p><strong>Vrai.</strong> Elle mesure sa diminution dans l'axe du faisceau. La néphélémétrie mesure la lumière diffusée.</p></details></li>
+    <li>Un haptène se dose de préférence par une technique sandwich.
+      <details><summary>Réponse</summary><p><strong>Faux</strong> d'après le polycopié : le sandwich exige deux épitopes, un haptène n'en offre qu'un. Il se dose par compétition. Tes notes de séance disent sandwich : à faire confirmer.</p></details></li>
+  </ol>
+
+  <h2 id="cours"><span class="num">Partie 6</span>Questions de cours rédigées</h2>
+  <p>Rédige ta réponse sur papier en 5 à 8 lignes, puis compare. Une bonne réponse : une définition, le mécanisme, un exemple du cours, une conséquence.</p>
+  <ol class="qbank">
+    <li>Comparez le sérum et le plasma.
+      <details><summary>Réponse modèle</summary><p>Le sérum est le liquide obtenu après coagulation du sang dans un tube sec : il ne contient plus de fibrinogène. Il est stable, simple à analyser, conservé à 4 °C ou −20 °C, mais sa préparation demande plus de 3 heures. Le plasma est obtenu par centrifugation d'un sang prélevé sur anticoagulant : il contient le fibrinogène, se prépare en moins de 15 minutes, mais il est peu stable et expose à des biais d'analyse. Le sérum est préférable pour la recherche d'anticorps.</p></details></li>
+    <li>Définissez l'haptène et expliquez comment obtenir des anticorps anti-haptène.
+      <details><summary>Réponse modèle</summary><p>Un haptène est une substance de faible poids moléculaire, antigénique mais non immunogène : métaux lourds, médicaments, hormones de petite taille. Il n'induit une réponse humorale que couplé à une protéine porteuse. L'immunisation d'un animal avec le conjugué donne trois familles d'anticorps : anti-porteur, anti-haptène, anti-zone de liaison. Les anti-haptène servent ensuite de réactif pour doser la molécule, par compétition.</p></details></li>
+    <li>Décrivez la structure d'une immunoglobuline G.
+      <details><summary>Réponse modèle</summary><p>Monomère de 150 kDa formé de deux chaînes lourdes gamma et de deux chaînes légères, kappa ou lambda, reliées par des ponts disulfure. Chaque chaîne comporte des domaines variables et constants. Les deux fragments Fab portent chacun un paratope, formé par les domaines variables : la molécule est bivalente. Le fragment Fc, constant, porte les fonctions effectrices. Une région charnière donne la flexibilité. L'IgG représente 75 % des Ig sériques et c'est la seule classe qui traverse le placenta.</p></details></li>
+    <li>Comparez la réponse primaire et la réponse secondaire.
+      <details><summary>Réponse modèle</summary><p>Au premier contact, les lymphocytes B naïfs répondent après une latence : pic vers 7 à 14 jours, IgM d'abord puis IgG, quantité faible. Des lymphocytes B mémoires sont formés. Au second contact avec le même antigène, ces cellules répondent plus vite, beaucoup plus fort, avec des IgG. Conséquences : la vaccination, la datation d'une infection par le couple IgM et IgG, et le danger d'une deuxième grossesse incompatible Rhésus.</p></details></li>
+    <li>Décrivez la production d'un anticorps monoclonal.
+      <details><summary>Réponse modèle</summary><p>On immunise une souris avec l'antigène et un adjuvant. On prélève sa rate, riche en lymphocytes B, que l'on fusionne par le polyéthylène glycol avec des cellules de myélome, immortelles. La culture en milieu sélectif HAT élimine les cellules non fusionnées : seuls les hybridomes survivent. Par clonage, on isole une cellule par puits, puis le criblage repère les puits dont l'anticorps reconnaît l'antigène. Le clone retenu est multiplié et produit en grande quantité un anticorps unique.</p></details></li>
+    <li>Distinguez affinité et avidité.
+      <details><summary>Réponse modèle</summary><p>L'affinité est la force de liaison entre un paratope et un épitope. Elle se mesure par la constante d'association Ka = [Ag-Ac] / [Ag][Ac], de 10⁷ à 10¹³ L/mol. L'avidité est la force globale de la liaison : elle résulte de l'affinité et du nombre de valences engagées. Un site d'affinité 10⁴ donne 10⁷ avec une IgG bivalente et 10¹¹ avec une IgM, soit un bonus de 10³ et 10⁷. L'affinité concerne un site, l'avidité plusieurs.</p></details></li>
+    <li>Expliquez pourquoi les IgM agglutinent les hématies en milieu salin et pas les IgG.
+      <details><summary>Réponse modèle</summary><p>L'hématie porte des charges négatives, dues à ses sialoglycoprotéines. Un nuage de cations l'entoure et crée le potentiel zêta, qui maintient les hématies à distance. L'IgM, pentamère de 35 nm à dix sites, franchit cette distance et ponte deux hématies. L'IgG, de 12 nm, se fixe sans ponter. Pour la rendre agglutinante, on abaisse le potentiel zêta par la papaïne ou on ajoute une antiglobuline, ce qui est le principe du test de Coombs.</p></details></li>
+    <li>Présentez le groupage ABO.
+      <details><summary>Réponse modèle</summary><p>Il comporte deux épreuves obligatoires. L'épreuve globulaire de Beth-Vincent met les hématies du patient avec des sérums tests anti-A, anti-B et anti-A+B : elle identifie les antigènes. L'épreuve sérique de Simonin met le sérum du patient avec des hématies tests A1, A2, B et O : elle identifie les anticorps naturels. Seule la concordance stricte des deux valide le phénotype. Les hématies O servent de témoin négatif. En contexte transfusionnel, une seconde détermination est faite sur un second prélèvement.</p></details></li>
+    <li>Comparez les tests de Coombs direct et indirect.
+      <details><summary>Réponse modèle</summary><p>Les deux révèlent des IgG fixées sur des hématies grâce à une antiglobuline. Le Coombs direct porte sur les hématies du patient : il montre des anticorps fixés in vivo. Indications : anémie hémolytique auto-immune, nouveau-né atteint de maladie hémolytique. Le Coombs indirect porte sur le sérum : on l'incube à 37 °C avec des hématies tests, on lave, puis on ajoute l'antiglobuline. Indications : recherche d'agglutinines irrégulières, épreuve de compatibilité, D faible.</p></details></li>
+    <li>Expliquez la maladie hémolytique du nouveau-né par incompatibilité Rhésus.
+      <details><summary>Réponse modèle</summary><p>C'est une anémie hémolytique allo-immune. Une mère Rhésus négatif porte un fœtus Rhésus positif. À l'accouchement, des hématies fœtales passent dans sa circulation et elle s'immunise contre l'antigène D. Lors d'une grossesse suivante, la réponse secondaire produit des IgG anti-D, qui traversent le placenta et détruisent les hématies du fœtus. Le premier enfant est en général épargné. D'autres systèmes peuvent être en cause : Kell, Kidd, Duffy, MNS.</p></details></li>
+    <li>Comparez néphélémétrie et turbidimétrie.
+      <details><summary>Réponse modèle</summary><p>Les deux dosent, en milieu liquide et sans traceur, un antigène soluble par le trouble que forment les complexes immuns. La néphélémétrie mesure la lumière diffusée, hors de l'axe du faisceau : le signal croît avec la concentration. La turbidimétrie mesure la diminution de la lumière transmise dans l'axe. On travaille toujours en excès d'anticorps, sans zone d'équivalence. La concentration est lue sur une courbe d'étalonnage établie avec des calibrateurs. Exemples : IgG, IgA, IgM, C3, C4, CRP.</p></details></li>
+    <li>Comparez la méthode par compétition et la méthode sandwich.
+      <details><summary>Réponse modèle</summary><p>En compétition, l'antigène de l'échantillon et un antigène marqué se disputent des sites anticorps en nombre limité : le signal lié est inversement proportionnel à la concentration. Un seul épitope suffit, d'où son emploi pour les haptènes. En sandwich, l'antigène est capté par un premier anticorps fixé puis reconnu par un second anticorps marqué, les anticorps étant en excès : le signal est proportionnel. Il faut deux épitopes distincts, donc une grosse molécule. Le sandwich est toujours en phase hétérogène, avec deux lavages.</p></details></li>
+  </ol>
+
+  <h2 id="reflexion"><span class="num">Partie 7</span>Questions de réflexion</h2>
+  <ol class="qbank">
+    <li>Une sérologie est négative chez un patient pourtant infecté. Donnez trois explications.
+      <details><summary>Réponse attendue</summary><p>Le prélèvement a été fait avant la séroconversion, pendant la fenêtre où seuls le germe et ses antigènes sont détectables. Le patient ne fabrique pas d'anticorps, comme dans l'agammaglobulinémie de Bruton. Ou la technique manque de sensibilité pour un titre encore faible. Dans les trois cas, il faut chercher le germe directement et répéter la sérologie.</p></details></li>
+    <li>Pourquoi un test très sensible peut-il manquer de spécificité ? Comment y remédier ?
+      <details><summary>Réponse attendue</summary><p>Un sérum polyclonal reconnaît de nombreux épitopes, dont certains sont partagés avec d'autres antigènes : il donne des réactions croisées, donc des faux positifs. On y remédie en utilisant un anticorps monoclonal, ou en changeant d'antigène réactif. L'exemple de la prof : le Rose Bengale détecte des anti-LPS chez l'animal infecté comme chez le vacciné ; une protéine propre à l'infection les distingue.</p></details></li>
+    <li>Un dosage d'IgG en néphélémétrie rend une valeur basse chez un patient dont l'électrophorèse montre un pic énorme. Expliquez.
+      <details><summary>Réponse attendue</summary><p>C'est un effet de zone. L'antigène est en si grand excès que les anticorps du réactif sont saturés : les complexes restent petits et solubles, le trouble est faible. On sort de la condition « excès d'anticorps ». Il faut diluer l'échantillon et refaire le dosage, puis multiplier par le facteur de dilution.</p></details></li>
+    <li>Pourquoi ne peut-on pas doser la TSH par néphélémétrie ?
+      <details><summary>Réponse attendue</summary><p>Sa concentration est très inférieure à la limite de détection de la néphélémétrie, de l'ordre de 10⁻⁹ mol/L : il n'y a pas assez de complexes pour créer un trouble. Il faut un traceur, qui abaisse la limite jusqu'à 10⁻¹⁹ mol/L. La TSH étant une protéine à plusieurs épitopes, on la dose en sandwich.</p></details></li>
+    <li>Le lavage est oublié avant l'ajout de l'antiglobuline dans un Coombs indirect. Que se passe-t-il ?
+      <details><summary>Réponse attendue</summary><p>Les immunoglobulines libres du sérum, très abondantes, fixent l'antiglobuline avant qu'elle n'atteigne les hématies. Les IgG fixées ne sont pas pontées : pas d'agglutination. Le test est faussement négatif, et un anticorps irrégulier passe inaperçu avant une transfusion.</p></details></li>
+    <li>Pourquoi l'anti-D d'une mère Rhésus négatif menace-t-il le fœtus, alors que ses anti-A et anti-B naturels le menacent peu ?
+      <details><summary>Réponse attendue</summary><p>L'anti-D est un anticorps immun de classe IgG : il traverse le placenta. Les anti-A et anti-B naturels sont surtout des IgM, qui ne le traversent pas. La classe de l'anticorps, et non sa spécificité, décide du passage.</p><div class="extra"><b>Complément :</b> les antigènes A et B sont aussi présents sur d'autres tissus, qui absorbent une partie des anticorps.</div></details></li>
+    <li>Pourquoi l'EMIT, qui est une compétition, donne-t-il un signal proportionnel à la concentration ?
+      <details><summary>Réponse attendue</summary><p>Ce que l'on mesure n'est pas l'antigène marqué lié, mais l'activité de l'enzyme couplée à l'haptène. L'anticorps inhibe cette enzyme quand il se fixe sur elle. Plus l'échantillon contient d'haptène libre, plus il détourne d'anticorps, moins l'enzyme est inhibée : le signal monte. Le sens est donc inversé par rapport à une compétition classique.</p></details></li>
+    <li>On vous demande d'identifier une immunoglobuline monoclonale. Quelles étapes, dans quel ordre ?
+      <details><summary>Réponse attendue</summary><p>D'abord l'électrophorèse des protéines sériques, examen d'orientation : elle montre un pic étroit, le plus souvent dans les gammaglobulines. Ensuite l'immunofixation, ou l'immunoélectrophorèse, qui type le pic : une bande avec un seul antisérum anti-chaîne lourde et un seul anti-chaîne légère, par exemple IgG kappa. Enfin le dosage pondéral des IgG, IgA et IgM, pour quantifier et rechercher une baisse des autres classes.</p></details></li>
+  </ol>
+
+  <h2 id="exos"><span class="num">Partie 8</span>10 exercices type examen</h2>
+  <p>Des situations de laboratoire à interpréter. Les nombres ont été vérifiés à la machine. Rédige comme pour une copie, puis compare.</p>
+
+  <div class="exo">
+    <h3>Exercice A <span class="tag">groupage ABO, concordance</span></h3>
+    <p class="enonce">Trois patients sont groupés. Le signe + indique une agglutination. 1) Donner le groupe de chacun. 2) Peut-on valider ?</p>
+    <div class="tablewrap"><table>
+      <tr><th>Patient</th><th>Anti-A</th><th>Anti-B</th><th>Anti-A+B</th><th>Hématies A</th><th>Hématies B</th><th>Hématies O</th></tr>
+      <tr><td>1</td><td>+</td><td>−</td><td>+</td><td>−</td><td>+</td><td>−</td></tr>
+      <tr><td>2</td><td>−</td><td>−</td><td>−</td><td>+</td><td>+</td><td>+</td></tr>
+      <tr><td>3</td><td>+</td><td>+</td><td>+</td><td>−</td><td>+</td><td>−</td></tr>
+    </table></div>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>Patient 1.</strong> Beth-Vincent : antigène A seul. Simonin : anti-B seul. Les deux épreuves concordent : <span class="res">groupe A</span>, validable.</p>
+      <p><strong>Patient 2.</strong> Beth-Vincent : aucun antigène, donc O. Simonin : anti-A et anti-B, ce qui concorde. Mais les <strong>hématies O agglutinent</strong>, alors qu'elles sont le témoin négatif. <span class="res">Résultat non validable</span> : le sérum contient un anticorps autre que anti-A et anti-B. Il faut rechercher des agglutinines irrégulières.</p>
+      <p><strong>Patient 3.</strong> Beth-Vincent : antigènes A et B, donc AB. Simonin : un anti-B, que le sujet AB ne doit pas avoir. <span class="res">Discordance : on ne valide pas.</span> On refait les deux épreuves, puis sur un nouveau prélèvement.</p>
+      <p>Règle : seule la concordance stricte des deux épreuves définit le phénotype.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice B <span class="tag">titrage en microplaque</span></h3>
+    <p class="enonce">Un sérum est dilué de moitié en moitié puis mis avec des hématies sensibilisées. 1) Lire le titre. 2) Quinze jours plus tard, le voile va jusqu'au puits 1:1280. Interpréter. 3) Que conclure si le puits contrôle montre un voile ?</p>
+    <figure>
+      <div class="svgscroll">
+      <svg viewBox="0 0 720 120" role="img" aria-label="Huit puits : voile de 1:20 à 1:160, bouton de 1:320 à 1:1280 et dans le contrôle">
+        <g fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5">
+          <circle cx="50" cy="52" r="30"/><circle cx="138" cy="52" r="30"/><circle cx="226" cy="52" r="30"/><circle cx="314" cy="52" r="30"/><circle cx="402" cy="52" r="30"/><circle cx="490" cy="52" r="30"/><circle cx="578" cy="52" r="30"/><circle cx="670" cy="52" r="30"/>
+        </g>
+        <g fill="var(--ag)" fill-opacity=".45"><circle cx="50" cy="52" r="24"/><circle cx="138" cy="52" r="24"/><circle cx="226" cy="52" r="24"/><circle cx="314" cy="52" r="24"/></g>
+        <g fill="var(--ag)"><circle cx="402" cy="52" r="7"/><circle cx="490" cy="52" r="7"/><circle cx="578" cy="52" r="7"/><circle cx="670" cy="52" r="7"/></g>
+        <g text-anchor="middle"><text x="50" y="106">1:20</text><text x="138" y="106">1:40</text><text x="226" y="106">1:80</text><text x="314" y="106">1:160</text><text x="402" y="106">1:320</text><text x="490" y="106">1:640</text><text x="578" y="106">1:1280</text><text x="670" y="106" class="b">Contrôle</text></g>
+      </svg>
+      </div>
+      <figcaption>Vue de dessus. Voile étalé : agglutination. Point central : hématies sédimentées en bouton.</figcaption>
+    </figure>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>1)</strong> Dernière dilution positive : 1:160. Le titre est son inverse : <span class="res">160</span>.</p>
+      <p><strong>2)</strong> Le titre passe de 160 à 1280 : il est multiplié par 8, soit trois dilutions de plus. Les anticorps augmentent nettement : <span class="res">infection récente, en évolution</span>.</p>
+      <div class="extra"><b>Complément :</b> on considère en général qu'une multiplication du titre par 4 entre deux sérums est significative.</div>
+      <p><strong>3)</strong> Le contrôle, sans sérum, doit donner un bouton. S'il montre un voile, les hématies agglutinent seules : <span class="res">la série est ininterprétable</span> et doit être refaite.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice C <span class="tag">Rhésus, Coombs</span></h3>
+    <p class="enonce">Une femme O Rhésus négatif accouche de son deuxième enfant, A Rhésus positif, qui présente un ictère et une anémie. 1) Quel test demander chez l'enfant, sur quel échantillon ? 2) Quel test chez la mère ? 3) Quelle classe d'anticorps est en cause et pourquoi ? 4) Pourquoi le premier enfant n'a-t-il rien eu ?</p>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>1)</strong> Un <span class="res">test de Coombs direct</span>, sur les hématies de l'enfant : il révèle les anticorps maternels déjà fixés in vivo.</p>
+      <p><strong>2)</strong> Un <span class="res">test de Coombs indirect</span> (recherche d'agglutinines irrégulières), sur le sérum de la mère : il met en évidence l'anti-D libre.</p>
+      <p><strong>3)</strong> Des <span class="res">IgG</span> : seule classe qui traverse la barrière fœto-placentaire. Elles viennent d'une réponse secondaire.</p>
+      <p><strong>4)</strong> La mère s'est immunisée à l'accouchement du premier enfant, quand ses hématies Rhésus positif sont passées dans sa circulation. C'était une réponse primaire, tardive. Au second contact, la réponse secondaire a produit des IgG en grande quantité.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice D <span class="tag">transfusion</span></h3>
+    <p class="enonce">Trois adultes de groupe B. Patient 1 : Hb 5,5 g/dL. Patient 2 : Hb 7 g/dL, aucun signe. Patient 3 : Hb 7 g/dL, tachycardie de repos et polypnée. 1) Qui transfuser ? 2) Combien d'unités pour amener le patient 3 à 10 g/dL ? 3) Quels groupes de CGR sont compatibles ?</p>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>1)</strong> Patient 1 : Hb inférieure ou égale à 6 g/dL, <span class="res">transfusion indiquée</span>. Patient 2 : entre 6 et 10 g/dL sans signe d'intolérance, <span class="res">non indiquée</span>. Patient 3 : entre 6 et 10 g/dL avec signes d'intolérance, <span class="res">indiquée</span>.</p>
+      <p><strong>2)</strong> Chez l'adulte, 1 unité augmente l'Hb d'environ 1 g/dL. Il manque 10 − 7 = 3 g/dL : <span class="res">3 unités</span>.</p>
+      <p><strong>3)</strong> Le receveur B possède des anti-A. Il ne doit recevoir ni hématies A ni hématies AB. CGR compatibles : <span class="res">B et O</span>.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice E <span class="tag">néphélémétrie, effet de zone</span></h3>
+    <p class="enonce">Un sérum donne IgG = 4 g/L en néphélémétrie. Dilué au 1/10, le même sérum donne une lecture de 6,5 g/L. 1) Quelle est la concentration réelle ? 2) Expliquer le premier résultat. 3) Dans quelle zone de la courbe de Heidelberger se trouvait-on ?</p>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>1)</strong> 6,5 × 10 = <span class="res">65 g/L</span>.</p>
+      <p><strong>2)</strong> Le sérum pur contenait tellement d'IgG que l'anticorps du réactif n'était plus en excès. Les complexes formés étaient petits et solubles : peu de lumière diffusée, résultat faussement bas.</p>
+      <p><strong>3)</strong> En <span class="res">excès d'antigène</span>. La dilution ramène l'échantillon en excès d'anticorps, condition normale de la technique. C'est le « piège de dosage » de la diapo.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice F <span class="tag">électrophorèse, immunofixation</span></h3>
+    <p class="enonce">Protides totaux : 82 g/L. Électrophorèse capillaire : albumine 45 %, alpha 1 3,5 %, alpha 2 9 %, bêta 1 5 %, bêta 2 4,5 %, gamma 33 %, avec un pic étroit en gamma. 1) Calculer chaque fraction en g/L. 2) Interpréter. 3) L'immunofixation est donnée ci-dessous : conclure.</p>
+    <figure>
+      <div class="svgscroll">
+      <svg viewBox="0 0 720 150" role="img" aria-label="Immunofixation : une bande étroite sur les pistes ELP, G et K ; rien sur A, M et L">
+        <g fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5">
+          <rect x="60" y="20" width="70" height="96" rx="4"/><rect x="170" y="20" width="70" height="96" rx="4"/><rect x="280" y="20" width="70" height="96" rx="4"/><rect x="390" y="20" width="70" height="96" rx="4"/><rect x="500" y="20" width="70" height="96" rx="4"/><rect x="610" y="20" width="70" height="96" rx="4"/>
+        </g>
+        <g fill="var(--ac)"><rect x="66" y="28" width="58" height="12" rx="2"/><rect x="66" y="52" width="58" height="4" fill-opacity=".5"/><rect x="66" y="66" width="58" height="4" fill-opacity=".5"/><rect x="66" y="92" width="58" height="7"/><rect x="176" y="92" width="58" height="7"/><rect x="506" y="92" width="58" height="7"/></g>
+        <g text-anchor="middle" class="b"><text x="95" y="138" class="b">ELP</text><text x="205" y="138" class="b">G</text><text x="315" y="138" class="b">A</text><text x="425" y="138" class="b">M</text><text x="535" y="138" class="b">K</text><text x="645" y="138" class="b">L</text></g>
+      </svg>
+      </div>
+      <figcaption>ELP : piste de référence. G, A, M : anti-chaînes lourdes. K, L : anti-chaînes légères kappa et lambda.</figcaption>
+    </figure>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>1)</strong> Fraction en g/L = pourcentage × 82.</p>
+      <div class="tablewrap"><table>
+        <tr><th>Fraction</th><th>%</th><th>g/L</th><th>Normes g/L</th><th>Lecture</th></tr>
+        <tr><td>Albumine</td><td>45</td><td>36,9</td><td>40,2 à 47,6</td><td>Basse</td></tr>
+        <tr><td>Alpha 1</td><td>3,5</td><td>2,9</td><td>2,1 à 3,5</td><td>Normale</td></tr>
+        <tr><td>Alpha 2</td><td>9</td><td>7,4</td><td>5,1 à 8,5</td><td>Normale</td></tr>
+        <tr><td>Bêta 1</td><td>5</td><td>4,1</td><td>3,4 à 5,2</td><td>Normale</td></tr>
+        <tr><td>Bêta 2</td><td>4,5</td><td>3,7</td><td>2,3 à 4,7</td><td>Normale</td></tr>
+        <tr><td>Gamma</td><td>33</td><td class="res">27,1</td><td>8,0 à 13,5</td><td>Très élevée</td></tr>
+        <tr><td>Total</td><td>100</td><td>82,0</td><td>60 à 83</td><td></td></tr>
+      </table></div>
+      <p><strong>2)</strong> Hypergammaglobulinémie à 27,1 g/L, soit deux fois la limite haute, sous forme d'un pic étroit : cela évoque une <span class="res">immunoglobuline monoclonale</span>, donc une maladie immunoproliférative. L'albumine est abaissée. L'électrophorèse oriente, elle ne type pas.</p>
+      <p><strong>3)</strong> Une bande étroite avec l'anti-G et l'anti-K seulement, au même niveau que le pic : <span class="res">IgG kappa monoclonale</span>. Une seule chaîne lourde et une seule chaîne légère, c'est la signature d'un clone unique.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice G <span class="tag">double diffusion</span></h3>
+    <p class="enonce">Sur une gélose d'Ouchterlony, un antisérum anti-X est déposé au centre. Dans deux puits voisins, on dépose l'antigène X et un antigène inconnu. Interpréter chacun des trois résultats : a) les deux arcs fusionnent en une courbe continue ; b) ils fusionnent, avec un éperon qui dépasse du côté de l'inconnu ; c) ils se croisent.</p>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>a)</strong> <span class="res">Identité</span> : l'inconnu porte les mêmes épitopes que X. C'est le même antigène.</p>
+      <p><strong>b)</strong> <span class="res">Identité partielle</span> : l'inconnu partage certains épitopes avec X mais pas tous. Les anticorps qui ne le reconnaissent pas continuent leur route et précipitent avec X, d'où l'éperon. C'est l'image d'une réaction croisée.</p>
+      <p><strong>c)</strong> <span class="res">Non-identité</span> : pour que deux arcs existent, l'antisérum doit contenir deux anticorps différents, et les deux antigènes n'ont aucun épitope commun.</p>
+      <p>Rappel : chaque arc se forme là où l'antigène et l'anticorps atteignent l'équivalence.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice H <span class="tag">compétition, courbe d'étalonnage</span></h3>
+    <p class="enonce">Dosage du cortisol par compétition en phase hétérogène. Calibrateurs et signaux de la fraction liée :</p>
+    <div class="tablewrap"><table>
+      <tr><th>Cortisol (nmol/L)</th><th>0</th><th>50</th><th>100</th><th>200</th><th>400</th></tr>
+      <tr><td>Signal</td><td>10 000</td><td>7 000</td><td>5 000</td><td>3 000</td><td>1 500</td></tr>
+    </table></div>
+    <p class="enonce">1) Pourquoi le signal diminue-t-il ? 2) Patient 1, signal 5 000 : concentration ? 3) Patient 2, signal 1 000 : que faire ? 4) Patient 3, signal 12 000 : que penser ? 5) Pourquoi ne pas utiliser un sandwich ?</p>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>1)</strong> Le cortisol de l'échantillon et le cortisol marqué se disputent des sites anticorps en nombre limité. Plus il y a de cortisol dans l'échantillon, moins le cortisol marqué se fixe : le signal est <span class="res">inversement proportionnel</span>.</p>
+      <p><strong>2)</strong> Le signal 5 000 est celui du calibrateur 100 : <span class="res">100 nmol/L</span>.</p>
+      <p><strong>3)</strong> Le signal est plus bas que celui du calibrateur le plus élevé : la concentration dépasse 400 nmol/L, hors de la gamme. On <span class="res">dilue l'échantillon</span>, on redose et on multiplie par le facteur de dilution.</p>
+      <p><strong>4)</strong> Le signal dépasse celui du calibrateur zéro, ce qui est impossible. <span class="res">Résultat non valide</span> : lavage insuffisant, erreur de pipetage ou interférence. On refait le dosage.</p>
+      <p><strong>5)</strong> Le cortisol est un haptène : trop petit pour fixer deux anticorps en même temps.</p>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice I <span class="tag">choisir la technique</span></h3>
+    <p class="enonce">Pour chaque demande, donner l'analyte, le réactif et la technique, en justifiant : a) CRP ; b) TSH ; c) groupe ABO ; d) sérotype d'une salmonelle ; e) sous-populations lymphocytaires d'un patient ; f) typage d'un pic monoclonal ; g) anticorps anti-tréponème ; h) estradiol.</p>
+    <details><summary>Voir le corrigé</summary>
+      <div class="tablewrap"><table>
+        <tr><th></th><th>Analyte</th><th>Réactif</th><th>Technique</th><th>Justification</th></tr>
+        <tr><td>a</td><td>Protéine abondante</td><td>Anti-CRP</td><td>Turbidimétrie ou néphélémétrie</td><td>Antigène soluble, concentration suffisante : sans traceur</td></tr>
+        <tr><td>b</td><td>Protéine rare</td><td>Deux anticorps monoclonaux</td><td>Sandwich avec traceur</td><td>Concentration très faible, plusieurs épitopes</td></tr>
+        <tr><td>c</td><td>Antigènes et anticorps</td><td>Sérums tests et hématies tests</td><td>Agglutination active</td><td>Antigène particulaire, naturel sur l'hématie</td></tr>
+        <tr><td>d</td><td>Antigènes O et H</td><td>Sérums agglutinants</td><td>Agglutination sur lame</td><td>Antigène particulaire : la bactérie</td></tr>
+        <tr><td>e</td><td>Marqueurs CD</td><td>Monoclonaux fluorescents</td><td>Cytométrie en flux</td><td>Immunophénotypage, avec traceur</td></tr>
+        <tr><td>f</td><td>Ig monoclonale</td><td>Anti-G, A, M, kappa, lambda</td><td>Immunofixation</td><td>Identifier la chaîne lourde et la chaîne légère</td></tr>
+        <tr><td>g</td><td>Anticorps</td><td>Hématies sensibilisées</td><td>TPHA, agglutination passive</td><td>L'antigène soluble est fixé sur un support</td></tr>
+        <tr><td>h</td><td>Haptène</td><td>Anti-estradiol</td><td>Compétition avec traceur</td><td>Molécule petite et rare, un seul épitope</td></tr>
+      </table></div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h3>Exercice J <span class="tag">sérologie, IgM et IgG</span></h3>
+    <p class="enonce">Sérologie de la toxoplasmose en début de grossesse. Femme 1 : IgM −, IgG +. Femme 2 : IgM −, IgG −. Femme 3 : IgM +, IgG −. 1) Interpréter et donner la conduite. 2) Le nouveau-né de la femme 1 a des IgG positives et des IgM négatives : est-il infecté ?</p>
+    <details><summary>Voir le corrigé</summary>
+      <p><strong>Femme 1.</strong> Infection ancienne : <span class="res">immunisée</span>. Pas de risque particulier.</p>
+      <p><strong>Femme 2.</strong> Jamais en contact : <span class="res">non immunisée</span>, donc exposée. On répète la sérologie pendant la grossesse pour dépister une séroconversion.</p>
+      <p><strong>Femme 3.</strong> Les IgM sont la première classe produite : <span class="res">infection récente probable</span>. On contrôle sur un second sérum, où les IgG doivent apparaître.</p>
+      <p><strong>2)</strong> Non. Les IgG traversent le placenta : celles du nouveau-né sont celles de sa mère. L'absence d'IgM plaide contre une infection de l'enfant.</p>
+      <div class="extra"><b>Complément :</b> les IgM ne traversent pas le placenta. Des IgM chez un nouveau-né sont donc les siennes et signent une infection congénitale.</div>
+    </details>
+  </div>
+
+  <h2 id="points"><span class="num">Partie 9</span>Les erreurs qui coûtent des points</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Erreur</th><th>Ce qu'il fallait écrire</th></tr>
+    <tr><td>« L'haptène est immunogène »</td><td>Antigénique, non immunogène sans porteur</td></tr>
+    <tr><td>« Liaison covalente »</td><td>Quatre liaisons faibles, non covalentes, réversibles</td></tr>
+    <tr><td>Confondre affinité et avidité</td><td>Affinité : un site, Ka. Avidité : plusieurs sites</td></tr>
+    <tr><td>« On dose un anticorps »</td><td>On dose un antigène, on titre un anticorps</td></tr>
+    <tr><td>Donner 1:160 comme titre</td><td>Le titre est l'inverse : 160</td></tr>
+    <tr><td>« Antigène solide » pour l'agglutination</td><td>Antigène particulaire</td></tr>
+    <tr><td>« Antigène solide » pour la précipitation</td><td>Antigène soluble, en milieu liquide ou en gel</td></tr>
+    <tr><td>Inverser Beth-Vincent et Simonin</td><td>Beth-Vincent : globulaire, antigènes. Simonin : sérique, anticorps</td></tr>
+    <tr><td>Valider un groupe sur une seule épreuve</td><td>Deux épreuves concordantes, et témoin O négatif</td></tr>
+    <tr><td>Inverser Coombs direct et indirect</td><td>Direct : hématies, in vivo. Indirect : sérum, in vitro</td></tr>
+    <tr><td>Confondre D faible et D partiel</td><td>Faible : complet, peu exprimé. Partiel : incomplet, anti-D possible</td></tr>
+    <tr><td>« La MHNN est auto-immune »</td><td>Allo-immune : les anticorps sont ceux de la mère</td></tr>
+    <tr><td>« Le TPHA est une agglutination directe »</td><td>Passive : hématies aviaires sensibilisées</td></tr>
+    <tr><td>Inverser néphélémétrie et turbidimétrie</td><td>Néphélémétrie : diffusée. Turbidimétrie : transmise</td></tr>
+    <tr><td>« Dosage à l'équivalence » en néphélémétrie</td><td>Toujours en excès d'anticorps</td></tr>
+    <tr><td>Oublier le facteur de dilution</td><td>Résultat lu × facteur de dilution</td></tr>
+    <tr><td>Signal proportionnel en compétition</td><td>Inverse ; proportionnel en sandwich et en EMIT</td></tr>
+    <tr><td>« Hétérogène = plusieurs antigènes »</td><td>Hétérogène = étape de séparation</td></tr>
+    <tr><td>Confondre RIA et RAI</td><td>RIA : radioimmunoassay. RAI : agglutinines irrégulières</td></tr>
+    <tr><td>« Le PEG sélectionne les hybridomes »</td><td>Le PEG fusionne, le milieu HAT sélectionne</td></tr>
+  </table></div>
+  <div class="trap"><b>Points encore à faire confirmer par la prof.</b> Le nombre de systèmes de groupes sanguins (45 sur sa diapo, 49 dans tes notes), l'allèle O02 (rangé avec O01 sur une diapo, avec O03 sur une autre), et la technique de dosage des haptènes (compétition dans le polycopié, sandwich dans tes notes). La banque suit le polycopié.</div>
+
+  <h2 id="veille"><span class="num">Partie 10</span>La veille et le jour J</h2>
+  <h3>La veille</h3>
+  <ul>
+    <li>Refais sans aide les exercices A, E, F et H : ce sont les plus piégeux.</li>
+    <li>Redessine de mémoire : l'immunoglobuline, la courbe de Heidelberger, néphélémétrie et turbidimétrie, le sandwich, la compétition, les hybridomes.</li>
+    <li>Récite les tableaux comparatifs : sérum et plasma, monoclonal et polyclonal, Coombs direct et indirect, compétition et sandwich.</li>
+    <li>Relis la partie 3 une fois, puis refais uniquement les QCM ratés.</li>
+  </ul>
+  <h3>Devant la copie</h3>
+  <ul>
+    <li>Pour toute technique, réponds dans cet ordre : principe, réactifs, étapes, lecture, application.</li>
+    <li>Écris d'abord ce qui est connu et ce qui est cherché.</li>
+    <li>Emploie le mot exact : particulaire, soluble, titre, sensibilisées, antiglobuline.</li>
+    <li>Fais un schéma légendé dès que la question s'y prête : il rapporte des points même si le texte est court.</li>
+    <li>Pour un résultat chiffré, donne l'unité et compare à la norme.</li>
+    <li>Termine chaque question par une phrase de conclusion.</li>
+  </ul>
+  <h3>Les 8 questions éclair</h3>
+  <ul>
+    <li>Pourquoi un haptène ne précipite-t-il pas ?</li>
+    <li>Pourquoi l'IgM agglutine-t-elle mieux que l'IgG ?</li>
+    <li>Pourquoi lave-t-on avant d'ajouter l'antiglobuline ?</li>
+    <li>Pourquoi faut-il deux épreuves pour un groupe ABO ?</li>
+    <li>Pourquoi dilue-t-on un sérum très concentré en néphélémétrie ?</li>
+    <li>Pourquoi le signal baisse-t-il en compétition ?</li>
+    <li>Pourquoi les monoclonaux sont-ils préférés ?</li>
+    <li>Pourquoi des IgG chez un nouveau-né ne prouvent-elles rien ?</li>
+  </ul>
+
+  <footer>Sources : polycopié TAM, 2e promotion (diapos 1 à 102) et notes des trois premières séances. Aucune banque ne garantit une note : celle-ci couvre ce qui a été vu, pas ce que la prof choisira de poser.</footer>
+</div>
+
+<script>
+const QCM = [
+{t:"Bases", q:"Dans quel tube obtient-on du sérum ?", o:["Tube sec","Tube EDTA","Tube citraté","Tube hépariné"], a:0, e:"Le sérum est le liquide issu de la coagulation. Tous les autres tubes contiennent un anticoagulant et donnent du plasma."},
+{t:"Bases", q:"Un haptène est :", o:["Immunogène mais non antigénique","Antigénique mais non immunogène","Ni antigénique ni immunogène","Toujours une protéine"], a:1, e:"Il est reconnu par l'anticorps mais n'induit une réponse que couplé à une protéine porteuse."},
+{t:"Bases", q:"La zone de l'antigène reconnue par l'anticorps s'appelle :", o:["Le paratope","Le fragment Fab","L'épitope","La charnière"], a:2, e:"Épitope sur l'antigène, paratope sur l'anticorps."},
+{t:"Cellules", q:"Les anticorps sont sécrétés par :", o:["Le lymphocyte B naïf","Le lymphocyte T CD4","Le macrophage","Le plasmocyte"], a:3, e:"Le plasmocyte est le stade final de différenciation du lymphocyte B activé."},
+{t:"Cellules", q:"Le BCR est :", o:["Une IgM membranaire","Une IgG sécrétée","Une molécule HLA de classe II","Un récepteur du lymphocyte T"], a:0, e:"C'est une immunoglobuline ancrée dans la membrane du lymphocyte B, récepteur spécifique de l'antigène."},
+{t:"Cellules", q:"Une cellule souche pluripotente est une cellule qui :", o:["Ne se divise plus","Se différencie en plusieurs types cellulaires et s'auto-renouvelle","Produit uniquement des lymphocytes","Sécrète des anticorps"], a:1, e:"C'est la formule donnée en séance : différenciation et auto-renouvellement."},
+{t:"Anticorps", q:"Le paratope est porté par :", o:["Le fragment Fc","La région charnière","Le fragment Fab","Les ponts disulfure"], a:2, e:"Il est formé par les domaines variables des chaînes lourde et légère, à l'extrémité du Fab."},
+{t:"Anticorps", q:"La classe d'immunoglobulines la plus abondante dans le sérum est :", o:["IgG","IgM","IgA","IgE"], a:0, e:"Environ 75 % des immunoglobulines sériques."},
+{t:"Anticorps", q:"Quelle classe traverse le placenta ?", o:["IgM","IgA","IgE","IgG"], a:3, e:"Seule l'IgG le traverse. C'est la clé de la maladie hémolytique du nouveau-né."},
+{t:"Anticorps", q:"Combien de sites de liaison possède une IgM pentamérique ?", o:["2","5","10","12"], a:2, e:"Cinq monomères à deux sites."},
+{t:"Anticorps", q:"Les chaînes légères des immunoglobulines sont de type :", o:["Gamma ou mu","Kappa ou lambda","Alpha ou delta","Epsilon ou kappa"], a:1, e:"Gamma, mu, alpha, delta et epsilon sont les chaînes lourdes."},
+{t:"Monoclonaux", q:"Dans la technique des hybridomes, le polyéthylène glycol sert à :", o:["Faire fusionner les cellules","Sélectionner les hybridomes","Immuniser la souris","Cribler les clones"], a:0, e:"Le PEG fusionne les membranes du lymphocyte B et de la cellule de myélome."},
+{t:"Monoclonaux", q:"Le milieu sélectif HAT permet :", o:["La fusion des cellules","L'immunisation de la souris","La survie des seuls hybridomes","Le marquage des anticorps"], a:2, e:"Les lymphocytes B non fusionnés meurent seuls, les cellules de myélome non fusionnées sont tuées par le milieu."},
+{t:"Monoclonaux", q:"Quel est l'avantage d'un anticorps monoclonal sur un sérum polyclonal ?", o:["Un coût plus faible","Une obtention plus rapide","La reconnaissance de plusieurs épitopes","L'absence de réaction croisée"], a:3, e:"Il reconnaît un seul épitope et sa réactivité est constante. En revanche il est plus cher et plus long à obtenir."},
+{t:"Réaction", q:"La liaison antigène-anticorps est :", o:["Covalente et irréversible","Non covalente et réversible","Covalente et réversible","Non covalente et irréversible"], a:1, e:"Liaisons hydrogène, électrostatiques, van der Waals et hydrophobes."},
+{t:"Réaction", q:"La constante Ka d'un anticorps très affin est de l'ordre de :", o:["10⁴ à 10⁶ L/mol","10⁷ à 10¹⁰ L/mol","10¹⁰ à 10¹³ L/mol","10¹⁵ à 10¹⁹ L/mol"], a:2, e:"10⁷ à 10¹⁰ correspond aux anticorps peu affins, 10⁴ à 10⁶ aux interactions enzyme-substrat."},
+{t:"Réaction", q:"L'avidité dépend :", o:["Uniquement du pH","Uniquement de l'affinité","Uniquement de la classe de l'anticorps","De l'affinité et du nombre de valences"], a:3, e:"C'est la résultante de l'affinité intrinsèque et du nombre de valences de l'anticorps et de l'antigène."},
+{t:"Réaction", q:"L'élution est :", o:["La dissociation du complexe Ag-Ac","La formation du précipité","La fixation du complément","L'ajout du traceur"], a:0, e:"Elle exploite la réversibilité de la liaison et permet de purifier l'antigène ou l'anticorps."},
+{t:"Réaction", q:"La reconnaissance par un même anticorps de deux antigènes non identiques s'appelle :", o:["L'avidité","La réaction croisée","La séroconversion","L'effet de zone"], a:1, e:"Elle s'explique par une communauté antigénique partielle. Exemple du cours : rougeole et poliomyélite."},
+{t:"Agglutination", q:"Le potentiel zêta des hématies est dû :", o:["Aux antigènes ABO","À l'hémoglobine","Aux charges négatives des sialoglycoprotéines","Aux anticorps fixés"], a:2, e:"Ces charges attirent un nuage de cations ; les hématies se repoussent."},
+{t:"Agglutination", q:"La dernière dilution positive d'un sérum est 1:320. Son titre est :", o:["1:320","320","160","640"], a:1, e:"Le titre est l'inverse de la dernière dilution positive."},
+{t:"ABO", q:"L'épreuve de Beth-Vincent met en présence :", o:["Les hématies du patient et des sérums tests","Le sérum du patient et des hématies tests","Le sérum du patient et une antiglobuline","Les hématies du patient et du latex"], a:0, e:"C'est l'épreuve globulaire : elle identifie les antigènes."},
+{t:"ABO", q:"Le sérum d'un sujet de groupe O contient :", o:["Aucun anticorps","Des anti-A seulement","Des anti-B seulement","Des anti-A et des anti-B"], a:3, e:"On possède les anticorps naturels contre les antigènes que l'on n'a pas."},
+{t:"ABO", q:"D'après le cours, le groupe le plus fréquent au Maroc est :", o:["O","A","B","AB"], a:1, e:"A 45 %, O 43 %, B 9 %, AB 3 %."},
+{t:"ABO", q:"L'allèle O01 est caractérisé par :", o:["Quatre substitutions d'acides aminés","Une duplication du gène","La délétion du nucléotide 261","Une activité enzymatique réduite"], a:2, e:"La délétion décale le cadre de lecture : l'enzyme est tronquée et inactive, l'antigène H reste intact."},
+{t:"Rhésus", q:"Un sujet D partiel :", o:["N'exprime aucun antigène D","Exprime un antigène D incomplet et peut fabriquer un anti-D","Exprime un antigène D complet mais peu abondant","Est toujours Rhésus négatif"], a:1, e:"Les parties manquantes de l'antigène sont reconnues comme étrangères face à un D complet."},
+{t:"Rhésus", q:"Dans l'incompatibilité Rhésus, le fœtus est menacé parce que les anti-D sont :", o:["Des IgM très agglutinantes","Des anticorps naturels","Des IgA sécrétoires","Des IgG qui traversent le placenta"], a:3, e:"Ils viennent d'une réponse secondaire de la mère."},
+{t:"Coombs", q:"Le test de Coombs direct se pratique sur :", o:["Les hématies du patient","Le sérum du patient","Des hématies tests","Le plasma du donneur"], a:0, e:"Il révèle des anticorps déjà fixés in vivo."},
+{t:"Agglutination", q:"Le TPHA utilise :", o:["Des billes de latex recouvertes d'IgG","Des tréponèmes vivants","Des hématies aviaires sensibilisées par des antigènes de T. pallidum","Des hématies de mouton recouvertes d'IgG de lapin"], a:2, e:"C'est une hémagglutination passive. Les hématies de mouton et IgG de lapin, c'est la réaction de Waaler-Rose."},
+{t:"Agglutination", q:"Le facteur rhumatoïde est :", o:["Un antigène des articulations","Une IgM dirigée contre le Fc des IgG","Une IgG dirigée contre le tréponème","Un anticorps anti-nucléaire"], a:1, e:"C'est un auto-anticorps, non spécifique de la polyarthrite rhumatoïde."},
+{t:"Précipitation", q:"Sur la courbe de Heidelberger, le précipité est maximal :", o:["En excès d'anticorps","À la zone d'équivalence","En excès d'antigène","Quand il n'y a pas d'anticorps"], a:1, e:"Les proportions optimales permettent le réseau le plus étendu."},
+{t:"Précipitation", q:"La néphélémétrie mesure :", o:["La lumière diffusée","La lumière transmise","La radioactivité","La fluorescence"], a:0, e:"Hors de l'axe du faisceau. La lumière transmise est mesurée en turbidimétrie."},
+{t:"Précipitation", q:"En turbidimétrie et en néphélémétrie, on travaille :", o:["À la zone d'équivalence","En excès d'antigène","En excès d'anticorps","Sans anticorps"], a:2, e:"C'est la phrase de la prof : pas de zone d'équivalence, toujours en excès d'anticorps, réaction contrôlée."},
+{t:"Précipitation", q:"En double diffusion, deux arcs qui se croisent traduisent :", o:["Une identité","Une identité partielle","Une réaction croisée","Une non-identité"], a:3, e:"Les deux antigènes n'ont aucun épitope commun."},
+{t:"Précipitation", q:"En immunofixation, une immunoglobuline monoclonale donne une bande avec :", o:["Tous les antisérums","Un anti-chaîne lourde et un anti-chaîne légère","Les anti-kappa et anti-lambda","Aucun antisérum"], a:1, e:"Un seul clone produit une seule chaîne lourde et une seule chaîne légère."},
+{t:"Électrophorèse", q:"En électrophorèse sur gel à pH alcalin, la fraction la plus anodique est :", o:["L'albumine","Les alpha 2 globulines","Les bêta globulines","Les gammaglobulines"], a:0, e:"Les gammaglobulines sont les plus cathodiques."},
+{t:"Traceur", q:"Une technique en phase hétérogène comporte :", o:["Plusieurs antigènes différents","Deux traceurs","Une étape de séparation des fractions libre et liée","Aucun lavage"], a:2, e:"En phase homogène, il n'y a pas de séparation."},
+{t:"Traceur", q:"En méthode sandwich, le signal est :", o:["Proportionnel à la concentration d'antigène","Inversement proportionnel","Indépendant de la concentration","Toujours nul"], a:0, e:"Plus il y a d'antigène capté, plus il y a d'anticorps marqué fixé."},
+{t:"Traceur", q:"Le cortisol se dose par :", o:["Néphélémétrie","Agglutination sur lame","Sandwich","Compétition avec traceur"], a:3, e:"C'est un haptène : un seul épitope et une concentration très faible."},
+{t:"Traceur", q:"En EMIT, on mesure :", o:["La radioactivité de la fraction liée","L'absorbance du NADH à 340 nm","La lumière diffusée à 350 nm","La fluorescence d'un fluorochrome"], a:1, e:"Le substrat G6P et le cofacteur NAD⁺ donnent du NADH. Technique en phase homogène."}
+];
+(function(){
+  var list=document.getElementById('qcm-list'), st=document.getElementById('score-text'), L=['A','B','C','D'];
+  var answered=0, good=0;
+  function upd(){ st.textContent='Score : '+good+' / '+answered+' répondues sur '+QCM.length; }
+  function render(){
+    list.textContent=''; answered=0; good=0; upd();
+    QCM.forEach(function(it,i){
+      var box=document.createElement('div'); box.className='qcm';
+      var h=document.createElement('p'); h.className='qh';
+      var n=document.createElement('span'); n.className='qn'; n.textContent=(i+1)+'. '; h.appendChild(n);
+      h.appendChild(document.createTextNode(it.q));
+      var t=document.createElement('span'); t.className='qt'; t.textContent=it.t; h.appendChild(t);
+      box.appendChild(h);
+      var opts=document.createElement('div'); opts.className='opts';
+      var ex=document.createElement('p'); ex.className='expl'; ex.hidden=true;
+      it.o.forEach(function(o,j){
+        var b=document.createElement('button'); b.type='button'; b.className='opt';
+        var l=document.createElement('b'); l.textContent=L[j]; b.appendChild(l);
+        var s=document.createElement('span'); s.textContent=o; b.appendChild(s);
+        b.addEventListener('click',function(){
+          var bs=opts.querySelectorAll('.opt');
+          for(var k=0;k<bs.length;k++){ bs[k].disabled=true; }
+          bs[it.a].classList.add('ok');
+          var okk=(j===it.a); if(!okk){ b.classList.add('ko'); }
+          answered++; if(okk){ good++; }
+          ex.textContent='';
+          var v=document.createElement('b'); v.className=okk?'good':'bad';
+          v.textContent=(okk?'Juste. ':'Faux, la bonne réponse est '+L[it.a]+'. ');
+          ex.appendChild(v); ex.appendChild(document.createTextNode(it.e)); ex.hidden=false;
+          upd();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts); box.appendChild(ex); list.appendChild(box);
+    });
+  }
+  document.getElementById('qcm-reset').addEventListener('click',function(){ render(); document.getElementById('qcm').scrollIntoView(); });
+  render();
+})();
+</script>
+</body>
+</html>
+
+<a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body></html>

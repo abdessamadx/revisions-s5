@@ -1,0 +1,769 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Immunologie : questions-réponses pour bien comprendre</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@page{size:A4;margin:20mm 18mm 18mm 18mm}
+*{box-sizing:border-box}
+html{font-size:10pt}
+:root{--v:#4b3b9a;--vl:#f1eefb;--t:#1f7a8c;--tl:#e5f3f6;--a:#9a5b0f;--al:#fcf1dd;--r:#a8321f;--rl:#fcebe8;--g:#1b7a4b;--gl:#e6f4ec;--n:#55555f;--nl:#f1f1f3}
+body{margin:0;background:#fff;color:#23232b;font-family:Arial,'Liberation Sans',Helvetica,sans-serif;line-height:1.5;orphans:3;widows:3}
+.page{max-width:174mm;margin:0 auto}
+.title{padding:2mm 0 6mm;border-bottom:2pt solid var(--v);margin-bottom:6mm}
+.title .k{font:700 8.5pt Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--v);margin:0 0 3mm}
+.title h1{font:700 30pt/1.1 Georgia,'Liberation Serif',serif;color:#1d1a3a;margin:0 0 2mm}
+.title .sub{font:italic 13pt/1.3 Georgia,'Liberation Serif',serif;color:var(--n);margin:0 0 3mm}
+.title .meta{font-size:8.5pt;color:var(--n);margin:0}
+.lead{font-size:10.5pt;margin:0 0 5mm}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:0 0 4mm;padding:4mm 0;border-top:.5pt solid #c9c6d8;border-bottom:.5pt solid #c9c6d8;break-inside:avoid}
+.how h4{font:700 8.5pt Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--v);margin:0 0 2mm}
+.how ol{margin:0;padding:0;list-style:none;font-size:9pt}.how li{display:flex;gap:2.5mm;padding:.5mm 0;text-align:left}
+.how li span{font:700 9pt Georgia,serif;color:var(--v);width:4mm;flex:none}
+.how dl{margin:0;font-size:8.5pt}.how dt{margin:0 0 .8mm}.how dd{margin:0 0 2.2mm 0;color:var(--n)}
+.badge{display:inline-block;font:700 7pt/1 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:1.3mm 2mm;border-radius:1.5pt;white-space:nowrap}
+.b1{background:var(--v);color:#fff}.b2{background:var(--t);color:#fff}.b3{background:var(--al);color:var(--a);border:.6pt solid var(--a)}.b4{background:#fff;color:var(--n);border:.6pt dashed var(--n)}
+.ib{display:inline-block;font:700 6.5pt/1 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:.7mm 1.3mm;margin:0 .6mm;border-radius:1.5pt;background:var(--al);color:var(--a);border:.5pt solid var(--a);vertical-align:.5pt;font-style:normal}
+h2{display:flex;align-items:flex-end;gap:4.5mm;margin:9mm 0 4mm;padding-bottom:2.5mm;border-bottom:1.5pt solid var(--v);break-after:avoid}
+h2 .cn{font:700 34pt/.85 Georgia,'Liberation Serif',serif;color:var(--v)}
+h2 .ct{font:700 15.5pt/1.2 Georgia,'Liberation Serif',serif;color:#1d1a3a}
+h2 small{display:block;font:700 7.5pt Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--n);margin-bottom:1mm}
+section.q{margin:0 0 3mm;padding-top:3.5mm;border-top:.5pt solid #d6d3e3}
+.qtop{display:flex;align-items:center;gap:2.5mm;margin-bottom:1.5mm;break-after:avoid}
+.qn{font:700 9.5pt Arial,sans-serif;color:var(--v);letter-spacing:.04em}
+h3{font:700 11pt/1.35 Arial,'Liberation Sans',sans-serif;color:#15151c;margin:0 0 2mm;break-after:avoid}
+p{margin:0 0 2.2mm;text-align:left;hyphens:auto}
+ul,ol{margin:0 0 2.5mm;padding-left:5.5mm}li{margin:0 0 1mm;hyphens:auto}
+ul li::marker{color:var(--v)}ol li::marker{color:var(--v);font-weight:700}
+li>ul,li>ol{margin-top:1mm}
+strong{font-weight:700;color:#14142a}
+.call{margin:2.5mm 0 3mm;padding:2.2mm 3.5mm 0.6mm;border-left:2.2pt solid var(--v);background:var(--vl);border-radius:0 2pt 2pt 0;break-inside:avoid}
+.call .cl{font:700 7pt/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--v);margin-bottom:1.3mm}
+.call p{margin:0 0 1.8mm}
+.trap{background:var(--rl);border-color:var(--r)}.trap .cl{color:var(--r)}
+.exam{background:var(--gl);border-color:var(--g)}.exam .cl{color:var(--g)}
+.nua{background:var(--al);border-color:var(--a)}.nua .cl{color:var(--a)}
+.more{background:var(--nl);border-color:var(--n)}.more .cl{color:var(--n)}
+.memo{background:var(--vl)}
+table{border-collapse:collapse;width:100%;margin:2.5mm 0 4mm;font-size:8.8pt}
+tr{break-inside:avoid}
+th{background:var(--v);color:#fff;border:.5pt solid var(--v);padding:1.6mm 2.2mm;text-align:left;font-weight:700;font-size:8.3pt;letter-spacing:.02em}
+td{border:.5pt solid #cfcbe0;padding:1.6mm 2.2mm;vertical-align:top}
+tbody tr:nth-child(even) td{background:#f8f7fc}
+td:first-child{font-weight:700}
+pre,code{font-size:9pt}
+@media screen{body{background:#e9e8ef}.page{background:#fff;max-width:210mm;padding:18mm;margin:10px auto;box-shadow:0 0 6px #0003}}
+</style></head><body><div class="page">
+<div class="title"><p class="k">Licence 3 · Sciences biomédicales appliquées · Semestre 5</p><h1>Immunologie</h1><p class="sub">Questions-réponses pour bien comprendre</p><p class="meta">Université Hassan II · Faculté des Sciences Ben M’Sick · Année universitaire 2026-2027</p></div>
+<p class="lead">Les idées clés et les détails qui ne sont pas dans l'artifact, sous forme de questions. Lis la question, réponds de tête (ou par écrit), puis vérifie avec la réponse.</p><div class="how"><div><h4>Plan</h4><ol><li><span>1</span>La circulation des lymphocytes</li><li><span>2</span>Le cas du LB</li><li><span>3</span>Le lymphocyte qui ne trouve jamais son antigène</li><li><span>4</span>Les cytokines</li><li><span>5</span>L'IFN-γ</li><li><span>6</span>Les barrières</li><li><span>7</span>Le rôle de chaque cellule</li><li><span>8</span>Les sous-populations T et les deux types de NK</li><li><span>9</span>Recherches trouvées et lien avec le cours</li></ol></div><div><h4>Comment lire</h4><dl>
+<dt><span class="badge b1">Dans le cours</span></dt><dd>Dans le poly ou dans tes notes : à apprendre.</dd>
+<dt><span class="badge b2">Cours + pour comprendre</span></dt><dd>Base du cours, avec une explication en plus.</dd>
+<dt><span class="badge b3">Pour comprendre</span></dt><dd>Absent du poly : sert à comprendre le mécanisme.</dd>
+<dt><span class="badge b4">Au-delà du poly</span></dt><dd>À ne pas apprendre pour l’examen.</dd></dl></div></div>
+<h2><span class="cn">1</span><span class="ct"><small>Partie 1</small>La circulation des lymphocytes</span></h2>
+<section class="q"><div class="qtop"><span class="qn">Q1</span><span class="badge b1">Dans le cours</span></div><h3>Que veut dire « les cellules circulent dans ces organes et entre eux via le sang et la lymphe » ?</h3>
+<p>Les cellules immunitaires ne restent pas en place : elles voyagent sans arrêt entre les organes lymphoïdes, par le sang et par la lymphe. C'est ce qui leur permet de rencontrer l'antigène, où qu'il entre dans le corps.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q2</span><span class="badge b3">Pour comprendre</span></div><h3>De quels organes parle-t-on, et que s'y passe-t-il ?</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Organes</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primaires</td>
+<td>Moelle osseuse, thymus</td>
+<td>Naissance et maturation (LB dans la moelle, LT dans le thymus)</td>
+</tr>
+<tr>
+<td>Secondaires</td>
+<td>Ganglions, rate, MALT (plaques de Peyer, amygdales, appendice)</td>
+<td>Rencontre avec l'antigène et activation des lymphocytes</td>
+</tr>
+</tbody>
+</table>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q3</span><span class="badge b3">Pour comprendre</span></div><h3>Quelles sont les deux routes, et comment fonctionnent-elles ?</h3>
+<ul>
+<li><strong>Le sang</strong> : il sort du cœur par les artères, distribue les cellules à tous les organes et revient par les veines.</li>
+<li><strong>La lymphe</strong> : le liquide qui s'échappe des capillaires sanguins dans les tissus. Les vaisseaux lymphatiques le récupèrent et le font passer par les ganglions, qui le filtrent. Il rejoint le sang au niveau du canal thoracique.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q4</span><span class="badge b3">Pour comprendre</span></div><h3>Quel est le trajet d'un lymphocyte naïf ?</h3>
+<ol>
+<li>Il naît dans la moelle osseuse ; un LT va mûrir dans le thymus.</li>
+<li>Il passe dans le <strong>sang</strong>, comme lymphocyte naïf (il n'a jamais rencontré son antigène).</li>
+<li>Il entre dans un <strong>ganglion</strong> en traversant la paroi des veinules à endothélium épais (HEV).</li>
+<li>Il y « patrouille » quelques heures à la recherche de son antigène.</li>
+<li>S'il ne le trouve pas, il ressort par la <strong>lymphe</strong>, rejoint le sang et entre dans un autre ganglion.</li>
+</ol>
+<p>Ce cycle, la <strong>recirculation lymphocytaire</strong>, se répète environ une fois par jour. Chaque lymphocyte ne reconnaît qu'un seul antigène : il doit visiter beaucoup de ganglions pour avoir une chance de le croiser.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q5</span><span class="badge b3">Pour comprendre</span></div><h3>Pourquoi cette circulation est-elle indispensable ? Donne un exemple.</h3>
+<p>Le ganglion est un <strong>point de rendez-vous</strong> : l'antigène y arrive par la lymphe, les lymphocytes par le sang. Exemple d'une bactérie qui entre par une plaie au pied :</p>
+<ol>
+<li>Une <strong>cellule dendritique</strong> de la peau capture l'antigène.</li>
+<li>Elle prend la <strong>lymphe</strong> jusqu'au <strong>ganglion le plus proche</strong> (l'aine).</li>
+<li>Elle y présente l'antigène aux LT qui circulent.</li>
+<li>Le LT spécifique, arrivé par le <strong>sang</strong>, le reconnaît et s'active.</li>
+<li>Il prolifère ; les cellules effectrices repartent par la lymphe et le sang jusqu'au foyer infectieux, qu'elles atteignent par <strong>diapédèse</strong>.</li>
+</ol>
+<p>Liens avec tes notes : dans la dermatite de contact, la réponse se fait « dans le ganglion le plus proche du point d'entrée » ; la diapédèse est la sortie du sang vers le tissu (inflammation) ; dans les muqueuses, la cellule M fait entrer l'antigène.</p>
+<div class="call exam"><div class="cl">Réponse type</div><p>Cite les <strong>organes</strong> (primaires et secondaires), les <strong>deux voies</strong> (sang et lymphe) et le <strong>but</strong> (permettre la rencontre entre l'antigène et le rare lymphocyte qui lui est spécifique), puis l'exemple de la plaie.</p></div>
+
+</section><h2><span class="cn">2</span><span class="ct"><small>Partie 2</small>Le cas du LB</span></h2>
+<section class="q"><div class="qtop"><span class="qn">Q6</span><span class="badge b3">Pour comprendre</span></div><h3>En quoi le trajet du LB diffère-t-il de celui du LT ?</h3>
+<ul>
+<li><strong>Maturation</strong> : le LB naît <strong>et</strong> mûrit dans la <strong>moelle osseuse</strong>, sans passer par le thymus. Il en sort comme LB mature naïf, avec son BCR (IgM et IgD de surface).</li>
+<li><strong>Zone du ganglion</strong> : il entre par le sang (veinules HEV) comme le LT, puis chacun va dans sa zone : les <strong>LT</strong> dans le <strong>paracortex</strong> (zone T), les <strong>LB</strong> dans les <strong>follicules</strong> du cortex (zone B).</li>
+<li><strong>Recirculation</strong> : identique. S'il ne rencontre pas son antigène, il ressort par la lymphe et recommence ailleurs.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q7</span><span class="badge b1">Dans le cours</span></div><h3>Comment le LB reconnaît-il l'antigène ?</h3>
+<p>Sous <strong>forme native</strong> : il reconnaît l'antigène entier, directement avec son BCR (« pas besoin de dégradation », p. 67 de tes notes). Le LT, lui, a besoin d'une cellule dendritique qui lui présente un peptide sur HLA. L'antigène arrive au follicule par la <strong>lymphe</strong>.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q8</span><span class="badge b3">Pour comprendre</span></div><h3>Pourquoi le LB a-t-il besoin d'un Th, et où le rencontre-t-il ?</h3>
+<ol>
+<li>Le LB endocyte l'antigène, le dégrade et présente les peptides sur son HLA-II : il devient une CPA.</li>
+<li>Il migre à la <strong>frontière follicule–paracortex</strong>, là où sont les LT (« B rencontre T dans le paracortex »).</li>
+<li>Le <strong>Th</strong> spécifique du même antigène lui donne les signaux d'activation : signal 1 (TCR / HLA-II-peptide), signal 2 (CD40-CD40L), signal 3 (cytokines).</li>
+</ol>
+<p>Sans ces signaux, pas de réponse thymo-dépendante.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q9</span><span class="badge b3">Pour comprendre</span></div><h3>Que devient le LB activé ?</h3>
+<ul>
+<li><strong>Voie rapide</strong> : des LB activés vont dans la <strong>médulla</strong> et deviennent des <strong>plasmocytes à IgM</strong> (réponse primaire, rapide, faible affinité).</li>
+<li><strong>Voie lente</strong> : d'autres retournent dans le follicule et forment un <strong>centre germinatif</strong> :</li>
+<li>zone sombre : les centroblastes prolifèrent et subissent l'hypermutation ;</li>
+<li>zone claire : les centrocytes sont testés sur les iccosomes des CFD, avec l'aide des <strong>Tfh</strong> ; faible affinité → apoptose, forte affinité → sélection et <strong>commutation de classe</strong> (IgG, IgA, IgE) ;</li>
+<li>à la sortie : <strong>plasmocytes à IgG de haute affinité</strong> et <strong>LB mémoire</strong>.</li>
+</ul>
+<p>Les LB au repos repoussés forment la <strong>couronne péri-folliculaire</strong> (p. 15 de tes notes).</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q10</span><span class="badge b3">Pour comprendre</span></div><h3>Qu'est-ce qui voyage jusqu'au site de l'infection : la cellule ou les anticorps ?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>LT</th>
+<th>LB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ce qui va au site de l'infection</td>
+<td>La <strong>cellule</strong> elle-même (sang puis diapédèse)</td>
+<td>Les <strong>anticorps</strong> (lymphe puis sang)</td>
+</tr>
+<tr>
+<td>Où reste la cellule effectrice</td>
+<td>Au foyer, où elle agit (ex. le Tc tue la cellule infectée)</td>
+<td>Le plasmocyte reste dans la médulla du ganglion ou s'installe dans la moelle osseuse</td>
+</tr>
+<tr>
+<td>Cellules mémoire</td>
+<td>Recirculent</td>
+<td>Recirculent</td>
+</tr>
+</tbody>
+</table>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q11</span><span class="badge b3">Pour comprendre</span></div><h3>Et si l'antigène est dans le sang, ou sur une muqueuse ?</h3>
+<ul>
+<li>Antigène dans le <strong>sang</strong> : la réponse se fait dans la <strong>rate</strong>.</li>
+<li>Antigène sur une <strong>muqueuse</strong> : réponse dans le <strong>MALT</strong> ; la cellule M fait entrer l'antigène et les plasmocytes produisent surtout des <strong>IgA</strong> sécrétées dans la muqueuse.</li>
+</ul>
+<div class="call exam"><div class="cl">Réponse type</div><p>« Le LB recircule comme le LT entre sang, lymphe et organes lymphoïdes secondaires. Il se localise dans les follicules, reconnaît l'antigène sous forme native, puis coopère avec le Th à la frontière du paracortex. Il se différencie soit en plasmocytes à IgM dans la médulla, soit, après passage dans le centre germinatif, en plasmocytes à IgG de haute affinité et en LB mémoire. Ce sont les anticorps, et non le plasmocyte, qui gagnent le site de l'infection. »</p></div>
+
+</section><h2><span class="cn">3</span><span class="ct"><small>Partie 3</small>Le lymphocyte qui ne trouve jamais son antigène</span></h2>
+<p>Ce point n'est pas détaillé dans le poly : il sert à comprendre. À l'examen, une phrase suffit.</p>
+<section class="q"><div class="qtop"><span class="qn">Q12</span><span class="badge b3">Pour comprendre</span></div><h3>Que devient un lymphocyte qui passe par les ganglions sans jamais trouver son antigène ?</h3>
+<ol>
+<li><strong>Il continue de circuler</strong> entre sang, lymphe et ganglions. Il ne visite pas forcément tous les ganglions : il va là où le sang l'amène.</li>
+<li><strong>Il ne vit pas indéfiniment.</strong> Pour survivre au repos, il a besoin de signaux d'entretien : le LT les reçoit au contact des HLA du soi (sans s'activer) et par des cytokines comme l'IL-7 ; le LB reçoit des facteurs de survie comme BAFF. Sans ces signaux, ou au bout de sa durée de vie, il meurt par <strong>apoptose</strong>. Ordre de grandeur : quelques semaines à quelques mois pour un LB naïf, plusieurs mois à des années pour un LT naïf.</li>
+<li><strong>Il est remplacé.</strong> La moelle osseuse produit en continu de nouveaux LB et LT, et le thymus de nouveaux LT (de moins en moins avec l'âge). Le <strong>répertoire</strong> reste varié et renouvelé.</li>
+</ol>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q13</span><span class="badge b3">Pour comprendre</span></div><h3>Est-ce un échec du système immunitaire ?</h3>
+<p>Non, c'est normal. Chaque lymphocyte ne reconnaît qu'un seul antigène, et il existe des millions de spécificités : la plupart ne rencontreront jamais « leur » microbe. C'est le principe de la <strong>sélection clonale</strong> : quand un antigène arrive, seul le clone spécifique est choisi, prolifère et se différencie ; les autres restent au repos. Ils forment une <strong>réserve</strong> prête pour un microbe qui pourrait arriver un jour.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q14</span><span class="badge b3">Pour comprendre</span></div><h3>Est-ce la même chose que la « mort par négligence » ?</h3>
+<p>Non.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mort par négligence</th>
+<th>Mort au repos sans antigène</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Où</td>
+<td>Dans le <strong>thymus</strong> (cortex)</td>
+<td>En périphérie (sang, lymphe, ganglions)</td>
+</tr>
+<tr>
+<td>Quand</td>
+<td>Pendant la <strong>maturation</strong></td>
+<td>Après la maturation</td>
+</tr>
+<tr>
+<td>Quelle cellule</td>
+<td>LT <strong>immature</strong></td>
+<td>Lymphocyte <strong>mature</strong> naïf</td>
+</tr>
+<tr>
+<td>Pourquoi</td>
+<td>Son TCR ne reconnaît pas les HLA du soi : il n'est pas sélectionné (sélection positive)</td>
+<td>Il n'a jamais rencontré son antigène et n'a plus de signaux de survie</td>
+</tr>
+</tbody>
+</table>
+<div class="call exam"><div class="cl">Réponse type</div><p>« Le lymphocyte naïf qui ne rencontre pas son antigène continue de recirculer puis meurt par apoptose ; il est remplacé par la production continue de la moelle osseuse et du thymus. Seul le clone spécifique d'un antigène est sélectionné et amplifié (sélection clonale). »</p></div>
+
+</section><h2><span class="cn">4</span><span class="ct"><small>Partie 4</small>Les cytokines</span></h2>
+<section class="q"><div class="qtop"><span class="qn">Q15</span><span class="badge b1">Dans le cours</span></div><h3>Que veut dire « les cytokines sont de synthèse inductible » ?</h3>
+<div class="call ret"><div class="cl">À retenir</div><p><strong>Idée centrale : la cytokine n'existe pas dans la cellule au repos.</strong> Elle n'est fabriquée <strong>que</strong> sur signal d'activation (microbe, antigène, autre cytokine), et la production s'arrête dès que le signal cesse.</p></div>
+<div class="call nua"><div class="cl">Nuance</div><p><strong>Le contraste à maîtriser</strong> (lien avec Q37) :</p></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Médiateur <strong>préformé</strong></th>
+<th>Cytokine <strong>inductible</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exemple</td>
+<td><strong>Histamine</strong> (mastocyte, basophile)</td>
+<td>IL-1, IL-6, TNF-α, IFN-γ</td>
+</tr>
+<tr>
+<td>Au repos</td>
+<td>Déjà fabriqué, <strong>stocké dans les granules</strong></td>
+<td><strong>N'existe pas</strong></td>
+</tr>
+<tr>
+<td>Délai</td>
+<td><strong>Quelques secondes</strong></td>
+<td><strong>Quelques heures</strong> (transcription + traduction)</td>
+</tr>
+<tr>
+<td>Déclenchement</td>
+<td>Dégranulation</td>
+<td>Activation du gène</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pourquoi le système fonctionne ainsi</strong> : les cytokines sont actives à des doses infimes et seraient toxiques si elles étaient produites en permanence (fièvre, choc, destruction tissulaire). D'où une production <strong>à la demande, locale et brève</strong>.</p>
+<div class="call ret"><div class="cl">À retenir</div><p><strong>Le mot qui va avec : transitoire.</strong> L'ARNm des cytokines est très instable et leur demi-vie est courte : la production s'éteint en quelques heures après la fin du signal.</p></div>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q16</span><span class="badge b1">Dans le cours</span></div><h3>Quelles sont les caractéristiques générales des cytokines ?</h3>
+<table>
+<thead>
+<tr>
+<th>Caractère</th>
+<th>Sens</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inductible</strong></td>
+<td>Produite seulement après activation</td>
+<td>Macrophage activé → IL-1, IL-6, TNF-α</td>
+</tr>
+<tr>
+<td><strong>Transitoire</strong></td>
+<td>ARNm instable, demi-vie courte</td>
+<td>La production s'éteint avec le signal</td>
+</tr>
+<tr>
+<td><strong>Faible concentration</strong></td>
+<td>Très active à dose infime</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Action locale</strong></td>
+<td>Autocrine ou paracrine, pas hormonale</td>
+<td>Dans le foyer inflammatoire</td>
+</tr>
+<tr>
+<td><strong>Pléiotropie</strong></td>
+<td>Une cytokine, plusieurs effets</td>
+<td>IFN-γ : antiviral + HLA + macrophage</td>
+</tr>
+<tr>
+<td><strong>Redondance</strong></td>
+<td>Plusieurs cytokines, même effet</td>
+<td>IL-1, IL-6, TNF-α dans l'inflammation</td>
+</tr>
+<tr>
+<td><strong>Synergie / antagonisme</strong></td>
+<td>Elles s'additionnent ou s'opposent</td>
+<td><strong>IFN-γ ↔ IL-4</strong> (poly)</td>
+</tr>
+</tbody>
+</table>
+<div class="call memo"><div class="cl">Mémo</div><p>« <strong>I-T-F-L-P-R-S</strong> » → Inductible, Transitoire, Faible dose, Locale, Pléiotrope, Redondante, Synergie/antagonisme.</p></div>
+<div class="call exam"><div class="cl">Réponse type</div><p>« Les cytokines sont de <strong>synthèse inductible et transitoire</strong> : absentes de la cellule au repos, elles ne sont produites qu'après activation, agissent <strong>localement et à faible concentration</strong>, puis disparaissent rapidement. Cette régulation stricte évite leur toxicité. »</p></div>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q17</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Que veut dire « IL-4 et IL-5 : commutation vers les IgE » ?</h3>
+<p><strong>La commutation de classe</strong> (switch isotypique) a lieu dans le <strong>centre germinatif</strong> (Q9). Le LB <strong>change la partie constante de sa chaîne lourde</strong> tout en <strong>gardant la même partie variable</strong> : il reconnaît toujours le même antigène, mais l'anticorps change de <strong>classe</strong>, donc de <strong>fonction effectrice</strong>. C'est <strong>irréversible</strong>.</p>
+<p><strong>Qui décide de la classe ?</strong> Le signal <strong>CD40–CD40L</strong> autorise la commutation ; la <strong>cytokine du Th</strong> choisit la direction :</p>
+<table>
+<thead>
+<tr>
+<th>Cytokine</th>
+<th>Classe obtenue</th>
+<th>Profil Th</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IL-4</strong> (et IL-13)</td>
+<td><strong>IgE</strong></td>
+<td>Th2</td>
+</tr>
+<tr>
+<td>TGF-β</td>
+<td>IgA</td>
+<td>Th3</td>
+</tr>
+<tr>
+<td>IFN-γ</td>
+<td>IgG</td>
+<td>Th1</td>
+</tr>
+</tbody>
+</table>
+<div class="call nua"><div class="cl">Nuance</div><p>C'est l'<strong>IL-4</strong> qui est le signal direct du switch vers les IgE. L'<strong>IL-5</strong> agit surtout sur les <strong>éosinophiles</strong> (différenciation, activation, survie). Le poly les cite ensemble car ce sont les deux cytokines du profil <strong>Th2</strong>, qui travaillent de concert dans l'allergie.</p></div>
+<div class="call memo"><div class="cl">À savoir réciter</div><p><strong>La chaîne complète de l'allergie, à savoir réciter</strong> :</p></div>
+<p>Allergène → CPA → <strong>Th2</strong> → <strong>IL-4</strong> → commutation du LB vers les <strong>IgE</strong> → fixation des IgE sur les <strong>mastocytes</strong> → nouveau contact avec l'allergène → <strong>dégranulation</strong> → <strong>histamine</strong> → <strong>hypersensibilité de type I</strong>. En parallèle, l'<strong>IL-5</strong> recrute les <strong>éosinophiles</strong>, ce qui explique l'<strong>hyperéosinophilie</strong> vue en TP.</p>
+<p><strong>Le lien avec la Partie 5</strong> : l'<strong>IFN-γ s'oppose à l'IL-4</strong>. Th1 et Th2 se freinent mutuellement — une réponse Th1 forte protège donc de l'allergie, et inversement. C'est l'exemple d'<strong>antagonisme</strong> du poly.  <strong>Pour aller plus loin</strong> : le mécanisme complet et l'animation de la commutation de classe sont dans le chapitre 12 de l'artefact « Révision Immunologie S5 ».</p>
+
+</section><h2><span class="cn">5</span><span class="ct"><small>Partie 5</small>L'IFN-γ</span></h2>
+<p>Cette partie croise ton poly avec un schéma et un article de recherche que tu as trouvés. Ce qui est au programme est marqué <strong>(poly)</strong> ; le reste <span class="ib">pour comprendre</span> ne doit pas être écrit à l'examen.</p>
+<section class="q"><div class="qtop"><span class="qn">Q18</span><span class="badge b1">Dans le cours</span></div><h3>Qui produit l'IFN-γ ?</h3>
+<ul>
+<li>Les <strong>Th1</strong> (poly).</li>
+<li>Les <strong>LT cytotoxiques</strong> (CTL), qui produisent IFN-α et γ, TNF-α et β (poly).</li>
+<li>Les <strong>NK CD56 bright</strong> : « bright parle » (poly).</li>
+<li>Ton poly le cite aussi pour l'<strong>éosinophile</strong>, l'amplificateur de l'inflammation.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q19</span><span class="badge b1">Dans le cours</span></div><h3>Quels effets de l'IFN-γ sont dans le poly ?</h3>
+<ol>
+<li><strong>Cytokine antivirale</strong>, avec IFN-α, IFN-β et IL-16 : elles induisent un état de résistance à la multiplication virale.</li>
+<li><strong>Oriente vers Th1</strong> (immunité cellulaire) et <strong>s'oppose à l'IL-4</strong> (Th2, immunité humorale) : c'est l'exemple d'<strong>antagonisme</strong> des cytokines.</li>
+<li><strong>Active le macrophage</strong> (voie Th1).</li>
+<li><strong>Augmente l'expression des HLA-I et HLA-II</strong> (tes notes p. 53).</li>
+<li><strong>Dermatite de contact (HS IV), étape 5</strong> : l'IFN-γ (ta correction du « TNF-γ » du poly) active les TCD8, qui déclenchent l'apoptose des kératinocytes.</li>
+</ol>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q20</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Que fait l'IFN-γ sur le macrophage, la cellule dendritique et le LT ?</h3>
+<p>D'après le schéma que tu as trouvé :</p>
+<table>
+<thead>
+<tr>
+<th>Cellule cible</th>
+<th>Effet de l'IFN-γ</th>
+<th>Dans le poly ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Macrophage</strong></td>
+<td>Devient « M1 » : plus pro-inflammatoire, plus de <strong>NO</strong>, plus de chimiokines, tue les cellules tumorales</td>
+<td>L'activation du macrophage : oui. Le terme « M1 » : non</td>
+</tr>
+<tr>
+<td><strong>Cellule dendritique</strong></td>
+<td><strong>Augmente HLA-I et HLA-II</strong>, maturation, molécules de costimulation</td>
+<td>Oui pour HLA-I et II</td>
+</tr>
+<tr>
+<td><strong>LT</strong></td>
+<td>Favorise <strong>Th1</strong>, freine <strong>Th2</strong> (et Th17), augmente la cytotoxicité et la prolifération des LT, freine les Treg</td>
+<td>Oui pour Th1 et l'antagonisme avec Th2. Th17 et Treg : non</td>
+</tr>
+</tbody>
+</table>
+<div class="call ret"><div class="cl">À retenir</div><p><strong>Idée clé : la boucle positive.</strong> Le Th1 produit de l'IFN-γ, qui favorise encore plus de Th1, qui produit encore plus d'IFN-γ. Une réponse Th1 s'amplifie donc toute seule, et devient dangereuse si elle n'est pas contrôlée.</p></div>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q21</span><span class="badge b1">Dans le cours</span></div><h3>Comment l'IFN-γ relie-t-il l'inflammation à l'auto-immunité ?</h3>
+<p>C'est un <strong>lien entre chapitres</strong> que la prof aime :</p>
+<ol>
+<li>Dans un foyer inflammatoire, l'IFN-γ <strong>augmente l'expression des HLA-I et HLA-II</strong>.</li>
+<li>Une cellule qui n'est pas une CPA (ex. la <strong>cellule β</strong> du pancréas) se met à exprimer <strong>HLA-II</strong>, et devient « comme une CPA ».</li>
+<li>Elle présente ses propres peptides : les <strong>Th</strong> sont sensibilisés, puis les <strong>LB ou les Tc</strong> sont activés.</li>
+<li>Résultat : destruction auto-immune des cellules β, c'est-à-dire le <strong>diabète insulino-dépendant</strong>.</li>
+<li><strong>Pour aller plus loin</strong> : la fiche 1 de la Partie 9 reprend cette question, et la réponse modèle est dans le chapitre 3 de l'artefact « Révision Immunologie S5 » (section « Question de compréhension »).</li>
+</ol>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q22</span><span class="badge b4">Au-delà du poly</span></div><h3>Qu'est-ce qui, dans l'article, va au-delà du poly ?</h3>
+<p><em>(Pour comprendre, à ne pas écrire à l'examen.)</em></p>
+<ul>
+<li><strong>Voie JAK–STAT1</strong> : la voie de signalisation du récepteur de l'IFN-γ, qui active les gènes de réponse à l'interféron.</li>
+<li><strong>Macrophage M1 résistant aux facteurs anti-inflammatoires</strong> : explique pourquoi une inflammation dominée par l'IFN-γ s'arrête difficilement et devient chronique.</li>
+<li><strong>Inhibition des Treg</strong> : moins de freins, donc plus de risque d'auto-immunité.</li>
+<li>Effets sur les vaisseaux, le tissu adipeux, les neurones et les tumeurs : athérosclérose, maladies métaboliques, immunothérapie des cancers. Hors programme.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q23</span><span class="badge b1">Dans le cours</span></div><h3>Comment répondre à une question sur l'IFN-γ à l'examen ?</h3>
+<p>Garde le vocabulaire du poly et cite, dans l'ordre :</p>
+<ol>
+<li><strong>Qui le produit</strong> : Th1, Tc, NK.</li>
+<li><strong>Ses effets</strong> : active le macrophage, augmente HLA-I et HLA-II, antiviral, oriente vers Th1 et s'oppose à l'IL-4.</li>
+<li><strong>Le lien</strong> : HLA-II aberrant sur les cellules β → auto-immunité (diabète insulino-dépendant).</li>
+</ol>
+<p>Ne parle ni de JAK-STAT ni de M1 : la prof ne les attend pas.</p>
+
+</section><h2><span class="cn">6</span><span class="ct"><small>Partie 6</small>Les barrières</span></h2>
+<section class="q"><div class="qtop"><span class="qn">Q24</span><span class="badge b1">Dans le cours</span></div><h3>QCM : « Les barrières cutanées sont produites par les lymphocytes B. » Vrai ou faux ?</h3>
+<p><strong>FAUX.</strong> Les barrières cutanées font partie de l'<strong>immunité innée immédiate</strong> : elles sont présentes <strong>avant</strong> tout contact avec un microbe et ne sont produites par <strong>aucun lymphocyte</strong>. Les LB appartiennent à l'<strong>immunité spécifique humorale</strong> : ils n'agissent qu'après la rencontre avec l'antigène, en devenant des plasmocytes qui produisent des anticorps.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q25</span><span class="badge b1">Dans le cours</span></div><h3>De quoi sont faites les barrières de la peau et des muqueuses, et qui les produit ?</h3>
+<table>
+<thead>
+<tr>
+<th>Type de barrière</th>
+<th>Peau</th>
+<th>Muqueuses</th>
+<th>Qui la produit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Physique</strong></td>
+<td>Épiderme : couches de <strong>kératinocytes</strong> kératinisés, jonctions serrées, desquamation</td>
+<td>Mucus, battement des cils (voies respiratoires), battement des paupières, flux des larmes ; dans les poumons, le <strong>surfactant</strong> joue le rôle de la muqueuse</td>
+<td>Les cellules épithéliales elles-mêmes</td>
+</tr>
+<tr>
+<td><strong>Chimique</strong></td>
+<td>pH acide, sueur, sébum (acides gras), lysozyme, <strong>défensines</strong></td>
+<td>Larmes : lysozyme, <strong>lactoferrine</strong>, peptides antibiotiques ; estomac : acidité et enzymes protéolytiques ; intestin : défensines (peptides anti-fongiques)</td>
+<td>Cellules épithéliales et glandes (sudoripares, sébacées, lacrymales, gastriques)</td>
+</tr>
+<tr>
+<td><strong>Microbiologique</strong></td>
+<td>Flore commensale : surtout des <strong>cocci</strong></td>
+<td>Intestin : flore commensale ; tractus génital : <strong>bacilles de Döderlin</strong></td>
+<td>Les bactéries commensales, qui occupent la place et s'opposent à l'implantation des pathogènes</td>
+</tr>
+<tr>
+<td><strong>Immunologique</strong></td>
+<td>Non</td>
+<td><strong>IgA sécrétoires</strong> (IgAs) dans le mucus, les larmes, le lait</td>
+<td>Les <strong>plasmocytes</strong> des muqueuses (MALT), issus des <strong>LB</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Précisions du poly et de tes notes :</p>
+<ul>
+<li>La <strong>lactoferrine</strong> agit par <strong>compétition</strong> pour le fer : elle limite la multiplication des bactéries.</li>
+<li>Les <strong>défensines</strong> sont des <strong>peptides antibactériens</strong>, pas des anticorps.</li>
+<li><em>Helicobacter pylori</em> est la seule bactérie qui survit dans l'acidité de l'estomac ; elle est responsable de l'ulcère.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q26</span><span class="badge b1">Dans le cours</span></div><h3>Où est le piège entre peau et muqueuses ?</h3>
+<p>La <strong>seule</strong> partie d'une barrière qui vient des LB, ce sont les <strong>IgA sécrétoires des muqueuses</strong> :</p>
+<ol>
+<li>Les <strong>plasmocytes</strong> situés sous l'épithélium des muqueuses (issus des LB activés dans le MALT) produisent des IgA.</li>
+<li>Les IgA traversent l'épithélium et sont libérées dans le mucus avec leur <strong>pièce sécrétoire</strong>, qui les protège des enzymes.</li>
+<li>Dans le mucus, elles neutralisent les microbes avant qu'ils ne traversent l'épithélium.</li>
+</ol>
+<p>Même sur les muqueuses, le mucus, le lysozyme, la lactoferrine, les défensines et la flore <strong>ne viennent pas des LB</strong>. Sur la <strong>peau</strong>, aucune barrière ne vient des LB.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q27</span><span class="badge b3">Pour comprendre</span></div><h3>Variantes de QCM sur les barrières</h3>
+<table>
+<thead>
+<tr>
+<th>Énoncé</th>
+<th>Réponse</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Les barrières cutanées sont produites par les LB</td>
+<td><strong>Faux</strong></td>
+<td>Immunité innée : kératinocytes, glandes, flore</td>
+</tr>
+<tr>
+<td>Les barrières font partie de l'immunité innée immédiate</td>
+<td><strong>Vrai</strong></td>
+<td>Présentes avant tout contact, non spécifiques</td>
+</tr>
+<tr>
+<td>Les IgA sécrétoires des muqueuses sont produites par des plasmocytes issus des LB</td>
+<td><strong>Vrai</strong></td>
+<td>Seule part « spécifique » des barrières</td>
+</tr>
+<tr>
+<td>La flore commensale est une barrière</td>
+<td><strong>Vrai</strong></td>
+<td>Barrière microbiologique</td>
+</tr>
+<tr>
+<td>Les défensines sont des anticorps</td>
+<td><strong>Faux</strong></td>
+<td>Ce sont des peptides antibactériens</td>
+</tr>
+<tr>
+<td>Le lysozyme est produit par les lymphocytes</td>
+<td><strong>Faux</strong></td>
+<td>Produit par les cellules et glandes des épithéliums (larmes, salive, muqueuses)</td>
+</tr>
+</tbody>
+</table>
+
+</section><h2><span class="cn">7</span><span class="ct"><small>Partie 7</small>Le rôle de chaque cellule</span></h2>
+<p>Le poly montre ces cellules sur le schéma de l'hématopoïeèse ; leurs rôles sont répartis dans les chapitres suivants (inflammation, réponse spécifique, HS). Les mentions <span class="ib">pour comprendre</span> signalent ce qui n'est pas dans le poly.</p>
+<section class="q"><div class="qtop"><span class="qn">Q28</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Quel est le rôle du polynucléaire neutrophile (PN) ?</h3>
+<p>C'est le <strong>premier phagocyte recruté</strong> au foyer inflammatoire.</p>
+<ul>
+<li>Il sort du sang par <strong>diapédèse</strong>, attiré par l'IL-8, C5a, C5b67, les leucotriènes.</li>
+<li>Il <strong>phagocyte et tue</strong> les microbes : acidification du phagolysosome (pH 3,5–4), dérivés toxiques de l'oxygène (O₂⁻, H₂O₂, OH⁻, HOCl), NO, défensines, lysozyme, cathépsine G, élastase, lactoferrine.</li>
+<li>Il libère des <strong>NETs</strong> : l'ADN capte les bactéries, les protéines les tuent.</li>
+</ul>
+<div class="call nua"><div class="cl">Zoom</div><p><strong>Zoom : le NO.</strong> NO = <strong>monoxyde d'azote</strong> (oxyde nitrique), une petite molécule gazeuse toxique pour les microbes. Dans le poly, c'est la ligne « <strong>Oxydes nitreux toxiques : NO</strong> » du tableau des mécanismes des phagocytes.</p></div>
+<ul>
+<li><strong>Où il agit</strong> : dans le <strong>phagolysosome</strong>, avec les dérivés toxiques de l'oxygène (O₂⁻, H₂O₂, OH⁻, HOCl) ; ensemble, ils abîment les protéines, les lipides et l'ADN du microbe.</li>
+<li><strong>D'où il vient</strong> <span class="ib">pour comprendre</span> : la cellule le fabrique à partir de l'arginine grâce à la <strong>NO synthase inductible</strong>, qui n'apparaît que dans une cellule activée.</li>
+<li><strong>Nuance</strong> : le poly le range parmi les armes des phagocytes en général, mais c'est surtout le <strong>macrophage activé</strong> qui en produit beaucoup ; le PN compte surtout sur les dérivés de l'oxygène. Lien avec la Partie 5 : <strong>IFN-γ → macrophage activé → plus de NO</strong>.</li>
+<li><strong>À l'examen</strong>, une ligne suffit : « destruction par les oxydes nitreux toxiques (NO), avec les dérivés toxiques de l'oxygène, dans le phagolysosome ».</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q29</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Quel est le rôle de l'éosinophile ?</h3>
+<div class="call ret"><div class="cl">À retenir</div><p><strong>Idée centrale (poly) : c'est l'amplificateur de l'inflammation.</strong></p></div>
+<ul>
+<li><strong>Ce qu'il libère (poly)</strong> : PAF, leucotriènes, IL-8, IL-1, IL-6, TNF-α et IFN-γ. Il entretient et amplifie la réponse lancée par le mastocyte et le macrophage.</li>
+<li><strong>L'IFN-γ qu'il produit (poly)</strong> : antiviral, et augmente l'expression des HLA-I et HLA-II (lien avec l'auto-immunité, Partie 5).</li>
+<li><strong>Contre les parasites</strong> <span class="ib">pour comprendre</span> : les vers (helminthes) sont trop grands pour être phagocytés. L'éosinophile se fixe sur le parasite recouvert d'anticorps (IgE, IgG) et vide ses granules toxiques dessus (protéine basique majeure, protéine cationique).</li>
+<li><strong>Dans l'allergie</strong> <span class="ib">pour comprendre</span> : il arrive en phase tardive de l'HS de type I et entretient l'inflammation (ex. asthme). Mais il freine aussi la réaction : son <strong>histaminase</strong> dégrade l'histamine (voir la question suivante).</li>
+<li><strong>Lien TP hémogramme</strong> : trop d'éosinophiles dans le sang (<strong>hyperéosinophilie</strong>) oriente vers une <strong>allergie</strong> ou une <strong>parasitose</strong>.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q30</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Quel est le rôle du basophile ?</h3>
+<p>Dans ton poly, c'est une cellule <strong>anti-inflammatoire</strong> : il <strong>met fin à l'inflammation aiguë locale</strong> en sécrétant <strong>IL-4 et IL-13</strong>, qui inhibent la libération des cytokines pro-inflammatoires. <em>(Pour comprendre : il circule dans le sang et contient, comme le mastocyte, des granules d'histamine.)</em></p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q31</span><span class="badge b3">Pour comprendre</span></div><h3>Que deviennent les monocytes sanguins, et quel est le rôle du macrophage ?</h3>
+<p>Le <strong>monocyte</strong> circule dans le sang ; dans les tissus, il devient <strong>macrophage</strong> (ou cellule dendritique myéloïde). Le macrophage est le <strong>chef d'orchestre</strong> de l'inflammation :</p>
+<ul>
+<li>il <strong>phagocyte</strong> et sert de <strong>CPA</strong> (HLA-II) ;</li>
+<li>il sécrète le <strong>trio IL-1, IL-6, TNF-α</strong> (inflammation, fièvre, protéines de phase aiguë), l'<strong>IL-8</strong> (recrute les neutrophiles) et l'<strong>IL-12</strong> (oriente vers Th1) ;</li>
+<li>il assure la <strong>réparation</strong> : « pas de macrophages = pas de réparation » ;</li>
+<li>dans le foie, les <strong>cellules de Kupffer</strong> éliminent les complexes immuns amenés par les GR.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q32</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Quel est le rôle des cellules dendritiques myéloïdes (interstitielles et de Langerhans) ?</h3>
+<p>Ce sont les <strong>sentinelles</strong> et les <strong>meilleures CPA</strong> :</p>
+<ol>
+<li>Immatures dans les tissus (CD interstitielles) ou dans l'épiderme (cellules de Langerhans), elles <strong>capturent</strong> l'antigène.</li>
+<li>Elles migrent par la <strong>lymphe</strong> jusqu'au ganglion le plus proche et deviennent <strong>matures</strong>.</li>
+<li>Elles <strong>présentent</strong> l'antigène aux LT naïfs (HLA-I et HLA-II) avec le signal 2 (B7).</li>
+</ol>
+<p>Exemple du poly : dans la dermatite de contact, la cellule de Langerhans capte l'haptène et le présente aux LT dans le ganglion.</p>
+<p><strong>QCM : « Les cellules dendritiques phagocytent puis présentent l'antigène aux LT. » → VRAI.</strong> C'est leur rôle normal : capture (phagocytose, endocytose, macropinocytose) → <strong>apprêtement</strong> en peptides chargés sur HLA-I et HLA-II → migration par la lymphe → présentation aux LT naïfs dans le ganglion, avec le signal 2 (B7 sur la cellule dendritique, CD28 sur le LT).</p>
+<div class="call trap"><div class="cl">Piège</div><p><strong>Le piège : pas au même endroit, ni en même temps.</strong> La cellule dendritique <strong>capture quand elle est immature</strong> (dans le tissu) et <strong>présente quand elle est mature</strong> (dans le ganglion). En mûrissant, elle perd presque toute sa capacité de capture et gagne sa capacité de présentation.</p></div>
+<div class="call trap"><div class="cl">Piège</div><p><strong>Autres pièges proches :</strong></p></div>
+<ul>
+<li>« Les CD présentent l'antigène natif aux LB » → <strong>faux</strong> : le LB reconnaît lui-même l'antigène natif par son BCR. La <strong>CFD</strong> (cellule folliculaire dendritique) garde des complexes Ag-Ac (iccosomes) sans présentation par HLA.</li>
+<li>« Seules les CD sont des CPA » → <strong>faux</strong> : CPA professionnelles = CD, macrophages, LB.</li>
+<li>« Les CD activent les LT naïfs » → <strong>vrai</strong> : ce sont les plus efficaces pour le faire.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q33</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Quel est le rôle des cellules dendritiques plasmacytoïdes (CDp) ?</h3>
+<p>Le poly les place seulement sur le schéma, dans la lignée lymphoïde. <em>(Pour comprendre : ce sont les grandes productrices d'</em><em>interférons α et β</em><em>, les cytokines antivirales ; elles détectent les virus et induisent un état de résistance à la multiplication virale.)</em> À l'examen, cite-les surtout dans le schéma de l'hématopoïeèse.  <strong>Pour aller plus loin</strong> : la fiche 3 de la Partie 9 développe les CDp et leur lien avec le cours.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q34</span><span class="badge b3">Pour comprendre</span></div><h3>Quel est le rôle des plaquettes ?</h3>
+<p>En plus de l'hémostase, elles <strong>donnent l'alerte</strong> au début de l'inflammation : elles libèrent <strong>sérotonine <em>(<strong>Elle est fabriquée à partir du </strong>tryptophane**, un acide aminé essentiel présent dans l'alimentation (œufs, produits laitiers, viandes, poissons, fruits à coque, riz complet). Souvent surnommée « l'hormone du bonheur », elle aide à stabiliser l'humeur, l'anxiété et la sensation de bien-être. Environ 90 % à 95 % de la sérotonine est produite dans l'intestin (par les cellules entérochromaffines et le microbiote), tandis que le reste est synthétisé directement dans le système nerveux central par les neurones sérotoninergiques)</em></strong>, cytokines et PAF**, qui provoquent la vasodilatation.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q35</span><span class="badge b1">Dans le cours</span></div><h3>Les globules rouges ont-ils un rôle immunitaire ?</h3>
+<p>Oui, et c'est dans tes notes (p. 78) : grâce à leur <strong>récepteur du C3b (CR1)</strong>, ils fixent les <strong>complexes immuns</strong> recouverts de C3b et les transportent vers la <strong>rate et le foie</strong>, où ils sont éliminés. C'est « la meilleure voie d'élimination des CI » ; si ce récepteur est muté, les CI se déposent (HS de type III). Ils sont aussi la <strong>cible</strong> de l'HS de type II (incompatibilité Rh, transfusion).</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q36</span><span class="badge b3">Pour comprendre</span></div><h3>Quel est le rôle du mastocyte ?</h3>
+<p>C'est l'<strong>allumeur</strong> de l'inflammation. Situé dans les tissus (peau, muqueuses), il est activé par <strong>C3a et C5a</strong> (anaphylatoxines) et libère <strong>histamine, PAF, prostaglandines, leucotriènes, thromboxane, sérotonine, IL-1, IL-6, TNF-α</strong> → vasodilatation, œdème, recrutement des cellules. Dans l'<strong>HS de type I</strong>, il est activé par l'allergène fixé sur les <strong>IgE</strong> de sa surface.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q37</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Pourquoi l'histamine est-elle si importante dans l'inflammation et l'allergie ?</h3>
+<div class="call ret"><div class="cl">À retenir</div><p><strong>Idée centrale : c'est le médiateur le plus rapide, parce qu'il est déjà fabriqué.</strong></p></div>
+<ul>
+<li><strong>Qui la libère (poly)</strong> : le <strong>mastocyte</strong> (l'allumeur) et le <strong>basophile</strong>. Elle est <strong>stockée toute prête</strong> dans leurs granules : dès l'activation, elle sort en quelques secondes. C'est pour cela qu'elle est la première à agir.</li>
+<li><strong>Ce qui déclenche sa libération (poly)</strong> : les anaphylatoxines <strong>C3a et C5a</strong> ; dans l'<strong>HS de type I</strong>, l'allergène qui se fixe sur les <strong>IgE</strong> de la surface du mastocyte.</li>
+<li><strong>Ses effets</strong> : <strong>vasodilatation</strong> (rougeur, chaleur), <strong>augmentation de la perméabilité des vaisseaux</strong> (œdème, gonflement), contraction des muscles lisses des bronches (bronchoconstriction) et sécrétion de mucus, démangeaisons.</li>
+<li><strong>Pourquoi c'est utile</strong> : en ouvrant les vaisseaux, elle laisse passer vers le foyer les cellules (diapédèse) et le sérum, qui apporte anticorps et complément. Elle explique une partie des signes de l'inflammation.</li>
+<li><strong>Pourquoi c'est dangereux</strong> : en excès, elle provoque les symptômes de l'allergie (rhinite, urticaire, asthme). Libérée partout dans le corps, la vasodilatation générale fait chuter la tension : c'est le <strong>choc anaphylactique</strong>.</li>
+<li><strong>Comment elle s'arrête</strong> <span class="ib">pour comprendre</span> : elle est dégradée très vite, notamment par l'histaminase des éosinophiles. Les médicaments <strong>antihistaminiques</strong> bloquent ses récepteurs.</li>
+</ul>
+<div class="call ret"><div class="cl">À retenir</div><p>L'histamine, préformée dans les granules des mastocytes et des basophiles, est libérée immédiatement et provoque vasodilatation et augmentation de la perméabilité vasculaire : utile dans l'inflammation, responsable des symptômes de l'HS de type I.</p></div>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q38</span><span class="badge b3">Pour comprendre</span></div><h3>Quels sont les rôles du LB et du LT ?</h3>
+<table>
+<thead>
+<tr>
+<th>Cellule</th>
+<th>Rôle</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LB</strong></td>
+<td>Immunité <strong>humorale</strong></td>
+<td>Reconnaît l'antigène natif par son BCR, devient plasmocyte et produit les anticorps ; sert aussi de CPA ; donne des LB mémoire</td>
+</tr>
+<tr>
+<td><strong>LT CD4 (Th)</strong></td>
+<td><strong>Chef d'orchestre</strong> de la réponse spécifique</td>
+<td>Reconnaît le peptide sur HLA-II ; aide les LB (Th2, Tfh) et les Tc (Th1) par ses cytokines ; les Th3 arrêtent la réponse (TGF-β, IL-10)</td>
+</tr>
+<tr>
+<td><strong>LT CD8 (Tc)</strong></td>
+<td>Immunité <strong>cellulaire</strong> cytotoxique</td>
+<td>Reconnaît le peptide sur HLA-I ; tue les cellules infectées, tumorales ou allogéniques (perforine/granzymes, Fas/FasL)</td>
+</tr>
+</tbody>
+</table>
+
+</section><h2><span class="cn">8</span><span class="ct"><small>Partie 8</small>Les sous-populations T et les deux types de NK</span></h2>
+<section class="q"><div class="qtop"><span class="qn">Q39</span><span class="badge b3">Pour comprendre</span></div><h3>Quel est le rôle des LTαβ ?</h3>
+<p>Ce sont les LT « classiques » de la réponse spécifique. Leur TCR αβ reconnaît un <strong>peptide présenté par une molécule HLA</strong> :</p>
+<ul>
+<li><strong>LT CD4⁺</strong> : peptide sur <strong>HLA-II</strong> → cellules auxiliaires (Th) qui orientent la réponse par leurs cytokines ;</li>
+<li><strong>LT CD8⁺</strong> : peptide sur <strong>HLA-I</strong> → cellules cytotoxiques (Tc) qui tuent les cellules infectées ou tumorales.</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q40</span><span class="badge b1">Dans le cours</span></div><h3>Quel est le rôle des LTγδ, et en quoi sont-ils différents ?</h3>
+<p>Ils sont surtout <strong>CD4⁻ CD8⁻</strong> et participent à l'<strong>immunité innée</strong>. Différence clé (tes notes p. 57) : le TCRγδ <strong>se lie directement à l'épitope, sans CPA</strong> et sans présentation classique par HLA. Dans les muqueuses, tu as noté des <strong>LT γδ intra-épithéliaux</strong> (certains CD8⁺) qui sécrètent <strong>perforine et granzyme</strong> : ils tuent rapidement les cellules épithéliales infectées.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q41</span><span class="badge b1">Dans le cours</span></div><h3>Quel est le rôle des NKT, et pourquoi leur TCR est-il « invariant » ?</h3>
+<ul>
+<li><strong>Invariant</strong> = toutes les NKT ont <strong>le même TCR</strong>. Elles ne reconnaissent donc pas une multitude d'antigènes différents comme les LT classiques.</li>
+<li>Ce TCR reconnaît des <strong>lipides et glycolipides</strong> présentés par <strong>CD1d</strong>, une molécule HLA <strong>non classique</strong> (tes notes p. 4 : CD1d présente uniquement des lipides et glycolipides).</li>
+<li>Rôle : la <strong>réponse antibactérienne</strong> contre les bactéries riches en lipides (ex. mycobactéries).</li>
+</ul>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q42</span><span class="badge b2">Cours + pour comprendre</span></div><h3>Quels sont les deux types de NK, et que fait chacun ?</h3>
+<table>
+<thead>
+<tr>
+<th>Phénotype</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CD56 bright, CD16⁻</strong></td>
+<td><strong>Sécrétion de cytokines</strong> (IFN-γ)</td>
+</tr>
+<tr>
+<td><strong>CD56 dim, CD16⁺</strong></td>
+<td><strong>Cytotoxicité</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Mémo : <strong>« bright parle, dim tue »</strong>.</p>
+<p>Le <strong>CD16</strong> est un <strong>récepteur Fc</strong> des IgG : il permet à la NK de reconnaître une cible recouverte d'anticorps et de la tuer. C'est l'<strong>ADCC</strong> (cytotoxicité dépendante des anticorps), que tu retrouves dans l'immunité antibactérienne. Les NK tuent sans sensibilisation préalable : perforine (perfore la membrane), granzyme B (déclenche l'apoptose), et récepteurs de mort (FasL, TRAIL, TNF-α). Le poly cite aussi <strong>HLA-G</strong>, qui inhibe les NK de la mère pendant la grossesse.</p>
+
+</section><section class="q"><div class="qtop"><span class="qn">Q43</span><span class="badge b3">Pour comprendre</span></div><h3>Comment ne pas confondre NK, NKT et Tc ?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>NK</th>
+<th>NKT</th>
+<th>Tc (LT CD8⁺)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immunité</td>
+<td>Innée</td>
+<td>Entre innée et spécifique</td>
+<td>Spécifique</td>
+</tr>
+<tr>
+<td>Récepteur</td>
+<td>Pas de TCR (CD56, CD16)</td>
+<td>TCR <strong>invariant</strong></td>
+<td>TCR αβ varié (un par clone)</td>
+</tr>
+<tr>
+<td>Ce qu'elle reconnaît</td>
+<td>Cellule infectée ou tumorale ; cible couverte d'IgG (CD16)</td>
+<td>Lipides et glycolipides sur <strong>CD1d</strong></td>
+<td>Peptide sur <strong>HLA-I</strong></td>
+</tr>
+<tr>
+<td>Sensibilisation préalable</td>
+<td>Non</td>
+<td>Non</td>
+<td>Oui (activation par une CPA, deux signaux)</td>
+</tr>
+<tr>
+<td>Comment elle tue</td>
+<td>Perforine, granzymes, récepteurs de mort</td>
+<td>Surtout par ses cytokines</td>
+<td>Perforine, granzymes, granulysine, Fas/FasL</td>
+</tr>
+</tbody>
+</table>
+<div class="call trap"><div class="cl">Piège à l’examen</div><p>NKT n'est pas une NK. C'est un <strong>lymphocyte T</strong> (il a un TCR) qui partage certains marqueurs avec les NK.</p></div>
+
+</section><h2><span class="cn">9</span><span class="ct"><small>Partie 9</small>Recherches trouvées et lien avec le cours</span></h2>
+<p>Cette partie sert à développer l'esprit scientifique : pour chaque recherche, on note ce qu'elle trouve, on la relie au cours, puis on formule une problématique. Rien ici n'est à connaître pour l'examen (<em>pour comprendre</em>). Chaque fiche suit le même modèle, à réutiliser pour les prochaines.</p>
+<section class="q"><div class="qtop"><span class="qn">Fiche 1</span></div><h3>L'IFN-γ : un même médiateur aux rôles multiples</h3>
+<p><strong>Article</strong> : Ivashkiv LB. « IFNγ : signalling, epigenetics and roles in immunity, metabolism, disease and cancer immunotherapy ». <em>Nature Reviews Immunology</em> 2018, 18(9):545–558. <strong>DOI : 10.1038/s41577-018-0029-z</strong>. C'est un article de synthèse (revue), pas une expérience unique.</p>
+<p><strong>Ce que dit la recherche.</strong> Une revue scientifique sur l'IFN-γ (d'après le résumé que tu as trouvé) présente cette cytokine comme jouant des rôles importants dans trois domaines : l'équilibre des tissus (homéostasie), les réponses immunitaires et inflammatoires, et la surveillance immunitaire des tumeurs. Elle relie aussi l'IFN-γ aux traitements anticancéreux par blocage des points de contrôle immunitaires (immune checkpoint blockade). <em>Limite : je n'ai que le résumé, pas l'article complet ; les détails sont à vérifier dans le texte.</em></p>
+<p><strong>Lien avec le cours.</strong></p>
+<ul>
+<li><strong>Réponse immunitaire</strong> : l'IFN-γ est la cytokine du profil Th1 et des NK ; elle active les macrophages et favorise la réponse contre les pathogènes intracellulaires (Partie 5).</li>
+<li><strong>Inflammation</strong> : l'IFN-γ participe aussi à l'inflammation, donc peut devenir nuisible quand elle est excessive.</li>
+<li><strong>Auto-immunité</strong> : le cours montre que l'IFN-γ peut induire l'expression anormale de HLA de classe II sur des cellules qui n'en portent pas d'habitude. Ces cellules peuvent alors présenter des auto-antigènes à des LT CD4⁺ (poly).</li>
+<li><strong>Tumeurs</strong> : la surveillance des tumeurs repose sur les mêmes acteurs que ceux du cours (NK, LT CD8⁺ cytotoxiques, macrophages activés).</li>
+</ul>
+<p><strong>Ce que ça apprend sur la démarche scientifique.</strong> Une même molécule peut protéger ou nuire selon le contexte (quantité, durée, tissu). Une affirmation du cours du type « l'IFN-γ active les macrophages » est vraie mais incomplète : c'est un modèle simplifié.</p>
+<p><strong>Problématiques à formuler.</strong></p>
+<ol>
+<li>Pourquoi le même IFN-γ protège-t-il contre les virus mais peut-il favoriser l'auto-immunité ?</li>
+<li>Qu'est-ce qui, dans le contexte, décide si l'IFN-γ est utile ou délétère ?</li>
+<li>Si l'IFN-γ aide à détruire les tumeurs, pourquoi toutes les tumeurs ne sont-elles pas éliminées ?</li>
+</ol>
+<div class="call more"><div class="cl">À toi de jouer</div><p>Réponds d'abord toi-même à la question 1 en 3 lignes (en t'appuyant sur la Partie 5), puis envoie-moi ta réponse : je la corrige et je t'aide à la rendre plus précise.  <strong>Après avoir essayé</strong> : compare avec la réponse modèle du chapitre 3 de l'artefact « Révision Immunologie S5 » (section « Question de compréhension »).</p></div>
+</section><section class="q"><div class="qtop"><span class="qn">Fiche 2</span></div><h3>Un vaccin à ARNm contre plusieurs allergies à la fois (étude sur souris)</h3>
+<p><strong>Article</strong> : Møiniche <em>et al.</em>, <em>Nature Communications</em> 2026, 17:2402, DOI 10.1038/s41467-026-69134-4. <strong>Limite de ma lecture</strong> : je n'ai pu lire que le résumé de la version publiée et le preprint bioRxiv (sans les expériences sur souris allergiques). Les détails de la version finale sont à vérifier dans l'article complet.</p>
+<p><strong>1. Question posée.</strong> Beaucoup de patients sont allergiques à plusieurs plantes à la fois, parce que des protéines voisines (les nsLTP, présentes dans la pêche, la pomme, les fruits à coque et certains pollens) partagent des épitopes. Peut-on fabriquer une seule protéine « consensus », dessinée par ordinateur à partir de ces nsLTP, pour faire produire des IgG qui reconnaissent toute la famille ?</p>
+<p><strong>2. Ce qu'ils ont trouvé</strong> (souris BALB/c, cellules, sérums de patients ; aucune étude chez l'humain).</p>
+<ul>
+<li>L'ARNm délivré par nanoparticules lipidiques (mRNA-LNP) et une formulation protéique ont induit des IgG qui se lient à plusieurs nsLTP.</li>
+<li>Ces anticorps ont bloqué la fixation des IgE de patients sur les allergènes, et, d'après le résumé publié, la dégranulation de basophiles in vitro.</li>
+<li>Dans le preprint, l'ARNm induit presque pas d'IgE contre l'allergène consensus, et plus d'IgG2a que d'IgG1 ; la protéine donne l'inverse.</li>
+<li><strong>Chez la souris déjà allergique</strong>, d'après le résumé publié : IgG produites, bonne tolérance, mais <strong>pas de réduction de la réaction allergique</strong> à l'exposition suivante.</li>
+</ul>
+<p><strong>3. Lien avec le cours.</strong> Hypersensibilité de type I (IgE, mastocyte, histamine, Q37) ; épitope et paratope ; coopération B–Th, présentation par HLA-II et commutation de classe (Q8, Q9) ; Th1 contre Th2 et rôle de l'IFN-γ (Partie 5).</p>
+<p><strong>4. Ce que ça confirme ou nuance.</strong> Il confirme qu'un anticorps reconnaît un épitope de structure, pas une protéine entière. Il nuance une idée du cours : « avoir des IgG qui se lient à l'allergène » n'est pas pareil que « bloquer les IgE », et encore moins que « protéger le patient ». Ce sont trois niveaux différents, et seul le dernier compte pour un traitement.</p>
+<p><strong>5. Limites.</strong> Souris et non humains ; très petits groupes dans le preprint (3 à 4 souris), donc peu de puissance statistique ; le biais Th1 est supposé, pas confirmé (les auteurs disent eux-mêmes qu'il faut le vérifier) ; résultats positifs en tube, mais pas de protection chez l'animal allergique.</p>
+<p><strong>6. Ma problématique.</strong> Pourquoi des anticorps qui bloquent les IgE de patients en tube ne protègent-ils pas la souris déjà allergique ? Pistes à explorer : quantité ou affinité des IgG insuffisantes, IgE déjà fixées sur les mastocytes avant l'arrivée des IgG, délai trop court entre vaccination et exposition, différences entre souris et humains.</p>
+<p><strong>Ce que les deux fiches ont en commun.</strong> Un effet observé dans un contexte (cellules, tube, souris saine) ne se transpose pas automatiquement à un autre (organisme malade, humain). Garde ce réflexe : à chaque article, demande-toi <strong>dans quel système</strong> le résultat a été obtenu.</p>
+</section><section class="q"><div class="qtop"><span class="qn">Fiche 3</span></div><h3>D'où viennent les cellules dendritiques plasmacytoïdes (CDp) ?</h3>
+<p><strong>Article</strong> : Dress RJ, Dutertre CA, Giladi A, … Ginhoux F. « Plasmacytoid dendritic cells develop from Ly6D+ lymphoid progenitors distinct from the myeloid lineage ». <em>Nature Immunology</em> 2019, 20(7):852–864. <strong>DOI : 10.1038/s41590-019-0420-3</strong>. Complément : correspondance « Reclassification of plasmacytoid dendritic cells as innate lymphocytes is premature », <em>Nature Reviews Immunology</em> 2023, <strong>DOI : 10.1038/s41577-023-00864-y</strong>. <strong>Limite de ma lecture</strong> : résumés et fiches bibliographiques seulement, pas les textes complets.</p>
+<p><strong>1. Question posée.</strong> Les CDp et les CD myéloïdes (CDm) sont toutes des cellules dendritiques. Viennent-elles de la même branche de l'hématopoèse, ou de branches différentes ?</p>
+<p><strong>2. Ce qu'ils ont trouvé</strong> (souris, analyse de l'expression des gènes cellule par cellule). Les CDp se développent dans la moelle osseuse à partir d'un progéniteur <strong>lymphoïde</strong> (marqué Ly6D, IL-7Rα, CD81, CD2), indépendamment de la lignée myéloïde des CD conventionnelles. La correspondance de 2023 rappelle que les progéniteurs de CDp sont variés et que certains sont plutôt myéloïdes : le débat n'est pas clos.</p>
+<p><strong>3. Lien avec le cours.</strong> L'hématopoèse et le schéma des deux lignées (Partie 7, Q33), où ta prof place les CDp dans la lignée lymphoïde et les CDm dans la lignée myéloïde ; rôle antiviral des CDp par leurs IFN α et β (Q33, Partie 5).</p>
+<p><strong>4. Ce que ça confirme ou nuance.</strong> Il <strong>confirme</strong> la classification de ton cours. Il la <strong>nuance</strong> : une CDp est lymphoïde par son origine mais ce n'est ni un LT ni un LB (pas de récepteur à l'antigène). « Lymphoïde » décrit une origine, pas une fonction.</p>
+<p><strong>5. Limites.</strong> Étude sur la souris, pas sur l'humain ; l'origine exacte reste discutée ; une classification dépend des marqueurs et des méthodes utilisés pour la construire.</p>
+<p><strong>6. Ma problématique.</strong> Si l'origine d'une cellule ne prédit pas sa fonction (une cellule lymphoïde sans récepteur à l'antigène), à quoi sert une classification par lignée ? Et qu'est-ce qui devrait définir un type cellulaire : son origine, ses marqueurs ou sa fonction ?</p>
+<div class="call exam"><div class="cl">À l’examen</div><p>Garde la version du poly : CDp = lignée lymphoïde, CDm = lignée myéloïde. Cette fiche sert à comprendre, pas à écrire.</p></div>
+</section><section class="q"><div class="qtop"><span class="qn">Modèle</span></div><h3>Modèle de fiche pour les prochaines recherches</h3>
+<ol>
+<li><strong>Question posée</strong> par les auteurs.</li>
+<li><strong>Ce qu'ils ont trouvé</strong> (une phrase, avec le type d'étude : cellules, souris, humains).</li>
+<li><strong>Lien avec le cours</strong> (quel chapitre, quelle cellule, quelle molécule).</li>
+<li><strong>Ce que ça confirme ou nuance</strong> dans le cours.</li>
+<li><strong>Limites</strong> (taille de l'étude, espèce, ce qui reste inconnu).</li>
+<li><strong>Ma problématique</strong> : la nouvelle question que ça ouvre.</li>
+</ol></section>
+</div><a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body></html>

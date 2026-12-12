@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révisions S5</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révisions S5">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d1d22;--muted:#6b6a70;--line:#e7e3da;--accent:#1f3a5f;--gold:#c9a24d}
+@media(prefers-color-scheme:dark){:root{--bg:#141418;--card:#1f1f25;--ink:#ecebe7;--muted:#a3a2a8;--line:#2f2f37;--accent:#8fb0e6}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 10px;background:var(--accent);color:#fff}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+main{padding:10px 12px calc(28px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.status{margin:10px 2px 4px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status button{font:inherit;font-size:13px;padding:5px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:1 1 100%}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+summary{list-style:none;padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .ico{font-size:22px;width:28px;text-align:center}
+summary .when{margin-left:auto;font-weight:500;font-size:12px;color:var(--muted);text-align:right}
+summary .when b{display:block;color:var(--accent);font-size:13px}
+details[open] summary{border-bottom:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:4px 0}
+li a{display:flex;align-items:center;gap:10px;padding:12px 16px;color:var(--ink);text-decoration:none;min-height:48px}
+li a:active{background:var(--line)}
+li a small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+li a .k{font-size:11px;padding:2px 7px;border-radius:9px;border:1px solid var(--line);color:var(--muted);margin-left:auto;white-space:nowrap}
+.top{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;color:var(--ink);text-decoration:none}
+.top b{font-size:17px}.top small{display:block;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin:16px 4px}
+#install{display:none;background:#fff7e0;color:#4a3b10;border:1px solid #ecd9a0;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 2px}
+@media(prefers-color-scheme:dark){#install{background:#2c2614;color:#f0e2b6;border-color:#5a4a20}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Révisions S5</h1>
+  <p>Toutes tes pages de révision, aussi hors ligne.</p>
+</header>
+<main>
+  <div id="install">Pour l’installer : dans Safari, touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>.</div>
+  <div class="status"><span id="st">Préparation du mode hors ligne…</span><button id="sync" hidden>Compléter le téléchargement</button><div class="bar"><i id="bar"></i></div></div>
+
+  <a class="top" href="docs/plan.html"><b>📅 Plan de révision</b><small>Ton planning jour par jour, du 12 décembre au 5 janvier</small></a>
+  <a class="top" href="systeme-175/index.html"><b>🎯 Système 17,5</b><small>Aujourd’hui, Performances, Erreurs, banque de 351 questions</small></a>
+
+  <div id="mods"></div>
+
+  <p class="note">Ta progression (scores, cartes, erreurs) est enregistrée sur ce téléphone seulement. Elle ne se synchronise pas avec Claude.</p>
+  <p class="note" id="ver"></p>
+</main>
+<script>
+const MODS=[
+ {ico:"🧬",nm:"Génétique",when:"Mer 30 déc. ou mar 5 janv.",d:["2026-12-30"],items:[
+  ["genetique-s5/index.html","Génétique S5","Cours, labo, TD corrigés"],
+  ["genetique-humaine/index.html","Génétique humaine + TD 1","Cours, TD corrigés, exercices et QCM"],
+  ["docs/gen-humaine-qcm.html","Génétique humaine : préparation QCM","Chaque proposition expliquée","doc"],
+  ["cytogenetique/index.html","Atelier de cytogénétique",""],
+  ["pop-fiche/index.html","Génétique des populations : fiche",""],
+  ["pop-banque/index.html","Génétique des populations : banque",""],
+  ["pop-banque-examen/index.html","Génétique des populations : banque d’examen",""],
+  ["genetique-quantitative/index.html","Fiche génétique quantitative",""],
+  ["genetique-evolutive/index.html","Génétique évolutive","Cours, questions de réflexion et QCM"]]},
+ {ico:"🫀",nm:"Anatomie & Physiologie",when:"Mar 5 janv. ou mer 30 déc.",d:["2026-12-30"],items:[
+  ["digestive/index.html","Physiologie digestive",""],
+  ["reproduction/index.html","Physiologie de la reproduction",""],
+  ["cardio/index.html","Système cardiovasculaire",""],
+  ["renale/index.html","Physiologie rénale",""],
+  ["tp-physio/index.html","TP Physiologie animale",""]]},
+ {ico:"💊",nm:"Pharmaco-toxicologie",when:"Mer 30 déc.",d:["2026-12-30"],items:[
+  ["pharmaco/index.html","Labo Pharmaco-Toxico S5","Inclut l’Examen 2025"]]},
+ {ico:"🛡️",nm:"Immunologie",when:"Sam 2 janv.",d:["2027-01-02"],items:[
+  ["immunologie/index.html","Révision Immunologie S5",""],
+  ["immuno-qr/index.html","Immunologie : questions-réponses",""],
+  ["docs/hla.html","HLA : résumé digeste avec mémos","Chapitre 5","doc"]]},
+ {ico:"⚖️",nm:"Bioéthique & Biosécurité",when:"Sam 2 janv.",d:["2027-01-02"],items:[
+  ["bioethique/index.html","Labo Bioéthique S5",""],
+  ["biosecurite/index.html","Labo Biosécurité S5",""]]},
+ {ico:"🧪",nm:"TAM",when:"Mar 5 janv.",d:["2027-01-05"],items:[
+  ["tam/index.html","Labo TAM S5",""],
+  ["banque-tam/index.html","Banque TAM S5",""],
+  ["docs/copie-tam.html","Copie type TAM : les 8 questions en 1 h 30","","doc"],
+  ["tp-tam-elisa/index.html","TP TAM : ELISA et TPHA",""]]},
+ {ico:"🇬🇧",nm:"Anglais",when:"Lun 28 déc.",d:["2026-12-28"],items:[
+  ["anglais/index.html","Into English S5 Revision","8 units, flashcards, mock exam /20"],
+  ["docs/into-english-qa.html","Into English S5 : questions and answers","","doc"]]}
+];
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function jours(iso){const t=new Date();t.setHours(0,0,0,0);const d=new Date(iso+"T00:00:00");return Math.round((d-t)/864e5)}
+const open=JSON.parse(localStorage.getItem("s5hub-open")||"[]");
+document.getElementById("mods").innerHTML=MODS.map((m,i)=>{
+  const j=jours(m.d[0]);const jj=j>0?"J-"+j:j===0?"Aujourd’hui":"";
+  return `<details data-i="${i}"${open.includes(i)?" open":""}><summary><span class="ico">${m.ico}</span><span>${esc(m.nm)}</span><span class="when">${jj?"<b>"+jj+"</b>":""}${esc(m.when)}</span></summary><ul>${
+   m.items.map(x=>`<li><a href="${x[0]}"><span>${esc(x[1])}${x[2]?"<small>"+esc(x[2])+"</small>":""}</span>${x[3]?'<span class="k">fiche</span>':""}</a></li>`).join("")}</ul></details>`}).join("");
+document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{
+  const o=[...document.querySelectorAll("details[open]")].map(x=>+x.dataset.i);localStorage.setItem("s5hub-open",JSON.stringify(o))}));
+const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+if(!standalone&&/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById("install").style.display="block";
+const st=document.getElementById("st"),bar=document.getElementById("bar"),btn=document.getElementById("sync");
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("message",e=>{const m=e.data||{};
+    if(m.type==="progress"){bar.style.width=(100*m.done/m.total)+"%";
+      if(m.finished&&m.failed===0&&m.done===m.total){st.textContent="✓ Tout est disponible hors ligne ("+m.total+" fichiers)";btn.hidden=true}
+      else if(m.finished){st.textContent="Hors ligne : "+m.done+"/"+m.total+" fichiers. Reconnecte-toi puis complète.";btn.hidden=false}
+      else st.textContent="Téléchargement pour le hors ligne : "+m.done+"/"+m.total+"…"}
+    if(m.type==="version")document.getElementById("ver").textContent="Version "+m.version});
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{
+    r.active.postMessage("sync");r.active.postMessage("version")}).catch(()=>{st.textContent="Mode hors ligne indisponible dans ce navigateur."});
+  btn.onclick=()=>navigator.serviceWorker.ready.then(r=>r.active.postMessage("sync"));
+}else st.textContent="Mode hors ligne indisponible dans ce navigateur.";
+</script>
+</body>
+</html>

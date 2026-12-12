@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Génétique des Populations — Banque d'examen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F5EE; --ink:#1E2A24; --ink-soft:#4A564E; --line:#D7D2C2;
+    --sage:#3C6653; --sage-deep:#274A3A; --amber:#A8732C; --card:#FFFFFF; --danger:#8A3B32;
+    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --paper:#161B18; --ink:#EDEAE0; --ink-soft:#B9C2BB; --line:#33392F; --card:#1E2521; --sage:#7FB89B; --sage-deep:#9FCFB4; --amber:#D4A056; --danger:#E08A7C; }
+  }
+  :root[data-theme="dark"]{ --paper:#161B18; --ink:#EDEAE0; --ink-soft:#B9C2BB; --line:#33392F; --card:#1E2521; --sage:#7FB89B; --sage-deep:#9FCFB4; --amber:#D4A056; --danger:#E08A7C; }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Karla',-apple-system,sans-serif; line-height:1.6; font-size:16.5px;}
+  .wrap{max-width:780px; margin:0 auto; padding:44px 20px 100px;}
+  h1,h2,h3,h4{font-family:'Source Serif 4',Georgia,serif; font-weight:700; color:var(--ink); letter-spacing:-0.01em;}
+  .kicker{font-family:'Karla',sans-serif; color:var(--sage-deep); font-weight:600; font-size:0.92rem; margin-bottom:6px;}
+  h1{font-size:2rem; line-height:1.15; margin:0 0 8px;}
+  .subtitle{color:var(--ink-soft); font-size:1.05rem; max-width:58ch; margin-bottom:20px;}
+  .toc{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:18px 22px; margin:24px 0 40px; font-size:0.92rem;}
+  .toc h4{margin:0 0 8px;}
+  .toc a{color:var(--sage-deep); text-decoration:none;}
+  .toc ol{margin:0; padding-left:1.3em;}
+  h2{font-size:1.45rem; margin:52px 0 6px; padding-bottom:10px; border-bottom:2px solid var(--sage); scroll-margin-top:20px;}
+  .chapnum{color:var(--amber); font-family:'Karla',sans-serif; font-weight:700; font-size:0.82rem; display:block; margin-bottom:2px;}
+  h3{font-size:1.08rem; margin:26px 0 6px; color:var(--sage-deep);}
+  p{margin:8px 0;}
+  ul,ol{padding-left:1.25em; margin:8px 0;}
+  li{margin:5px 0;}
+
+  /* Glossaire */
+  .def{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:14px 18px; margin:10px 0;}
+  .def dt{font-family:'Source Serif 4',serif; font-weight:700; color:var(--sage-deep); font-size:1rem;}
+  .def dd{margin:4px 0 0; color:var(--ink-soft); font-size:0.94rem;}
+
+  /* Chiffres clés */
+  .numgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0;}
+  @media(max-width:520px){ .numgrid{grid-template-columns:1fr;} }
+  .numcard{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--amber); border-radius:4px; padding:12px 14px;}
+  .numcard .val{font-family:'Source Serif 4',serif; font-weight:700; font-size:1.15rem; color:var(--amber);}
+  .numcard .lbl{font-size:0.85rem; color:var(--ink-soft); margin-top:2px;}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:0.92rem;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  th{background:var(--sage); color:#fff; font-family:'Karla',sans-serif; font-weight:600;}
+  tr:nth-child(even) td{background:rgba(60,102,83,0.05);}
+  .table-scroll{overflow-x:auto;}
+
+  /* QCM */
+  .qcm{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:16px 18px; margin:14px 0;}
+  .qcm .q{font-weight:700; margin-bottom:8px;}
+  .qcm ol{list-style:upper-alpha; padding-left:1.6em; margin:0 0 10px;}
+  .qcm ol li{margin:4px 0; color:var(--ink-soft);}
+  .qcm details summary{cursor:pointer; color:var(--sage-deep); font-weight:600; font-size:0.9rem;}
+  .qcm details p{color:var(--ink-soft); font-size:0.92rem; margin:6px 0 0;}
+  .correct{color:var(--sage-deep); font-weight:700;}
+
+  /* Questions ouvertes */
+  .open{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:16px 18px; margin:14px 0;}
+  .open .q{font-weight:700; margin-bottom:6px; font-family:'Source Serif 4',serif; color:var(--ink);}
+  .open details summary{cursor:pointer; color:var(--amber); font-weight:600; font-size:0.9rem; margin-top:6px;}
+  .open details p, .open details ul{color:var(--ink-soft); font-size:0.93rem;}
+
+  /* Exercices */
+  .exo{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:18px 20px; margin:16px 0;}
+  .exo h4{margin:0 0 8px; color:var(--sage-deep);}
+  .exo .enonce{color:var(--ink); font-size:0.96rem;}
+  .exo details summary{cursor:pointer; color:var(--amber); font-weight:700; font-size:0.92rem; margin-top:10px;}
+  .exo details{margin-top:6px; border-top:1px dashed var(--line); padding-top:10px;}
+  .step{margin:6px 0; font-size:0.93rem;}
+  .step b{color:var(--sage-deep);}
+
+  .trap{background:rgba(138,59,50,0.07); border:1px solid rgba(138,59,50,0.25); border-radius:4px; padding:12px 16px; margin:12px 0; font-size:0.93rem;}
+  .trap b{color:var(--danger); font-family:'Karla',sans-serif;}
+
+  .divider{border:none; border-top:1px dashed var(--line); margin:36px 0;}
+  code{font-family:ui-monospace,monospace; background:rgba(60,102,83,0.1); padding:1px 5px; border-radius:3px; font-size:0.9em;}
+  .footer-note{margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--ink-soft); font-size:0.85rem; text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Banque de révision · Génétique des Populations</div>
+  <h1>Banque de questions — prêt(e) pour l'examen dès demain</h1>
+  <p class="subtitle">Tout ce qu'il faut pouvoir sortir sans hésiter : définitions précises, chiffres clés, QCM corrigés, questions de réflexion, et exercices type examen entièrement résolus.</p>
+
+  <div class="toc">
+    <h4>Sommaire</h4>
+    <ol>
+      <li><a href="#glossaire">Glossaire — toutes les définitions à savoir</a></li>
+      <li><a href="#chiffres">Chiffres et formules clés</a></li>
+      <li><a href="#qcm">QCM corrigés (20 questions)</a></li>
+      <li><a href="#ouvertes">Questions de réflexion / problématiques</a></li>
+      <li><a href="#exercices">Exercices type examen entièrement résolus</a></li>
+      <li><a href="#derniere">Dernière vérification avant d'entrer en salle</a></li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="glossaire"><span class="chapnum">1</span>Glossaire — toutes les définitions à savoir par cœur</h2>
+
+  <dl>
+    <div class="def"><dt>Génétique des populations</dt><dd>Étude de la variabilité génétique présente au sein d'une population, à travers 3 objectifs : mesurer la diversité, comprendre l'évolution des fréquences alléliques d'une génération à l'autre, comprendre comment/pourquoi elle se transmet.</dd></div>
+    <div class="def"><dt>Population (sens écologique)</dt><dd>Ensemble d'individus de la même espèce occupant le même biotope, ayant une probabilité de se croiser entre eux nettement plus élevée qu'avec les populations voisines (idéal théorique, rarement parfait en réalité).</dd></div>
+    <div class="def"><dt>Polymorphisme</dt><dd>Variation des fréquences des allèles/génotypes présente au sein d'une même population, entre individus, d'une génération à l'autre, ou entre populations.</dd></div>
+    <div class="def"><dt>Locus</dt><dd>Emplacement précis d'un gène sur un chromosome.</dd></div>
+    <div class="def"><dt>Fréquence allélique</dt><dd>Proportion d'un allèle donné parmi l'ensemble des allèles présents à un locus dans la population (notée p pour l'allèle dominant/de référence, q pour l'autre ; p+q=1).</dd></div>
+    <div class="def"><dt>Fréquence génotypique</dt><dd>Proportion d'un génotype donné (AA, Aa ou aa) parmi l'ensemble des individus de la population.</dd></div>
+    <div class="def"><dt>Panmixie</dt><dd>Régime de reproduction dans lequel les gamètes s'associent totalement au hasard vis-à-vis du ou des locus considérés — aucune préférence d'appariement.</dd></div>
+    <div class="def"><dt>Loi / équilibre de Hardy-Weinberg</dt><dd>Modèle théorique prédisant que, dans une population idéale (panmictique, grande, sans sélection/mutation/migration), les fréquences génotypiques se stabilisent en p² (AA), 2pq (Aa), q² (aa) dès la première génération, et y restent tant que les 5 conditions sont respectées.</dd></div>
+    <div class="def"><dt>Codominance</dt><dd>Situation où les deux allèles d'un hétérozygote s'expriment tous les deux et de façon distincte dans le phénotype (les 3 génotypes sont visibles séparément : ex. groupes MN).</dd></div>
+    <div class="def"><dt>Consanguinité</dt><dd>Union entre deux individus apparentés, c'est-à-dire ayant au moins un ancêtre commun.</dd></div>
+    <div class="def"><dt>Coefficient de parenté (f)</dt><dd>Probabilité qu'un allèle pris au hasard chez un individu soit identique par descendance à l'allèle homologue pris chez un autre individu.</dd></div>
+    <div class="def"><dt>Coefficient de consanguinité (F)</dt><dd>Probabilité que les deux allèles d'un individu, à un locus donné, soient identiques par descendance. F d'un individu = coefficient de parenté (f) de ses deux parents.</dd></div>
+    <div class="def"><dt>Autogamie</dt><dd>Régime de reproduction fermé où un individu s'autoféconde (forme extrême de consanguinité). Ex. : blé, avoine, orge.</dd></div>
+    <div class="def"><dt>Endogamie</dt><dd>Régime de reproduction fermé (= consanguinité) : reproduction entre individus apparentés ayant au moins un ancêtre commun.</dd></div>
+    <div class="def"><dt>Hétérogamie</dt><dd>Régime ouvert : reproduction entre individus non apparentés, favorisant le brassage (Aa &gt; 2pq).</dd></div>
+    <div class="def"><dt>Homogamie</dt><dd>Régime de reproduction où les unions se font préférentiellement entre individus phénotypiquement semblables, sans lien de parenté nécessaire. Crée un déficit en hétérozygotes sans modifier p et q.</dd></div>
+    <div class="def"><dt>Dérive génétique</dt><dd>Variation aléatoire des fréquences alléliques d'une génération à l'autre, due à l'échantillonnage limité des gamètes qui fondent la génération suivante dans une population de taille finie.</dd></div>
+    <div class="def"><dt>Effet fondateur</dt><dd>Un petit sous-groupe d'individus, isolé de la population d'origine, fonde une nouvelle population dont le patrimoine génétique n'est pas représentatif de celui de la population d'origine.</dd></div>
+    <div class="def"><dt>Effet d'étranglement (bottleneck)</dt><dd>Réduction brutale de la taille d'une population par un phénomène catastrophique (feu, chasse intensive, glaciation…), les survivants ne représentant pas la diversité génétique initiale.</dd></div>
+    <div class="def"><dt>Flux génétique / migration</dt><dd>Échange de gamètes ou d'individus reproducteurs entre populations, faisant gagner ou perdre des allèles à une population.</dd></div>
+    <div class="def"><dt>Mutation (germinale)</dt><dd>Modification du matériel génétique (insertion, délétion, erreur de réparation…) transmise à la descendance, source ultime de toute nouvelle variabilité génétique.</dd></div>
+    <div class="def"><dt>Sélection naturelle</dt><dd>Processus par lequel les génotypes n'ont pas la même probabilité de survivre et/ou de se reproduire, modifiant les fréquences alléliques au profit des génotypes les plus avantagés.</dd></div>
+    <div class="def"><dt>Valeur sélective / fitness (W)</dt><dd>Aptitude d'un génotype à survivre et à se reproduire, mesurée comme viabilité × fécondité ; W = 0 si létal/stérile, W = 1 pour le génotype le plus performant (référence).</dd></div>
+    <div class="def"><dt>Coefficient de sélection (s)</dt><dd>s = 1 − W. Mesure la perte relative de fécondité/reproduction d'un génotype par rapport au génotype le plus avantagé. Compris entre 0 et 1.</dd></div>
+    <div class="def"><dt>Sélection directionnelle</dt><dd>Favorise un phénotype extrême, déplace la moyenne du caractère dans la population (souvent en réponse à un changement d'environnement).</dd></div>
+    <div class="def"><dt>Sélection divergente (diversifiante)</dt><dd>Défavorise le phénotype intermédiaire, favorise les deux extrêmes ; peut mener à la formation de deux sous-populations distinctes.</dd></div>
+    <div class="def"><dt>Sélection stabilisante</dt><dd>Élimine les deux phénotypes extrêmes, favorise l'intermédiaire ; diminue la diversité phénotypique du caractère.</dd></div>
+    <div class="def"><dt>Test du χ² (chi-deux)</dt><dd>Test statistique comparant les effectifs génotypiques observés aux effectifs théoriquement attendus sous H-W, pour juger si l'écart est dû au hasard ou signale un déséquilibre réel.</dd></div>
+    <div class="def"><dt>Degré de liberté (ddl)</dt><dd>ddl = nombre de classes génotypiques − 1 − nombre de paramètres estimés à partir des données (souvent 3 − 1 − 1 = 1 pour un gène biallélique).</dd></div>
+    <div class="def"><dt>RFLP</dt><dd>Polymorphisme de longueur des fragments de restriction : variation de taille des fragments d'ADN obtenus après coupure par des enzymes de restriction.</dd></div>
+    <div class="def"><dt>Minisatellite</dt><dd>Séquences d'ADN répétées en tandem, motif de 10 à 100 pb ; marqueur biallélique de longueur.</dd></div>
+    <div class="def"><dt>Microsatellite</dt><dd>Répétition de courtes séquences (2 à 3 nucléotides), sur quelques centaines à quelques milliers de pb ; marqueur multiallélique très utilisé (empreinte génétique).</dd></div>
+  </dl>
+
+  <!-- ============================================================ -->
+  <h2 id="chiffres"><span class="chapnum">2</span>Chiffres et formules clés à ressortir sans hésiter</h2>
+
+  <div class="numgrid">
+    <div class="numcard"><div class="val">p + q = 1</div><div class="lbl">Somme des fréquences alléliques (2 allèles)</div></div>
+    <div class="numcard"><div class="val">p² + 2pq + q² = 1</div><div class="lbl">Fréquences génotypiques à l'équilibre H-W</div></div>
+    <div class="numcard"><div class="val">2pq max = 0,5</div><div class="lbl">Atteint quand p = q = 0,5</div></div>
+    <div class="numcard"><div class="val">ddl = classes − 1 − param.</div><div class="lbl">Souvent 3−1−1 = 1 pour un locus biallélique</div></div>
+    <div class="numcard"><div class="val">χ² seuil ≈ 3,84</div><div class="lbl">Pour ddl = 1, seuil de signification à α = 5 %</div></div>
+    <div class="numcard"><div class="val">q = √(q²)</div><div class="lbl">Pour un allèle récessif rare : q² = fréquence des malades</div></div>
+    <div class="numcard"><div class="val">F_I = (½)ⁿ⁺¹(1+F_A)</div><div class="lbl">Formule générale du coefficient de consanguinité</div></div>
+    <div class="numcard"><div class="val">Frère-sœur : F = 1/4</div><div class="lbl">Union directe entre germains</div></div>
+    <div class="numcard"><div class="val">Oncle-nièce : F = 1/8</div><div class="lbl"></div></div>
+    <div class="numcard"><div class="val">Cousins germains : F = 1/16</div><div class="lbl">Valeur la plus citée en examen</div></div>
+    <div class="numcard"><div class="val">Cousins issus de germains : F = 1/64</div><div class="lbl"></div></div>
+    <div class="numcard"><div class="val">f(Aa) = (½)ⁿ</div><div class="lbl">Après n générations d'autofécondation stricte</div></div>
+    <div class="numcard"><div class="val">s = 1 − W</div><div class="lbl">Coefficient de sélection, 0 ≤ s ≤ 1</div></div>
+    <div class="numcard"><div class="val">W̄ = Σ(wᵢ × freqᵢ)</div><div class="lbl">Valeur sélective moyenne de la population</div></div>
+    <div class="numcard"><div class="val">p' = f(AA') + ½f(Aa')</div><div class="lbl">Nouvelle fréquence allélique après sélection</div></div>
+  </div>
+
+  <div class="trap"><b>Ne pas confondre :</b> p² / 2pq / q² ne s'appliquent QUE si la population est panmictique et à l'équilibre. Dès qu'il y a consanguinité, sélection ou toute autre force, ces formules deviennent le point de <em>comparaison théorique</em>, pas la réalité observée.</div>
+
+  <!-- ============================================================ -->
+  <h2 id="qcm"><span class="chapnum">3</span>QCM corrigés</h2>
+
+  <div class="qcm">
+    <div class="q">1. Dans une population à l'équilibre de Hardy-Weinberg avec p = 0,3, quelle est la fréquence des hétérozygotes ?</div>
+    <ol><li>0,09</li><li>0,42</li><li>0,49</li><li>0,21</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B — 0,42.</span> q = 0,7 ; 2pq = 2×0,3×0,7 = 0,42.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">2. Une maladie récessive rare touche 1 personne sur 10 000. Quelle est approximativement la fréquence des porteurs sains hétérozygotes ?</div>
+    <ol><li>1/100</li><li>1/50</li><li>1/10 000</li><li>1/200</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B — 1/50.</span> q² = 1/10 000 → q = 1/100 → p ≈ 1 → 2pq ≈ 2×1×1/100 = 1/50.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">3. Chez une espèce XY, un gène lié à l'X a une fréquence allélique q = 0,2 pour l'allèle récessif a. Quelle est la fréquence du phénotype [a] chez les mâles ?</div>
+    <ol><li>0,04</li><li>0,2</li><li>0,32</li><li>0,4</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B — 0,2.</span> Chez le sexe hétérogamétique (un seul X), la fréquence phénotypique égale directement la fréquence allélique : pas de mise au carré.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">4. Que mesure le coefficient de consanguinité F d'un individu ?</div>
+    <ol><li>La probabilité que ses parents soient malades</li><li>La probabilité que ses deux allèles à un locus soient identiques par descendance</li><li>Le nombre d'ancêtres communs entre ses parents</li><li>La fréquence de l'allèle récessif dans sa famille</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> F est une probabilité d'identité par descendance des deux allèles portés par un même individu.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">5. Un χ² calculé vaut 1,2 pour ddl = 1 (seuil 3,84). Que peut-on conclure ?</div>
+    <ol><li>La population est hors équilibre H-W</li><li>L'écart observé/théorique n'est pas significatif : compatible avec l'équilibre H-W</li><li>Il faut refaire l'échantillonnage</li><li>La sélection agit fortement</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> χ² calculé &lt; seuil → écart non significatif → pas de raison de rejeter l'hypothèse d'équilibre H-W.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">6. Laquelle de ces forces évolutives NE modifie PAS les fréquences alléliques (p, q), mais seulement les fréquences génotypiques ?</div>
+    <ol><li>La sélection naturelle</li><li>La migration</li><li>La consanguinité</li><li>La mutation</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">C — La consanguinité.</span> Elle redistribue les génotypes (excès d'homozygotes) sans changer les fréquences alléliques globales.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">7. Pourquoi la fréquence des hétérozygotes diminue-t-elle au fil des générations d'autofécondation ?</div>
+    <ol><li>Parce que les allèles mutent</li><li>Parce qu'un Aa autofécondé redonne ¼AA + ½Aa + ¼aa : la moitié des Aa « bascule » vers un homozygote à chaque génération, sans processus inverse</li><li>Parce que q diminue</li><li>Parce que la sélection élimine les hétérozygotes</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> Aucun mécanisme ne recrée des Aa à partir d'un homozygote autofécondé (AA×AA ne donne que AA) — l'érosion des hétérozygotes est purement mécanique.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">8. Dans le modèle de sélection avec valeurs sélectives w₁, w₂, w₃, pourquoi divise-t-on par W̄ après avoir pondéré les fréquences ?</div>
+    <ol><li>Pour convertir en pourcentage</li><li>Parce que la somme pondérée ne vaut plus 1 (renormalisation nécessaire pour obtenir de vraies fréquences)</li><li>Parce que c'est imposé par la loi de Hardy-Weinberg</li><li>Pour éliminer les valeurs négatives</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> Après pondération par la valeur sélective, la somme w₁p²+w₂2pq+w₃q² n'égale plus 1 : il faut normaliser en divisant par W̄ pour retrouver des fréquences valides.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">9. Une population de très petite taille (N=10) montre de fortes fluctuations aléatoires des fréquences alléliques sur 30 générations, allant parfois jusqu'à la perte totale d'un allèle. Quel phénomène est illustré ?</div>
+    <ol><li>La sélection stabilisante</li><li>La dérive génétique</li><li>L'effet fondateur uniquement</li><li>La panmixie</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B — La dérive génétique.</span> Elle est d'autant plus forte que N est petit, pouvant conduire à la fixation ou à la perte d'un allèle.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">10. Quelle différence essentielle distingue l'effet fondateur de l'effet d'étranglement (bottleneck) ?</div>
+    <ol><li>Il n'y en a aucune, ce sont des synonymes stricts</li><li>L'effet fondateur implique le départ d'un petit groupe qui fonde une nouvelle population ailleurs ; le bottleneck est une réduction brutale de la population sur place</li><li>Le bottleneck n'affecte jamais la diversité génétique</li><li>L'effet fondateur concerne uniquement les plantes</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> Les deux sont des formes de dérive liées à un goulot d'étranglement démographique, mais le contexte diffère (émigration fondatrice vs catastrophe sur place).</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">11. Dans le système ABO à 3 allèles (p, q, r), quelle relation est correcte ?</div>
+    <ol><li>p + q = 1</li><li>p² + q² + r² = 1</li><li>(p+q+r)² = 1, soit p²+q²+r²+2pq+2pr+2qr = 1</li><li>p × q × r = 1</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">C.</span> Avec 3 allèles, on développe le carré d'une somme à 3 termes.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">12. Dans le système ABO, quel phénotype correspond à un génotype pur directement observable et sert de point de départ au calcul des fréquences ?</div>
+    <ol><li>[A]</li><li>[B]</li><li>[AB]</li><li>[O]</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">D — [O].</span> [O] correspond au seul génotype homozygote i^Oi^O = r², directement calculable, contrairement à [A] et [B] qui mélangent homozygotes et hétérozygotes.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">13. Sur les escargots de dune (Cepaea), les coquilles claires sont avantagées sur la plage et désavantagées dans les oyats. Quel type de sélection ce contexte illustre-t-il, à l'échelle des deux habitats ?</div>
+    <ol><li>Sélection stabilisante</li><li>Sélection divergente, car les pressions opposées entre les deux zones favorisent des phénotypes différents dans chaque sous-population</li><li>Aucune sélection : c'est de la dérive</li><li>Sélection directionnelle identique dans les deux zones</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> Deux pressions de sélection opposées, une par zone, tendent à différencier les populations plutôt qu'à les uniformiser.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">14. Le coefficient de sélection s = 0,7 pour un génotype signifie :</div>
+    <ol><li>70 % des individus survivent</li><li>Ce génotype laisse 70 % de descendants en moins que le génotype de référence (W=1)</li><li>Le génotype est létal</li><li>La fréquence de l'allèle correspondant augmente de 70 %</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> s = 1 − W ; si s = 0,7 alors W = 0,3, soit une réduction de 70 % de la contribution reproductrice relative à la référence.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">15. Une population panmictique de grande taille respecte toutes les conditions de H-W sauf une : il existe un flux migratoire important en provenance d'une population aux fréquences alléliques très différentes. Que peut-on prédire ?</div>
+    <ol><li>Rien ne change, la migration n'affecte pas p et q</li><li>p et q vont converger vers ceux de la population source au fil des migrations</li><li>Seules les fréquences génotypiques changent, jamais p et q</li><li>Cela provoque uniquement de la dérive génétique</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> Le flux génétique introduit/retire des allèles et modifie directement p et q, d'autant plus vite que le différentiel de fréquences et le nombre de migrants sont grands.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">16. Chez le chat, les allèles du gène de couleur (jaune/noir) sont codominants et liés à l'X. Une femelle hétérozygote (+/y) présente un phénotype :</div>
+    <ol><li>Entièrement noir</li><li>Entièrement jaune</li><li>Mosaïque (écaille de tortue), les deux couleurs s'expriment</li><li>Impossible à déterminer</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">C.</span> La codominance fait que les deux allèles s'expriment tous les deux, produisant un phénotype mosaïque visible uniquement chez les femelles hétérozygotes (le mâle n'a qu'un seul X).</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">17. Pour vérifier si une population est à l'équilibre H-W, le degré de liberté du test χ² pour un locus à 2 allèles (3 génotypes) est :</div>
+    <ol><li>3</li><li>2</li><li>1</li><li>0</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">C — 1.</span> ddl = 3 classes − 1 − 1 paramètre estimé (p, puisque q=1−p en découle) = 1.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">18. Deux cousins germains ont un enfant. L'ancêtre commun n'est pas consanguin. Quel est F de l'enfant ?</div>
+    <ol><li>1/4</li><li>1/8</li><li>1/16</li><li>1/64</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">C — 1/16.</span> Valeur classique pour des cousins germains.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">19. Une mutation germinale apparaît dans une population. Quel est son impact typique sur les fréquences alléliques d'une génération à l'autre ?</div>
+    <ol><li>Très important, elle change radicalement p et q immédiatement</li><li>Quasi nul à cette échelle de temps, malgré son rôle de source ultime de variabilité sur le temps long</li><li>Elle élimine systématiquement l'allèle ancestral</li><li>Elle ne concerne que les caractères quantitatifs</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">B.</span> Le taux de mutation par locus et par génération est en général très faible ; son effet est majeur à l'échelle évolutive longue, pas d'une génération à l'autre.</p></details>
+  </div>
+
+  <div class="qcm">
+    <div class="q">20. Une population montre Aa observé &gt; 2pq attendu, sans changement de p ni q. Quel régime de reproduction est le plus probable ?</div>
+    <ol><li>Autogamie</li><li>Endogamie</li><li>Hétérogamie (régime ouvert, individus non apparentés)</li><li>Sélection directionnelle</li></ol>
+    <details><summary>Réponse</summary><p><span class="correct">C.</span> Un excès d'hétérozygotes par rapport à 2pq signale un brassage supérieur à la panmixie théorique, typique d'un régime ouvert.</p></details>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="ouvertes"><span class="chapnum">4</span>Questions de réflexion / problématiques</h2>
+
+  <div class="open">
+    <div class="q">1. Une population respecte parfaitement les proportions p², 2pq, q² à la génération n. Peut-on en conclure avec certitude qu'aucune force évolutive n'agit sur elle ?</div>
+    <details><summary>Voir la réponse attendue</summary>
+    <p>Non, pas nécessairement. Le respect de p²/2pq/q² à un instant donné ne prouve pas l'absence de force évolutive : une seule génération de panmixie suffit à réarranger les génotypes en p²/2pq/q², même si p et q eux-mêmes sont en train de dériver ou d'être sélectionnés d'une génération à l'autre. Pour conclure à un véritable équilibre stable, il faut observer la <em>stabilité de p et q eux-mêmes</em> sur plusieurs générations, pas seulement la structure génotypique instantanée.</p>
+    </details>
+  </div>
+
+  <div class="open">
+    <div class="q">2. Pourquoi un test du χ² non significatif ne prouve-t-il pas définitivement qu'une population est en équilibre H-W ?</div>
+    <details><summary>Voir la réponse attendue</summary>
+    <p>Un χ² non significatif signifie seulement que l'écart observé est compatible avec le hasard d'échantillonnage — cela ne prouve pas l'absence totale de force évolutive, seulement qu'elle n'est pas assez forte (ou l'échantillon assez grand) pour être statistiquement détectée. Une force faible ou un petit échantillon peuvent masquer un déséquilibre réel.</p>
+    </details>
+  </div>
+
+  <div class="open">
+    <div class="q">3. Expliquez pourquoi la consanguinité, contrairement à la sélection ou à la migration, ne change pas les fréquences alléliques de la population.</div>
+    <details><summary>Voir la réponse attendue</summary>
+    <p>La consanguinité ne fait que modifier la façon dont les allèles déjà présents dans le pool génique se combinent entre eux (davantage de combinaisons homozygotes que prévu par le hasard panmictique). Aucun allèle n'est ni créé, ni détruit, ni apporté de l'extérieur : le total des copies de A et de a dans la population reste identique — seule leur répartition entre génotypes change.</p>
+    </details>
+  </div>
+
+  <div class="open">
+    <div class="q">4. Un généticien affirme : « Plus une population est petite, plus elle risque de perdre de la diversité génétique, même sans aucune sélection. » Justifiez cette affirmation avec le mécanisme approprié.</div>
+    <details><summary>Voir la réponse attendue</summary>
+    <p>C'est la dérive génétique. Dans une petite population, la génération suivante est fondée sur un échantillon réduit de gamètes tirés au hasard, qui s'écarte statistiquement davantage des vraies fréquences p/q parentales qu'un grand échantillon. Ces fluctuations aléatoires peuvent, au fil des générations, conduire à la perte complète d'un allèle (p→0) ou à sa fixation (p→1), indépendamment de tout avantage sélectif.</p>
+    </details>
+  </div>
+
+  <div class="open">
+    <div class="q">5. Pourquoi calcule-t-on toujours q (l'allèle récessif) en premier dans le cas d'un caractère à dominance complète, et jamais p directement ?</div>
+    <details><summary>Voir la réponse attendue</summary>
+    <p>Parce que le phénotype dominant regroupe deux génotypes indiscernables (AA et Aa) — on ne peut pas en tirer directement une fréquence allélique. Le phénotype récessif, lui, correspond à un seul génotype pur (aa = q²) : c'est la seule fréquence phénotypique qui soit directement une fréquence génotypique exploitable, donc le seul point d'entrée possible dans le calcul.</p>
+    </details>
+  </div>
+
+  <div class="open">
+    <div class="q">6. Deux populations isolées d'une même espèce montrent des fréquences alléliques très différentes pour un gène neutre (sans effet sélectif). Quelles causes évolutives peuvent l'expliquer, en excluant la sélection ?</div>
+    <details><summary>Voir la réponse attendue</summary>
+    <ul>
+    <li>La dérive génétique, en particulier si l'une des deux populations est de petite taille (accumulation de divergence aléatoire).</li>
+    <li>Un effet fondateur si l'une des populations est issue d'un petit groupe ayant colonisé un nouveau territoire.</li>
+    <li>L'absence (ou la faiblesse) du flux génétique entre les deux populations, qui aurait sinon tendance à homogénéiser leurs fréquences.</li>
+    <li>Des mutations différentes accumulées indépendamment au fil du temps (effet mineur à court terme, mais cumulatif sur le temps long).</li>
+    </ul>
+    </details>
+  </div>
+
+  <div class="open">
+    <div class="q">7. Un couple de cousins germains a un enfant présentant une maladie récessive rare, alors qu'aucun cas n'est connu dans la famille élargie. Expliquez, en termes de génétique des populations, pourquoi la consanguinité augmente le risque même si les deux parents semblent en bonne santé.</div>
+    <details><summary>Voir la réponse attendue</summary>
+    <p>Les deux parents peuvent être des porteurs sains hétérozygotes (Aa), invisibles phénotypiquement, ayant chacun hérité du même allèle récessif rare porté par un ancêtre commun. La consanguinité augmente la probabilité que les deux allèles transmis à l'enfant à ce locus soient identiques par descendance (mesurée par le coefficient F), donc la probabilité que l'enfant soit homozygote aa — bien plus élevée que dans une union non apparentée, où deux porteurs indépendants du même allèle rare se rencontrent beaucoup moins souvent par hasard.</p>
+    </details>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="exercices"><span class="chapnum">5</span>Exercices type examen — entièrement résolus</h2>
+
+  <div class="exo">
+    <h4>Exercice 1 — Équilibre H-W et test du χ²</h4>
+    <p class="enonce">Dans une population de 500 individus diploïdes pour un locus à 2 allèles A et a, on observe : AA = 180, Aa = 240, aa = 80.<br>
+    a) Calculer p et q. b) Calculer les effectifs théoriques attendus sous H-W. c) La population est-elle à l'équilibre ?</p>
+    <details><summary>Voir le corrigé complet</summary>
+      <div class="step"><b>a)</b> p = (2×180 + 240)/1000 = 600/1000 = 0,6 ; q = (2×80+240)/1000 = 400/1000 = 0,4</div>
+      <div class="step"><b>b)</b> Théorique : AA = p²×500 = 0,36×500 = 180 ; Aa = 2pq×500 = 0,48×500 = 240 ; aa = q²×500 = 0,16×500 = 80</div>
+      <div class="step"><b>c)</b> Observé = théorique exactement → χ² = 0 → population <strong>à l'équilibre H-W</strong> (écart nul, donc non significatif).</div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h4>Exercice 2 — Sélection naturelle</h4>
+    <p class="enonce">Avec les fréquences de l'exercice 1 (p²=0,36 ; 2pq=0,48 ; q²=0,16), on donne les valeurs sélectives : w(AA)=1 ; w(Aa)=0,8 ; w(aa)=0,6.<br>
+    Calculer W̄, les nouvelles fréquences génotypiques, et la nouvelle fréquence allélique p'.</p>
+    <details><summary>Voir le corrigé complet</summary>
+      <div class="step"><b>Étape 1 — W̄ :</b> W̄ = (0,36×1) + (0,48×0,8) + (0,16×0,6) = 0,36 + 0,384 + 0,096 = <strong>0,84</strong></div>
+      <div class="step"><b>Étape 2 — Fréquences après sélection :</b> AA' = 0,36/0,84 ≈ 0,4286 ; Aa' = 0,384/0,84 ≈ 0,4571 ; aa' = 0,096/0,84 ≈ 0,1143 (somme = 1 ✓)</div>
+      <div class="step"><b>Étape 3 — p' :</b> p' = 0,4286 + ½×0,4571 = 0,4286 + 0,2286 = <strong>≈ 0,657</strong></div>
+      <div class="step"><b>Interprétation :</b> p passe de 0,6 à 0,657 : l'allèle A, porté par le génotype le plus avantagé, voit logiquement sa fréquence augmenter.</div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h4>Exercice 3 — Allèle récessif rare</h4>
+    <p class="enonce">Une maladie autosomique récessive touche 1 nouveau-né sur 20 000. a) Calculer q et p. b) Calculer la fréquence des porteurs sains hétérozygotes. c) Combien de fois y a-t-il plus de porteurs sains que de malades ?</p>
+    <details><summary>Voir le corrigé complet</summary>
+      <div class="step"><b>a)</b> q² = 1/20 000 = 0,00005 → q = √0,00005 ≈ 0,00707 ≈ 1/141 ; p = 1 − q ≈ 0,993</div>
+      <div class="step"><b>b)</b> 2pq ≈ 2 × 0,993 × 0,00707 ≈ 0,01404 ≈ 1/71</div>
+      <div class="step"><b>c)</b> Rapport ≈ (1/71) / (1/20 000) ≈ 282 fois plus de porteurs sains que de malades.</div>
+      <div class="step"><b>À retenir :</b> plus une maladie récessive est rare, plus l'écart entre porteurs sains et malades est spectaculaire — un réflexe d'interprétation classique en génétique médicale.</div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h4>Exercice 4 — Consanguinité, méthode des chemins</h4>
+    <p class="enonce">Un individu I a pour parents B et C, tous deux enfants d'un même individu A (frère et sœur), et A n'est pas consanguin. Calculer F_I en détaillant chaque étape du raisonnement.</p>
+    <details><summary>Voir le corrigé complet</summary>
+      <div class="step"><b>1.</b> Un seul ancêtre commun : A. La boucle est I–B–A–C–I.</div>
+      <div class="step"><b>2.</b> n = nombre de personnes dans la boucle sans compter I = B, A, C → n = 3.</div>
+      <div class="step"><b>3.</b> F_A = 0 (A non consanguin).</div>
+      <div class="step"><b>4.</b> F_I = (½)ⁿ⁺¹ × (1+F_A) = (½)⁴ × (1+0) = 1/16 × 1 = <strong>1/16</strong></div>
+      <div class="step"><b>Vérification de cohérence :</b> B et C sont frère et sœur (demi-frère/demi-sœur par A) — cela correspond bien à la valeur classique attendue pour ce type de relation.</div>
+    </details>
+  </div>
+
+  <div class="exo">
+    <h4>Exercice 5 — Gène lié à l'X</h4>
+    <p class="enonce">Dans une population XX/XY, un gène récessif lié à l'X touche 1 mâle sur 400. Calculer q, p, et la fréquence des femelles porteuses saines hétérozygotes.</p>
+    <details><summary>Voir le corrigé complet</summary>
+      <div class="step"><b>1.</b> Chez le mâle (un seul X), fréquence phénotypique = fréquence allélique directement : q = 1/400 = 0,0025.</div>
+      <div class="step"><b>2.</b> p = 1 − q = 0,9975.</div>
+      <div class="step"><b>3.</b> Chez la femelle, porteuses saines hétérozygotes = 2pq = 2×0,9975×0,0025 ≈ 0,00499 ≈ 1/200.</div>
+      <div class="step"><b>Point clé :</b> ne jamais élever au carré pour les mâles — ils n'ont qu'une seule copie de l'allèle.</div>
+    </details>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="derniere"><span class="chapnum">6</span>Dernière vérification avant d'entrer en salle</h2>
+  <p>Fermez cette fiche et répondez mentalement, en une phrase, à chacune :</p>
+  <ul>
+    <li>Pourquoi 2pq et pas pq pour les hétérozygotes ?</li>
+    <li>Pourquoi part-on toujours du phénotype récessif dans un cas de dominance ?</li>
+    <li>Pourquoi divise-t-on par W̄ en sélection ?</li>
+    <li>Pourquoi la dérive est-elle plus forte si N est petit ?</li>
+    <li>Quelle est la seule force qui ne change pas p et q ?</li>
+    <li>Comment compte-t-on n dans la formule de consanguinité ?</li>
+    <li>Pourquoi ne met-on jamais au carré la fréquence phénotypique d'un mâle XY pour un gène lié à l'X ?</li>
+  </ul>
+  <p>Si chacune de ces réponses vous vient naturellement sans revoir la fiche, vous êtes prêt(e).</p>
+
+  <div class="footer-note">Bonne chance pour l'examen — vous avez le raisonnement, pas seulement les formules.</div>
+
+</div>
+<a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body>
+</html>

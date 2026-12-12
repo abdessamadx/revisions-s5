@@ -1,0 +1,1155 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>TP TAM : ELISA et TPHA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : identité « Labo TAM S5 » (bleu TMB, ambre stop H2SO4, rouge hématie). Une vue par module (routage #hash), nav collante, colonne 1000px. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --sunk:#E9EDF3; --ink:#18202E; --muted:#576173; --line:#D7DDE6;
+  --acc:#1F5AA6; --acc-soft:#E1EAF7; --stop:#B57A06; --stop-soft:#FAF0D9; --hem:#B32638; --hem-soft:#F9E2E5;
+  --good:#24774A; --good-soft:#DFF1E6; --bad:#B23A26; --bad-soft:#F8E2DD; --well:#F7F8FA; --cell:#C2344A; --cell2:#E58C98;
+  --on-acc:#FFFFFF;
+  --f-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-body:"Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151C; --surface:#1A2029; --sunk:#151A22; --ink:#E6EAF1; --muted:#9AA4B5; --line:#2B3340;
+  --acc:#7FA9EC; --acc-soft:#1B2A44; --stop:#E8B54C; --stop-soft:#352812; --hem:#F07383; --hem-soft:#3C1D24;
+  --good:#60C48C; --good-soft:#163224; --bad:#F0806A; --bad-soft:#3A1F19; --well:#232A35; --cell:#E0566B; --cell2:#A8505E;
+  --on-acc:#0F1622; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151C; --surface:#1A2029; --sunk:#151A22; --ink:#E6EAF1; --muted:#9AA4B5; --line:#2B3340;
+  --acc:#7FA9EC; --acc-soft:#1B2A44; --stop:#E8B54C; --stop-soft:#352812; --hem:#F07383; --hem-soft:#3C1D24;
+  --good:#60C48C; --good-soft:#163224; --bad:#F0806A; --bad-soft:#3A1F19; --well:#232A35; --cell:#E0566B; --cell2:#A8505E;
+  --on-acc:#0F1622; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(1.5rem,4vw,2.15rem);font-weight:600}
+h2{font-size:clamp(1.35rem,3vw,1.7rem);font-weight:600;margin-bottom:6px}
+h3{font-size:1.14rem;font-weight:600;color:var(--acc);margin:22px 0 8px}
+h4{font-size:1.02rem;font-weight:600;margin:12px 0 6px}
+p{margin:0 0 .6em}
+ul,ol{padding-left:1.25em;margin:0 0 .7em}
+li{margin-bottom:3px}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+sub,sup{line-height:0}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:16px 12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.top small{color:var(--muted);display:block;margin-top:3px}
+.prog-mini{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.82rem;color:var(--muted);min-width:180px}
+.prog-mini .bar{flex:1;min-width:90px}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);padding:11px 9px 9px;border-bottom:3px solid transparent;font-weight:700;font-size:.86rem;white-space:nowrap}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current="page"]{color:var(--acc);border-bottom-color:var(--stop)}
+nav.tabs a .n{font-family:var(--f-mono);color:var(--stop);margin-right:4px;font-weight:500}
+main{padding-block:22px 80px}
+section.view{display:none}
+section.view.on{display:block}
+.lead{font-size:1.04rem;color:var(--muted);max-width:68ch}
+.eyebrow{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.tbl{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.91rem;margin:.4em 0 .8em;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--sunk);font-weight:700}
+.formula{font-family:var(--f-mono);background:var(--sunk);padding:10px 14px;border-radius:8px;margin:.4em 0 .7em;overflow-x:auto;white-space:nowrap}
+.callout{font-size:.95rem;padding:9px 12px;margin:.7em 0;border-radius:0 8px 8px 0;border-left:3px solid}
+.why{border-color:var(--stop);background:var(--stop-soft)} .why b:first-child{color:var(--stop)}
+.trap{border-color:var(--bad);background:var(--bad-soft)} .trap b:first-child{color:var(--bad)}
+.keep{border-color:var(--good);background:var(--good-soft)} .keep b:first-child{color:var(--good)}
+.info{border-color:var(--acc);background:var(--acc-soft)} .info b:first-child{color:var(--acc)}
+.src{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 7px;border-radius:999px;vertical-align:2px;margin-left:4px;white-space:nowrap}
+.src.doc{background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
+.src.comp{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.src.prof{background:var(--stop-soft);color:var(--stop);border:1px solid var(--stop)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:6px}
+details .ans{border-top:1px dashed var(--line);padding-top:8px}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:700;min-width:0}
+input[type=number],input[type=text],select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;max-width:100%}
+input[type=number],input.num{font-family:var(--f-mono)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.out{background:var(--acc-soft);border-radius:8px;padding:11px 13px;font-size:.95rem}
+.out .big{font-family:var(--f-mono);font-size:1.1rem;font-weight:500}
+.warn{background:var(--stop-soft);border-radius:8px;padding:8px 12px;font-size:.9rem;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink);text-decoration:none}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.claude{border-color:var(--stop);color:var(--stop);background:var(--stop-soft)}
+.btn.sm{padding:5px 10px;font-size:.84rem}
+.btn:disabled{opacity:.5;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.svgbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px;overflow-x:auto;margin:.5em 0 .8em}
+.svgbox svg{display:block;width:100%;height:auto}
+.svgbox svg.wide{min-width:560px}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+.lbl{font-size:11px;fill:var(--muted)}
+.plate{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.plate figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.72rem;color:var(--muted);font-family:var(--f-mono);text-align:center}
+.plate svg{width:56px;height:56px}
+.plate .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.legend figure{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;font-size:.82rem}
+.legend svg{width:68px;height:68px}
+.legend b{font-family:var(--f-mono)}
+.fb{border-radius:8px;padding:10px 13px;margin-top:10px}
+.fb.ok{background:var(--good-soft)} .fb.ko{background:var(--bad-soft)} .fb.mid{background:var(--stop-soft)}
+.fb ol,.fb ul{margin:.3em 0 0}
+.check{display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:9px;align-items:flex-start;font-size:.95rem}
+.check input{margin-top:5px;accent-color:var(--good)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.tag.a{background:var(--acc-soft);color:var(--acc)} .tag.h{background:var(--hem-soft);color:var(--hem)} .tag.s{background:var(--stop-soft);color:var(--stop)} .tag.g{background:var(--good-soft);color:var(--good)} .tag.b{background:var(--bad-soft);color:var(--bad)}
+.steps{list-style:none;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:8px;margin:0 0 .8em}
+.steps > li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
+.steps > li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-family:var(--f-mono);font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.steps > li.hl{border-color:var(--stop);box-shadow:inset 3px 0 0 var(--stop)}
+.steps b.t{display:block}
+.qfour{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:6px;font-size:.92rem}
+@media (max-width:640px){.qfour{grid-template-columns:minmax(0,1fr)}}
+.qfour div{min-width:0}
+.qfour .k{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.qfour .risk .k{color:var(--bad)}
+.qfour .why2 .k{color:var(--stop)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mod{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-decoration:none;color:var(--ink)}
+.mod:hover{border-color:var(--acc)}
+.mod b{font-family:var(--f-display);font-size:1.05rem}
+.mod .n{font-family:var(--f-mono);color:var(--stop);font-size:.85rem}
+.method{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;font-size:.85rem}
+.method span{padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+.method i{color:var(--muted);font-style:normal}
+.dtab{width:100%}
+.dtab td,.dtab th{padding:5px 6px;vertical-align:middle}
+.dtab input{min-width:72px;padding:5px 7px}
+.dtab td.ok{background:var(--good-soft)} .dtab td.ko{background:var(--bad-soft)}
+.dtab .hint{display:block;font-size:.78rem;color:var(--muted);font-weight:400;margin-top:2px}
+.opts{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;background:var(--surface)}
+.opt input{margin-top:4px;accent-color:var(--acc);flex:none}
+.opt:hover{border-color:var(--muted)}
+.opt.ok{background:var(--good-soft);border-color:var(--good)}
+.opt.ko{background:var(--bad-soft);border-color:var(--bad)}
+.opt.miss{border-style:dashed;border-color:var(--good)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0;margin-bottom:12px}
+.card .qt{font-weight:700;margin-bottom:4px}
+.pool,.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:10px;border-radius:8px}
+.pool{background:var(--sunk)}
+.seq{border:2px dashed var(--line);flex-direction:column;flex-wrap:nowrap}
+.piece{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 11px;cursor:pointer;font-size:.92rem;text-align:left;color:var(--ink)}
+.seq .piece{display:flex;gap:10px;align-items:center}
+.seq .piece .i{font-family:var(--f-mono);color:var(--muted);min-width:1.6em}
+.piece.ok{background:var(--good-soft);border-color:var(--good)}
+.piece.ko{background:var(--bad-soft);border-color:var(--bad)}
+.timer{font-family:var(--f-mono);font-size:1.15rem;padding:6px 12px;border-radius:8px;background:var(--sunk)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.exnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 46px);z-index:5;background:var(--bg);padding-block:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:12px}
+#exBody .card{scroll-margin-top:120px}
+.score{font-family:var(--f-mono);font-size:2.2rem;line-height:1}
+.statrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 52px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:.92rem}
+.statrow .mono{text-align:right}
+.claude-out{white-space:pre-wrap}
+.needs-claude{display:none!important}
+body.has-claude .needs-claude{display:inline-flex!important}
+body.has-claude div.needs-claude{display:block!important}
+.fiche-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.fiche-grid .panel h4{margin-top:0}
+.fiche-grid ul{font-size:.92rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div>
+    <div class="eyebrow">Séance de TP · Techniques d'analyses médicales S5</div>
+    <h1>TP TAM : ELISA indirect et TPHA</h1>
+    <small>Comprendre → visualiser → appliquer → s'entraîner → corriger → mémoriser</small>
+  </div>
+  <div class="prog-mini" title="Progression globale"><span>Progression</span><div class="bar"><i id="gProg" style="width:0%"></i></div><span id="gProgT">0 %</span></div>
+</div></header>
+<nav class="tabs" aria-label="Modules"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap">
+
+<!-- ======================= 1. VUE D'ENSEMBLE ======================= -->
+<section class="view" id="v-accueil" data-view="accueil">
+  <h2>Vue d'ensemble</h2>
+  <p class="lead">Objectif : arriver à la séance en sachant ce que tu fais, pourquoi tu le fais, comment calculer, comment lire un TPHA et comment rédiger le compte rendu.</p>
+  <div class="method" style="margin:10px 0 16px"><span>Comprendre</span><i>→</i><span>Visualiser</span><i>→</i><span>Appliquer</span><i>→</i><span>S'entraîner</span><i>→</i><span>Corriger</span><i>→</i><span>Mémoriser</span></div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="eyebrow">Ce qui sera évalué (consignes de la séance)</div>
+      <ul>
+        <li><b>Interprétation d'un résultat de TPHA</b>.</li>
+        <li><b>Une manipulation portant sur une étape de l'ELISA indirect</b> (tapissage ou dilution en cascade, d'après ce que tu as indiqué).</li>
+        <li><b>Questions données sur place</b>, réponses sur une double feuille en fin de séance.</li>
+      </ul>
+      <div class="eyebrow" style="margin-top:10px">À préparer</div>
+      <div class="check" id="bag">
+        <label><input type="checkbox" id="c1"> Ma calculatrice (téléphone interdit : pas de secours)</label>
+        <label><input type="checkbox" id="c2"> Blouse, gants, cheveux attachés</label>
+        <label><input type="checkbox" id="c3"> Le document syphilis (un tirage par groupe, à transmettre)</label>
+        <label><input type="checkbox" id="c4"> Un examen blanc fait la veille (module 9)</label>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Ma progression</div>
+      <div id="modProg" style="margin-top:6px"></div>
+      <div class="row" style="margin-top:10px"><a class="btn sm" href="#entrainement">Retravailler mes points faibles</a><button class="btn sm" id="resetAll">Remettre à zéro</button></div>
+      <div id="resetConfirm"></div>
+    </div>
+  </div>
+
+  <h3>Analyse du document fourni</h3>
+  <div class="panel">
+    <p>Le document est un extrait de manuel de microbiologie (Tortora, chapitre 25, p. 902-905) sur la <b>syphilis</b>, scanné en 4 pages. Dans cette page, chaque information est marquée :</p>
+    <p><span class="src doc">Document</span> vient du document · <span class="src comp">Complément</span> connaissance classique ajoutée pour comprendre la technique · <span class="src prof">À vérifier</span> valeur qui dépend du protocole de ton enseignant.</p>
+    <div class="tbl"><table>
+      <tr><th>Ce que le document contient</th><th>Ce que le document ne contient pas</th></tr>
+      <tr><td>
+        <ul>
+          <li>Agent : <i>Treponema pallidum</i>, spirochète Gram négatif, ≈ 0,2 µm, non cultivable en routine, couche externe lipidique (« Téflon »).</li>
+          <li>Stades : incubation, primaire (chancre), secondaire, latence, tertiaire ; syphilis congénitale.</li>
+          <li>Transmission, épidémiologie, traitement (pénicilline G benzathine, doxycycline).</li>
+          <li>Diagnostic : microscopie à fond noir, immunofluorescence directe (DFA-TP), tests <b>non tréponémiques</b> (VDRL, RPR, cardiolipide, réagines), tests <b>tréponémiques</b> (FTA-ABS, méthodes immunoenzymatiques, tests d'agglutination de particules).</li>
+          <li>4 questions de révision (encadrés « Q »).</li>
+        </ul>
+      </td><td>
+        <ul>
+          <li>Le mot « <b>TPHA</b> » n'y figure pas : il est décrit seulement comme « tests d'agglutination de particules qui détectent les anticorps contre le tréponème ».</li>
+          <li><b>Aucun protocole ELISA</b> : ni tampon de tapissage, ni concentration d'antigène, ni volumes, ni temps, ni température.</li>
+          <li><b>Aucun protocole TPHA</b> : ni volumes, ni dilutions, ni temps de lecture, ni seuil de positivité.</li>
+          <li><b>Aucun calcul</b> de dilution.</li>
+        </ul>
+      </td></tr>
+    </table></div>
+    <div class="callout trap"><b>Conséquence :</b> tous les volumes, concentrations, temps et dilutions de cette page sont des <b>valeurs classiques de notice</b>, données pour apprendre la logique et les calculs. Le jour du TP, ce sont les valeurs de ton enseignant qui comptent. Note-les ci-dessous dès qu'il les donne : les calculateurs les reprendront.</div>
+    <div class="callout info"><b>Points du document à signaler :</b> (1) il qualifie <i>T. pallidum</i> de Gram négatif, alors qu'il se colore très mal au Gram ; c'est sa paroi qui est de type Gram négatif <span class="src comp">Complément</span>. (2) Le stade tertiaire apparaît « après plusieurs années, parfois 10 ans », et les gommes « après environ 15 ans » : les délais varient selon la lésion, il n'y a pas de contradiction réelle. (3) Les tests non tréponémiques n'utilisent pas le tréponème mais du cardiolipide de cœur de bœuf : ce ne sont pas des tests « contre la bactérie ».</div>
+  </div>
+
+  <h3>Mes valeurs de la séance <span class="src prof">À remplir en TP</span></h3>
+  <div class="panel">
+    <div class="fields" id="sessFields"></div>
+    <p class="small muted" id="sessSaved">Enregistrées dans ce navigateur uniquement.</p>
+  </div>
+
+  <h3>Les modules</h3>
+  <div class="mods" id="modCards"></div>
+</section>
+
+<!-- ======================= 2. SYPHILIS ======================= -->
+<section class="view" id="v-syphilis" data-view="syphilis">
+  <h2>La syphilis : ce qu'il faut pour comprendre les techniques <span class="src doc">Document</span></h2>
+  <div class="grid g2">
+    <div class="panel">
+      <h4 style="margin-top:0">L'agent</h4>
+      <p><i>Treponema pallidum</i> (tréponème pâle) : spirochète hélicoïdal, très fin (≈ <b>0,2 µm</b>), mobile en tire-bouchon. <b>Non cultivable</b> en routine (cultures cellulaires seulement, faible O₂) : on ne fait pas le diagnostic par culture. Pas de toxine : ses <b>lipoprotéines</b> déclenchent l'inflammation. Couche externe lipidique très peu immunogène : agent « <b>Téflon</b> ».</p>
+      <h4>Transmission</h4>
+      <p>Surtout <b>sexuelle</b> ; contact avec l'exsudat des lésions (soignants, dentistes) ; <b>transplacentaire</b> (syphilis congénitale). Bactérie fragile hors de l'hôte : pas de transmission par les objets.</p>
+      <h4>Traitement</h4>
+      <p><b>Pénicilline G benzathine</b> (forme retard, ≈ 2 semaines dans l'organisme) ; <b>doxycycline</b> en cas d'allergie.</p>
+    </div>
+    <div class="panel">
+      <h4 style="margin-top:0">Évolution</h4>
+      <div class="tbl"><table>
+        <tr><th>Stade</th><th>Signe</th><th>Contagieux</th></tr>
+        <tr><td>Incubation · 3 sem. (10-90 j)</td><td>Rien</td><td>—</td></tr>
+        <tr><td><b>Primaire</b></td><td><b>Chancre</b> induré, indolore, riche en tréponèmes</td><td><b>Oui</b></td></tr>
+        <tr><td><b>Secondaire</b></td><td>Éruption (paumes, plantes), muqueuses, alopécie ; lésions dues aux <b>complexes immuns</b></td><td><b>Oui</b></td></tr>
+        <tr><td>Latence</td><td>Aucun signe</td><td>Non après 2-4 ans, <b>sauf femme enceinte → fœtus</b></td></tr>
+        <tr><td><b>Tertiaire</b> (&gt; 25 % des non traités)</td><td>Gommes, atteinte cardiovasculaire, neurosyphilis</td><td>Très peu</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <h3>Réponse immunitaire et anticorps</h3>
+  <div class="panel">
+    <p><span class="src doc">Document</span> Les anticorps apparaissent <b>1 à 4 semaines</b> après l'infection : au début du stade primaire, la sérologie peut être négative. Au stade secondaire, le tréponème a envahi l'organisme et <b>les deux types de tests sont positifs</b>.</p>
+    <p><span class="src comp">Complément</span> Deux familles d'anticorps sont produites :</p>
+    <ul>
+      <li><b>Anticorps anti-tréponème</b> (dirigés contre les protéines de <i>T. pallidum</i>) : détectés par les tests tréponémiques (TPHA, FTA-ABS, ELISA). Ils persistent <b>toute la vie</b>, même après guérison.</li>
+      <li><b>Réagines</b> (dirigées contre des lipides tissulaires libérés par les lésions) : détectées par les tests non tréponémiques (VDRL, RPR). Leur titre suit l'activité de la maladie et <b>baisse après traitement</b>.</li>
+    </ul>
+    <p>Comme pour toute infection : IgM d'abord, puis IgG. L'ELISA indirect classique révèle les IgG avec un conjugué anti-IgG humaine ; un conjugué anti-IgM orienterait vers une infection récente.</p>
+  </div>
+
+  <h3>Le diagnostic et la place du TPHA</h3>
+  <div class="tbl"><table>
+    <tr><th>Méthode</th><th>Ce qu'elle met en évidence</th><th>Exemples</th><th>Utilité</th></tr>
+    <tr><td><b>Microscopie</b> <span class="src doc">Doc</span></td><td>La bactérie</td><td>Fond noir ; immunofluorescence directe (DFA-TP, Ac monoclonaux)</td><td>Stade primaire, lésions humides</td></tr>
+    <tr><td><b>Non tréponémiques</b> <span class="src doc">Doc</span></td><td><b>Réagines</b> ; antigène = <b>cardiolipide</b> (cœur de bœuf)</td><td><b>VDRL</b>, <b>RPR</b></td><td>Dépistage. 70-80 % des primaires, 99 % des secondaires. <span class="src comp">Complément</span> Suivi du traitement par le titre ; faux positifs possibles</td></tr>
+    <tr><td><b>Tréponémiques</b> <span class="src doc">Doc</span></td><td>Anticorps <b>contre le tréponème</b></td><td>FTA-ABS (IF indirecte), méthodes immunoenzymatiques (<b>ELISA</b>), agglutination de particules (<b>TPHA</b>)</td><td><b>Confirmation</b> du diagnostic ; criblage à haut débit (EIA)</td></tr>
+  </table></div>
+  <div class="callout why"><b>Le fil rouge du TP :</b> le TPHA et l'ELISA indirect sont deux tests <b>tréponémiques</b> et deux techniques de diagnostic <b>indirect</b> : on cherche les <b>anticorps du patient</b> avec un <b>antigène connu</b> de <i>T. pallidum</i>. Seul le moyen de voir la réaction change : agglutination d'hématies (TPHA) ou enzyme + substrat coloré (ELISA).</div>
+
+  <h3>Les 4 questions « Q » du document</h3>
+  <div id="docQ"></div>
+</section>
+
+<!-- ======================= 3. ELISA ======================= -->
+<section class="view" id="v-elisa" data-view="elisa">
+  <h2>Comprendre l'ELISA indirect</h2>
+  <p class="lead">Tout ce module est un <span class="src comp">Complément</span> : le document cite les « méthodes immunoenzymatiques » parmi les tests tréponémiques, sans décrire la technique.</p>
+  <div class="panel">
+    <p><b>ELISA</b> = <i>Enzyme-Linked ImmunoSorbent Assay</i>. <b>Indirect</b> : on détecte des <b>anticorps du patient</b> grâce à un <b>deuxième anticorps marqué</b> par une enzyme (anti-IgG humaine).</p>
+    <figure class="svgbox" style="margin:0"><svg viewBox="0 0 720 230" class="wide" role="img" aria-label="Étapes de l'ELISA indirect"><g id="elisaSvg"></g></svg><figcaption class="small muted">Entre chaque étape : un lavage, qui élimine tout ce qui n'est pas fixé.</figcaption></figure>
+  </div>
+
+  <h3>A. Le tapissage, question par question</h3>
+  <div id="tapQ"></div>
+
+  <h3>Tapissage, saturation, lavage, incubation : ne pas confondre</h3>
+  <div class="tbl"><table>
+    <tr><th>Étape</th><th>Ce qu'on dépose</th><th>But</th><th>Si on la rate</th></tr>
+    <tr><td><b>Tapissage</b></td><td>L'<b>antigène</b> en tampon de tapissage</td><td>Fixer le réactif connu au fond du puits</td><td>Pas ou peu d'antigène : faux négatifs, signal faible et irrégulier</td></tr>
+    <tr><td><b>Saturation</b></td><td>Une <b>protéine inerte</b> (BSA, lait écrémé)</td><td>Boucher les sites du plastique restés libres</td><td>Les Ac et le conjugué collent au plastique : bruit de fond, faux positifs</td></tr>
+    <tr><td><b>Lavage</b></td><td>Tampon de lavage (PBS-Tween)</td><td>Retirer tout ce qui n'est pas fixé spécifiquement</td><td>Restes non fixés : faux positifs ; lavages trop violents : décrochage, faux négatifs</td></tr>
+    <tr><td><b>Incubation</b></td><td>Rien : on <b>attend</b> à température donnée</td><td>Laisser le temps à la fixation ou à la réaction</td><td>Trop courte : signal faible ; puits qui sèchent : résultats faussés</td></tr>
+  </table></div>
+
+  <h3>Le déroulement complet, dans l'ordre</h3>
+  <p class="small muted">Pour chaque étape : quoi, comment, pourquoi, et le risque si c'est mal fait. Les valeurs chiffrées sont <span class="src prof">À vérifier</span>.</p>
+  <ol class="steps" id="elisaSteps"></ol>
+
+  <h3>Vérifie que tu as compris : remets les étapes dans l'ordre</h3>
+  <div class="card" id="orderElisa"></div>
+
+  <h3>Méthode Feynman</h3>
+  <div class="card" data-feynman="tapissage"></div>
+</section>
+
+<!-- ======================= 4. DILUTIONS ======================= -->
+<section class="view" id="v-dilutions" data-view="dilutions">
+  <h2>Laboratoire de dilution</h2>
+  <p class="lead">Les calculs sont de la connaissance générale <span class="src comp">Complément</span> : ils ne dépendent pas du document, seulement des volumes donnés en TP.</p>
+
+  <h3>Comprendre : les 4 formules</h3>
+  <div class="grid g2">
+    <div class="panel"><div class="eyebrow">Facteur de dilution</div><div class="formula">FD = V<sub>final</sub> / V<sub>prélevé</sub></div><p class="small"><b>Exemple :</b> 10 µL de sérum + 190 µL de diluant. V<sub>final</sub> = 200 µL, FD = 200 / 10 = <b>20</b>. On écrit « dilution au 1/20 ».</p></div>
+    <div class="panel"><div class="eyebrow">Concentration finale</div><div class="formula">C<sub>finale</sub> = C<sub>initiale</sub> / FD</div><p class="small"><b>Exemple :</b> 500 µg/mL dilué au 1/20 : 500 / 20 = <b>25 µg/mL</b>.</p></div>
+    <div class="panel"><div class="eyebrow">Conservation de la matière</div><div class="formula">C₁ × V₁ = C₂ × V₂</div><p class="small"><b>Exemple :</b> obtenir 10 mL à 5 µg/mL depuis 1 mg/mL = 1000 µg/mL. V₁ = 5 × 10 / 1000 = 0,05 mL = <b>50 µL</b> de stock + <b>9,95 mL</b> de diluant.</p></div>
+    <div class="panel"><div class="eyebrow">Dilutions successives</div><div class="formula">FD<sub>total</sub> = FD₁ × FD₂ × … ; cascade : FD<sub>n</sub> = FD₀ × rⁿ</div><p class="small"><b>Exemple :</b> sérum au 1/20, puis 3 transferts de raison 2 : 20 × 2³ = <b>160</b>, soit 1/160.</p></div>
+  </div>
+
+  <h3>Dilution simple ou dilution en cascade ?</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>Dilution simple</th><th>Dilution en cascade (sérielle)</th></tr>
+    <tr><td>Principe</td><td>Une seule étape : solution mère + diluant</td><td>Chaque dilution est faite <b>à partir de la précédente</b>, avec le même facteur (la <b>raison</b>)</td></tr>
+    <tr><td>Résultat</td><td>Une seule concentration</td><td>Une gamme : 1/2, 1/4, 1/8, 1/16…</td></tr>
+    <tr><td>Avantages</td><td>Une erreur ne touche qu'un tube</td><td>Large gamme, peu de réactif, gestes répétitifs ; indispensable pour un <b>titre</b></td></tr>
+    <tr><td>Limite</td><td>Pour 1/1000, il faudrait 1 µL dans 999 µL : imprécis</td><td>Une erreur se <b>propage</b> à tous les puits suivants</td></tr>
+  </table></div>
+
+  <h3>Préparer 1/2, 1/4, 1/8, 1/16 (raison 2, 100 µL par puits)</h3>
+  <div class="tbl"><table>
+    <tr><th>Puits</th><th>Diluant déposé</th><th>Volume prélevé</th><th>Provenance</th><th>FD cumulé</th><th>Si C₀ = 64 µg/mL</th></tr>
+    <tr><td>1</td><td>100 µL</td><td>100 µL</td><td>solution mère</td><td>2 → 1/2</td><td>32 µg/mL</td></tr>
+    <tr><td>2</td><td>100 µL</td><td>100 µL</td><td>puits 1 (après mélange)</td><td>4 → 1/4</td><td>16 µg/mL</td></tr>
+    <tr><td>3</td><td>100 µL</td><td>100 µL</td><td>puits 2</td><td>8 → 1/8</td><td>8 µg/mL</td></tr>
+    <tr><td>4</td><td>100 µL</td><td>100 µL</td><td>puits 3 ; puis on jette 100 µL</td><td>16 → 1/16</td><td>4 µg/mL</td></tr>
+  </table></div>
+  <figure class="svgbox"><svg viewBox="0 0 720 200" class="wide" role="img" aria-label="Schéma d'une dilution en cascade de raison 2"><g id="cascSvg"></g></svg></figure>
+  <div class="callout keep"><b>Règle des volumes :</b> raison r = 1 volume prélevé + (r − 1) volumes de diluant. Raison 2 : 50 + 50. Raison 4 : 25 + 75. Raison 10 : 100 + 900.</div>
+
+  <h3>Éviter les erreurs de pipetage</h3>
+  <div class="grid g2">
+    <div class="panel"><ul>
+      <li><b>Mélanger</b> 3 à 5 fois par aspiration-refoulement avant chaque transfert : sinon le puits suivant reçoit un liquide non homogène.</li>
+      <li><b>1er cran</b> pour aspirer, <b>2e cran</b> pour vider complètement.</li>
+      <li>Pipette <b>verticale</b>, pointe plongée de 2-3 mm seulement.</li>
+      <li><b>Pas de bulles</b> : elles faussent le volume.</li>
+    </ul></div>
+    <div class="panel"><ul>
+      <li>Transférer toujours dans le sens <b>du plus concentré au plus dilué</b>.</li>
+      <li>Changer de pointe si le protocole le demande (sinon, la même pointe dans le même sens).</li>
+      <li>Ne pas oublier de <b>jeter</b> le volume en trop du dernier puits : tous les puits doivent avoir le même volume.</li>
+      <li>Faire le <b>plan de plaque</b> sur papier avant de pipeter.</li>
+    </ul></div>
+  </div>
+
+  <h3>Simulation : prépare la série</h3>
+  <div class="card" id="dilLab"></div>
+
+  <h3>Calculatrices</h3>
+  <div class="grid g2">
+    <div class="panel"><h4 style="margin-top:0">C₁V₁ = C₂V₂ (dilution simple)</h4><div id="calcSimple"></div></div>
+    <div class="panel"><h4 style="margin-top:0">Tapissage : volume d'antigène pour N puits</h4><div id="calcCoat"></div></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h4 style="margin-top:0">Cascade : dilutions et concentrations de chaque puits</h4><div id="calcCasc"></div></div>
+
+  <h3>Méthode Feynman</h3>
+  <div class="card" data-feynman="cascade"></div>
+</section>
+
+<!-- ======================= 5. TPHA ======================= -->
+<section class="view" id="v-tpha" data-view="tpha">
+  <h2>Laboratoire TPHA</h2>
+  <p class="lead"><b>TPHA</b> = <i>Treponema pallidum Haemagglutination Assay</i>. Le document le décrit comme un « test d'agglutination de particules qui détecte les anticorps contre le tréponème » <span class="src doc">Document</span>. Le principe et la lecture ci-dessous sont <span class="src comp">Complément</span>.</p>
+
+  <div class="grid g2">
+    <div class="panel">
+      <h4 style="margin-top:0">Principe : hémagglutination passive</h4>
+      <p>Les hématies ne portent pas l'antigène du tréponème naturellement. On a <b>fixé</b> dessus des antigènes de <i>T. pallidum</i> : ce sont les <b>hématies sensibilisées</b> (hématies « test »). Elles servent de <b>support visible</b> à la réaction Ag-Ac. C'est pourquoi on dit « passive » (ou « indirecte ») : l'hématie subit l'agglutination, elle n'en est pas la cible naturelle.</p>
+      <p>Si le sérum contient des <b>anticorps anti-<i>T. pallidum</i></b>, chaque anticorps (au moins bivalent) relie deux hématies : il se forme un <b>réseau</b>, trop étendu pour rouler au fond du puits, qui se dépose en <b>tapis</b>.</p>
+    </div>
+    <div class="panel">
+      <h4 style="margin-top:0">Objectif dans le diagnostic</h4>
+      <ul>
+        <li>Test <b>tréponémique</b> : il confirme que les anticorps sont dirigés contre <i>T. pallidum</i>.</li>
+        <li>Rendu <b>qualitatif</b> (positif / négatif) puis, si positif, <b>quantitatif</b> (titre).</li>
+        <li>Il reste positif à vie : il <b>ne sert pas au suivi</b> du traitement (c'est le rôle du VDRL ou du RPR).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Visualiser : coupe d'un puits à fond en U</h3>
+  <figure class="svgbox"><svg viewBox="0 0 720 230" class="wide" role="img" aria-label="Puits positif et négatif en coupe"><g id="tphaCut"></g></svg></figure>
+
+  <h3>Les réactifs et les témoins</h3>
+  <div class="tbl"><table>
+    <tr><th>Élément</th><th>Ce que c'est</th><th>Rôle</th><th>Résultat attendu</th></tr>
+    <tr><td><b>Hématies test</b> (sensibilisées)</td><td>Hématies portant des Ag de <i>T. pallidum</i></td><td>Révéler les Ac anti-tréponème</td><td>Tapis si Ac présents</td></tr>
+    <tr><td><b>Hématies témoins</b> (non sensibilisées)</td><td>Les mêmes hématies, <b>sans antigène</b></td><td>Détecter une agglutination <b>non spécifique</b> (Ac contre les hématies elles-mêmes)</td><td><b>Toujours un bouton</b></td></tr>
+    <tr><td><b>Diluant</b></td><td>Tampon avec extraits absorbants</td><td>Diluer le sérum et absorber les Ac non spécifiques</td><td>—</td></tr>
+    <tr><td><b>Témoin positif</b> du kit</td><td>Sérum contenant des Ac anti-tréponème</td><td>Prouver que les réactifs fonctionnent</td><td>Tapis</td></tr>
+    <tr><td><b>Témoin négatif</b> du kit</td><td>Sérum sans Ac anti-tréponème</td><td>Prouver l'absence d'agglutination parasite</td><td>Bouton</td></tr>
+  </table></div>
+  <p class="small muted">Volumes et dilutions typiques d'une notice <span class="src prof">À vérifier</span> : sérum prédilué au 1/20 (10 µL + 190 µL de diluant), puis 25 µL de sérum dilué + 75 µL d'hématies, soit une dilution finale de 1/80 ; lecture après 45 min à 1 h, sans vibrations. Seuil habituel : positif à partir de 1/80.</p>
+
+  <h3>Lire un puits : de 4+ à négatif</h3>
+  <div class="panel"><div class="legend" id="legend"></div></div>
+
+  <h3>La méthode de lecture, dans l'ordre</h3>
+  <ol class="steps">
+    <li><div><b class="t">1. Témoins du kit</b>Positif → tapis, négatif → bouton. Sinon : <b>série invalide</b>, on ne rend rien, on refait.</div></li>
+    <li><div><b class="t">2. Hématies témoins du patient</b>Elles doivent donner un <b>bouton</b>. Si elles agglutinent : réaction <b>non spécifique</b>, résultat <b>ininterprétable</b> → absorber le sérum sur des hématies non sensibilisées et refaire le test.</div></li>
+    <li><div><b class="t">3. Hématies test au seuil</b>Tapis (≥ 1+) = positif ; bouton = négatif ; ± = <b>douteux</b> : ne pas conclure, contrôler (autre test tréponémique, nouveau prélèvement 2-3 semaines plus tard).</div></li>
+    <li><div><b class="t">4. Titre (si positif)</b>Inverse de la <b>plus forte dilution</b> donnant encore un tapis net (≥ 1+). Un ± en fin de série ne compte pas. Si tous les puits sont positifs, le titre est « ≥ » la dernière dilution : il faut prolonger la gamme.</div></li>
+  </ol>
+
+  <h3>TPHA, VDRL, RPR : ne pas confondre</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>TPHA</th><th>VDRL</th><th>RPR</th></tr>
+    <tr><td>Famille</td><td><b>Tréponémique</b></td><td>Non tréponémique</td><td>Non tréponémique</td></tr>
+    <tr><td>Antigène</td><td>Ag de <i>T. pallidum</i> fixés sur hématies</td><td>Cardiolipide (+ lécithine, cholestérol)</td><td>Cardiolipide fixé sur particules de charbon</td></tr>
+    <tr><td>Anticorps détectés</td><td>Anti-tréponème</td><td>Réagines</td><td>Réagines</td></tr>
+    <tr><td>Lecture</td><td>Tapis / bouton en microplaque</td><td>Floculation au microscope</td><td>Floculation à l'œil nu (carte)</td></tr>
+    <tr><td>Après guérison</td><td>Reste <b>positif à vie</b></td><td>Baisse puis se négative</td><td>Baisse puis se négative</td></tr>
+    <tr><td>Usage</td><td><b>Confirmation</b></td><td>Dépistage, <b>suivi</b></td><td>Dépistage rapide, suivi</td></tr>
+  </table></div>
+  <p class="small muted"><span class="src doc">Document</span> VDRL et RPR sont cités comme tests non tréponémiques, le RPR étant « similaire mais plus simple et plus rapide ». Les détails de lecture sont <span class="src comp">Complément</span>.</p>
+
+  <h3>Interpréter TPHA + VDRL ensemble <span class="src comp">Complément</span></h3>
+  <div class="tbl"><table>
+    <tr><th>TPHA</th><th>VDRL</th><th>Interprétation</th></tr>
+    <tr><td>−</td><td>−</td><td>Pas de syphilis, ou contamination très récente (refaire dans 2-3 semaines si exposition ou chancre)</td></tr>
+    <tr><td>+</td><td>+</td><td>Syphilis active (non traitée ou récemment traitée)</td></tr>
+    <tr><td>+</td><td>−</td><td>Syphilis ancienne traitée (cicatrice sérologique) ; plus rarement très précoce ; ou tréponématose non vénérienne (pian, que le document décrit)</td></tr>
+    <tr><td>−</td><td>+</td><td>Faux positif biologique du VDRL (grossesse, lupus, autres infections) ou syphilis tout au début : contrôler</td></tr>
+  </table></div>
+
+  <h3>Module d'entraînement à la lecture</h3>
+  <p class="small muted">Réponds d'abord, la correction s'affiche ensuite.</p>
+  <div class="row" id="tphaCaseBtns" style="margin-bottom:10px"></div>
+  <div class="card" id="tphaCase"></div>
+
+  <h3>Méthode Feynman</h3>
+  <div class="card" data-feynman="tpha"></div>
+</section>
+
+<!-- ======================= 6. COMPTE RENDU ======================= -->
+<section class="view" id="v-cr" data-view="cr">
+  <h2>Compte rendu : répondre comme un excellent étudiant</h2>
+  <div class="grid g2">
+    <div class="panel">
+      <h4 style="margin-top:0">La structure d'une bonne réponse</h4>
+      <ol>
+        <li><b>Affirmer</b> : la réponse en une phrase, avec le mot technique.</li>
+        <li><b>Justifier</b> : le mécanisme (« car… »).</li>
+        <li><b>Conséquence</b> : ce que ça change au labo ou au résultat.</li>
+      </ol>
+      <p class="small"><b>Exemple :</b> « On sature les puits avec de la BSA (affirmer) <b>car</b> il reste des sites libres sur le polystyrène après le tapissage (justifier) ; <b>sinon</b> les anticorps et le conjugué s'y fixeraient et donneraient un bruit de fond, voire des faux positifs (conséquence). »</p>
+    </div>
+    <div class="panel">
+      <h4 style="margin-top:0">Ce qui fait perdre des points</h4>
+      <ul>
+        <li>Un calcul sans formule ni unité.</li>
+        <li>Une interprétation sans avoir validé les témoins.</li>
+        <li>« Le patient a la syphilis » sur un TPHA seul : écrire « présence d'anticorps anti-<i>T. pallidum</i>, à confronter au VDRL et à la clinique ».</li>
+        <li>Confondre antigène et anticorps, tapissage et saturation, TPHA et VDRL.</li>
+        <li>Un schéma de plaque sans légende.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Les 9 types de questions</h3>
+  <p class="small muted">Pour chacun : réponse courte pour la copie, explication, mots-clés, erreurs fréquentes.</p>
+  <div id="crTypes"></div>
+
+  <h3>Sujets blancs (notés sur 20)</h3>
+  <p class="small muted">Rédige, puis demande la correction. La correction par Claude suit le barème ; si elle n'est pas disponible, une correction automatique par mots-clés s'affiche avec la réponse modèle.</p>
+  <div class="row" id="sujetBtns" style="margin-bottom:10px"></div>
+  <div id="sujet"></div>
+</section>
+
+<!-- ======================= 7. PARTICIPER ======================= -->
+<section class="view" id="v-participer" data-view="participer">
+  <h2>Participer pendant la séance</h2>
+  <p class="lead">Des questions à poser ou à utiliser pour intervenir, avec la réponse scientifique, pour participer en comprenant.</p>
+  <div id="oralList"></div>
+  <h3>Gestes qui montrent que tu maîtrises</h3>
+  <div class="grid g2">
+    <div class="panel"><ul>
+      <li>Lire le plan de plaque à voix haute avant de pipeter.</li>
+      <li>Homogénéiser doucement les hématies avant de les prélever : elles sédimentent dans le flacon.</li>
+      <li>Déposer contre la paroi basse du puits, sans toucher le fond tapissé.</li>
+    </ul></div>
+    <div class="panel"><ul>
+      <li>Annoncer les calculs avec la formule (« C₁V₁ = C₂V₂, donc V₁ = … »).</li>
+      <li>Ne jamais déplacer une plaque TPHA en cours de sédimentation.</li>
+      <li>Valider les témoins à voix haute avant de lire les échantillons.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ======================= 8. ENTRAÎNEMENT ======================= -->
+<section class="view" id="v-entrainement" data-view="entrainement">
+  <h2>Entraînement</h2>
+  <div class="panel" style="margin-bottom:14px">
+    <div class="row" id="trMode"></div>
+    <p class="small muted" id="trInfo" style="margin:8px 0 0"></p>
+  </div>
+  <div id="trBody"></div>
+</section>
+
+<!-- ======================= 9. EXAMEN ======================= -->
+<section class="view" id="v-examen" data-view="examen">
+  <h2>Examen blanc</h2>
+  <div id="exBody"></div>
+</section>
+
+<!-- ======================= 10. FICHE ======================= -->
+<section class="view" id="v-fiche" data-view="fiche">
+  <h2>Fiche de révision finale</h2>
+  <p class="lead">À relire 10 minutes avant la séance.</p>
+  <div class="fiche-grid">
+    <div class="panel"><h4>Formules</h4><ul>
+      <li>FD = V<sub>final</sub> / V<sub>prélevé</sub> ; dilution = 1/FD</li>
+      <li>C<sub>finale</sub> = C<sub>initiale</sub> / FD</li>
+      <li>C₁V₁ = C₂V₂ (mêmes unités)</li>
+      <li>FD<sub>total</sub> = produit des FD successifs</li>
+      <li>Cascade : FD<sub>n</sub> = FD₀ × rⁿ</li>
+      <li>Raison r : 1 volume + (r − 1) volumes de diluant</li>
+      <li>m par puits = C × V (µg/mL × µL = ng)</li>
+      <li>1 mg/mL = 1000 µg/mL ; 1 mL = 1000 µL</li>
+    </ul></div>
+    <div class="panel"><h4>ELISA indirect</h4><ol>
+      <li>Tapissage : Ag en tampon carbonate pH 9,6</li>
+      <li>Lavages</li>
+      <li>Saturation : BSA ou lait</li>
+      <li>Lavages</li>
+      <li>Sérum dilué + témoins</li>
+      <li>Lavages</li>
+      <li>Conjugué anti-IgG humaine-enzyme</li>
+      <li>Lavages</li>
+      <li>Substrat (TMB) → bleu</li>
+      <li>Arrêt H₂SO₄ → jaune, lecture 450 nm</li>
+    </ol></div>
+    <div class="panel"><h4>Tapissage : les 5 « pourquoi »</h4><ul>
+      <li><b>Adsorption passive</b> : liaisons non covalentes, surtout hydrophobes, protéine-polystyrène</li>
+      <li><b>pH 9,6</b> : favorise l'adsorption de la plupart des protéines</li>
+      <li><b>Pas d'autre protéine ni de Tween</b> dans le tampon : compétition</li>
+      <li><b>Nuit à 4 °C ou 1-2 h à 37 °C</b> : fixation lente, protéine préservée</li>
+      <li><b>Plaque couverte</b> : pas d'évaporation, pas d'effet de bord</li>
+    </ul></div>
+    <div class="panel"><h4>TPHA</h4><ul>
+      <li>Hémagglutination <b>passive</b>, test <b>tréponémique</b></li>
+      <li>Cherche les <b>Ac anti-<i>T. pallidum</i></b></li>
+      <li><b>Tapis</b> = positif ; <b>bouton</b> = négatif ; ± = douteux</li>
+      <li>Hématies témoins agglutinées = <b>ininterprétable</b></li>
+      <li>Témoin positif du kit négatif = <b>série invalide</b></li>
+      <li><b>Titre</b> = dernière dilution ≥ 1+</li>
+      <li>Positif à vie : confirmation, pas suivi</li>
+    </ul></div>
+    <div class="panel"><h4>Syphilis (document)</h4><ul>
+      <li><i>T. pallidum</i>, 0,2 µm, non cultivable, fond noir</li>
+      <li>Primaire (chancre), secondaire (éruption), latence, tertiaire</li>
+      <li>Contagieux : primaire, secondaire ; femme enceinte → fœtus</li>
+      <li>Ac après 1-4 semaines</li>
+      <li>Non tréponémiques : VDRL, RPR (cardiolipide, réagines)</li>
+      <li>Tréponémiques : FTA-ABS, EIA, agglutination (TPHA)</li>
+      <li>Pénicilline G benzathine ; doxycycline si allergie</li>
+    </ul></div>
+    <div class="panel"><h4>Pièges</h4><ul class="tr">
+      <li>Oublier ×1000 entre mg/mL et µg/mL</li>
+      <li>Donner r au lieu de rⁿ pour le puits n</li>
+      <li>Oublier la dilution apportée par le réactif (TPHA : 25 + 75 µL → ×4)</li>
+      <li>Compter un ± dans le titre</li>
+      <li>Utiliser le TPHA pour suivre le traitement</li>
+      <li>Mettre de la BSA dans le tampon de tapissage</li>
+      <li>Toucher le fond du puits avec la pointe</li>
+    </ul></div>
+  </div>
+</section>
+</main>
+<script>
+/* ===================== DONNÉES ===================== */
+const TABS=[["accueil","Vue d'ensemble"],["syphilis","Syphilis"],["elisa","ELISA"],["dilutions","Dilutions"],["tpha","TPHA"],["cr","Compte rendu"],["participer","Participer"],["entrainement","Entraînement"],["examen","Examen blanc"],["fiche","Fiche"]];
+const MODS={accueil:"Objectifs, analyse du document, progression",syphilis:"Agent, stades, anticorps, place du TPHA",elisa:"Tapissage, étapes, pourquoi et risques",dilutions:"Formules, simulation 4 niveaux, calculatrices",tpha:"Principe, témoins, lecture visuelle, titre",cr:"Méthode de rédaction, 9 types de questions, sujets blancs",participer:"Questions à poser et leurs réponses",entrainement:"QCM, questions ouvertes, révision ciblée",examen:"5 épreuves chronométrées, note sur 20",fiche:"Formules, étapes, pièges"};
+
+const TAGS={syph:"Syphilis (document)",tests:"Tests tréponémiques / non tréponémiques",tphaP:"TPHA : principe et réactifs",tphaL:"TPHA : lecture",tphaT:"TPHA : témoins",tphaTit:"TPHA : titre",elisaP:"ELISA : principe et étapes",tap:"Tapissage",satlav:"Saturation et lavages",revel:"Révélation (conjugué, substrat, arrêt)",dilS:"Dilution simple",dilC:"Dilution en cascade",cumul:"FD cumulé en cascade",conv:"Conversions d'unités",vol:"Volumes prélevé / diluant",redac:"Rédaction"};
+
+const DOCQ=[
+ ["Qu'est-ce qu'une MIP ?","Une <b>maladie inflammatoire pelvienne</b> : infection ascendante de l'appareil génital féminin (utérus, trompes, ovaires), souvent due au gonocoque ou à <i>Chlamydia</i>. Sa forme la plus grave est la <b>salpingite</b>, qui peut entraîner une infertilité ou une grossesse ectopique. (Question de la page 902, hors sujet syphilis mais présente dans le document.)"],
+ ["Pourquoi le fond noir et pas le fond clair ?","<i>T. pallidum</i> mesure ≈ <b>0,2 µm</b> de diamètre, à la <b>limite de résolution</b> du microscope à fond clair, et il <b>se colore mal</b>. En fond noir, seule la lumière diffractée par l'objet entre dans l'objectif : la bactérie apparaît brillante sur fond sombre, vivante et mobile, sans coloration. En fond clair il faut une imprégnation argentique qui épaissit son diamètre (figure 25.9)."],
+ ["À quels stades le patient peut-il transmettre le spirochète ?","Aux stades <b>primaire</b> (chancre) et <b>secondaire</b> (lésions très riches en tréponèmes), et au début de la latence. Après 2 à 4 ans de latence il n'est plus infectieux, <b>sauf la femme enceinte</b> qui peut transmettre au fœtus. Au stade tertiaire, les lésions contiennent très peu de tréponèmes."],
+ ["Comment établit-on le diagnostic ?","Selon le stade. <b>Primaire</b> : microscopie à fond noir ou immunofluorescence directe sur l'exsudat (la sérologie peut être négative, les Ac mettant 1 à 4 semaines à apparaître). <b>Secondaire et au-delà</b> : sérologie, avec un test non tréponémique (VDRL, RPR) et un test tréponémique (FTA-ABS, EIA, agglutination de particules) pour confirmer."]
+];
+
+const TAPQ=[
+ ["Qu'est-ce que le tapissage ?","C'est la <b>première étape</b> de l'ELISA indirect : on fixe l'<b>antigène</b> connu (ici des antigènes de <i>T. pallidum</i>) sur la paroi des puits d'une plaque de microtitration. On dit aussi « coating » ou « sensibilisation de la plaque »."],
+ ["Quel est son objectif ?","Créer une <b>phase solide</b> portant le réactif connu. Tout ce qui se fixera ensuite (anticorps du patient, puis conjugué) restera accroché au puits, et tout le reste pourra être éliminé par les lavages. Sans phase solide, on ne pourrait pas séparer le lié du libre."],
+ ["Que dépose-t-on au fond des puits ?","Une solution d'<b>antigène</b> purifié, diluée dans le <b>tampon de tapissage</b>, en volume identique dans chaque puits (souvent 50 à 100 µL) <span class='src prof'>À vérifier</span>. Pas de sérum à cette étape : on ne dépose que le réactif connu."],
+ ["Pourquoi une plaque de microtitration ?","Elle est en <b>polystyrène</b>, un plastique qui fixe bien les protéines. Ses <b>96 puits</b> (8 lignes × 12 colonnes) permettent de tester beaucoup d'échantillons, de dilutions et de témoins en même temps, avec de petits volumes, puis de lire toute la plaque d'un coup au <b>lecteur</b> (spectrophotomètre à plaque)."],
+ ["Comment l'antigène se fixe-t-il ?","Par <b>adsorption passive</b> : des liaisons <b>non covalentes</b>, surtout des <b>interactions hydrophobes</b>, entre les zones apolaires de la protéine et le polystyrène. Il n'y a pas de réaction chimique. Cette fixation est assez solide pour résister aux lavages."],
+ ["Quel est le rôle du tampon de tapissage ?","Fixer le <b>pH</b> et la force ionique pour favoriser l'adsorption. Le plus classique est le <b>tampon carbonate-bicarbonate 0,05 M à pH 9,6</b> <span class='src prof'>À vérifier</span> : à ce pH, la plupart des protéines sont loin de leur pH isoélectrique et exposent leurs zones hydrophobes. Il ne doit contenir <b>aucune autre protéine ni détergent</b>, qui entreraient en compétition pour les sites du plastique."],
+ ["Pourquoi respecter durée et température ?","L'adsorption est <b>lente</b> : il faut du temps pour que les sites du plastique se couvrent. Classiquement une <b>nuit à 4 °C</b> (fixation douce, protéine préservée, pas de prolifération microbienne) ou <b>1 à 2 h à 37 °C</b> (plus rapide) <span class='src prof'>À vérifier</span>. Plaque <b>couverte</b> pour éviter l'évaporation, sinon les puits du bord se concentrent ou sèchent (effet de bord)."],
+ ["Que se passe-t-il si le tapissage est mal réalisé ?","Antigène trop dilué, temps trop court ou mauvais tampon : <b>peu d'antigène fixé</b>, signal faible, <b>faux négatifs</b>. Volumes différents d'un puits à l'autre : résultats non reproductibles. Puits secs ou rayés par la pointe : antigène dénaturé ou arraché. BSA dans le tampon : elle prend la place de l'antigène."],
+ ["Tapissage, saturation, lavage, incubation : quelle différence ?","<b>Tapissage</b> : fixer l'antigène. <b>Saturation</b> : boucher les sites restés libres avec une protéine inerte. <b>Lavage</b> : éliminer ce qui n'est pas fixé. <b>Incubation</b> : le temps d'attente, à une température donnée, qui laisse la fixation ou la réaction se faire. Le tableau ci-dessous les compare."]
+];
+
+const ELISA_STEPS=[
+ {t:"Préparer le plan de plaque et la solution de tapissage",q:"Écrire quel puits reçoit quoi ; calculer la dilution de l'antigène.",c:"C₁V₁ = C₂V₂ avec la concentration et le volume donnés (calculatrice du module Dilutions).",w:"Pipeter sans plan, c'est se tromper de puits ; le calcul fixe la quantité d'antigène par puits.",r:"Erreur de concentration → toute la plaque faussée."},
+ {t:"Tapissage : déposer l'antigène",q:"Déposer le même volume de solution d'antigène dans chaque puits utile.",c:"Micropipette (ou multicanal), contre la paroi basse, sans toucher le fond, sans bulles. Valeur type : 100 µL/puits.",w:"Fixer le réactif connu sur la phase solide.",r:"Volumes inégaux → puits non comparables ; fond rayé → antigène arraché.",hl:1},
+ {t:"Incubation du tapissage",q:"Couvrir la plaque et attendre.",c:"Valeur type : une nuit à 4 °C, ou 1-2 h à 37 °C.",w:"L'adsorption passive est lente.",r:"Trop court → peu d'antigène fixé, faux négatifs ; plaque découverte → évaporation, effet de bord.",hl:1},
+ {t:"Vider et laver",q:"Retourner la plaque, puis laver plusieurs fois.",c:"Valeur type : 3 × 200-300 µL de PBS-Tween 20 à 0,05 %, puis tapoter la plaque retournée sur du papier absorbant.",w:"Éliminer l'antigène non fixé.",r:"Antigène libre restant → il capte les Ac du sérum en solution, qui seront lavés : signal diminué."},
+ {t:"Saturation",q:"Remplir les puits d'une protéine inerte.",c:"Valeur type : 200 µL de PBS-BSA 1-3 % ou lait écrémé 5 %, 1 h à 37 °C.",w:"Occuper les sites du plastique restés libres.",r:"Oubli → Ac et conjugué collent au plastique : bruit de fond, faux positifs."},
+ {t:"Laver",q:"Même lavage qu'avant.",c:"PBS-Tween.",w:"Retirer l'excès de protéine de saturation.",r:"Faible ici, mais l'excès peut gêner l'étape suivante."},
+ {t:"Déposer les sérums et les témoins",q:"Sérums dilués (souvent en cascade), témoin positif, témoin négatif, blanc.",c:"Valeur type : sérum au 1/100, 100 µL/puits, 1 h à 37 °C. En double.",w:"Les Ac anti-tréponème du patient se fixent sur l'antigène.",r:"Erreur de dilution → mauvais titre ; oubli des témoins → série non validable."},
+ {t:"Laver",q:"Lavages soigneux.",c:"3 à 5 lavages PBS-Tween.",w:"Éliminer les Ac non spécifiques du sérum.",r:"Lavage insuffisant → faux positifs."},
+ {t:"Conjugué",q:"Ajouter l'anticorps secondaire marqué.",c:"Anti-IgG humaine couplé à la peroxydase (HRP), dilué selon la notice, 100 µL, 30 min-1 h.",w:"Il se fixe sur les IgG du patient déjà fixées et apporte l'enzyme.",r:"Mauvaise dilution → signal trop faible ou saturé."},
+ {t:"Laver (étape critique)",q:"Lavages les plus soigneux de la technique.",c:"4 à 5 lavages PBS-Tween.",w:"Retirer tout conjugué libre.",r:"Conjugué resté libre → il colore le puits : faux positif."},
+ {t:"Substrat",q:"Ajouter le substrat chromogène.",c:"TMB + H₂O₂, 100 µL, 10-15 min à l'obscurité.",w:"L'enzyme transforme le substrat incolore en produit bleu, proportionnel à la quantité d'Ac.",r:"Lumière ou temps trop long → coloration de fond."},
+ {t:"Arrêt",q:"Ajouter la solution d'arrêt.",c:"H₂SO₄ (souvent 1 N ou 2 N), même volume que le substrat.",w:"Stopper l'enzyme au même instant dans tous les puits ; le bleu vire au jaune.",r:"Oubli → la couleur continue à se développer pendant la lecture."},
+ {t:"Lecture et interprétation",q:"Mesurer la densité optique.",c:"Lecteur de plaque à 450 nm ; soustraire le blanc ; comparer au seuil (cut-off) défini par les témoins.",w:"DO proportionnelle à la quantité d'anticorps.",r:"Lecture différée ou mauvais filtre → valeurs fausses."}
+];
+const ELISA_ORDER=["Tapissage par l'antigène","Lavage","Saturation (BSA)","Lavage","Sérum du patient dilué","Lavage","Conjugué anti-IgG-HRP","Lavage","Substrat TMB","Arrêt H₂SO₄ et lecture à 450 nm"];
+
+const FEYN={
+ tapissage:{t:"Explique le tapissage à un camarade de première année",p:"En 4 à 6 phrases simples : ce qu'on dépose, où, comment ça tient, pourquoi on le fait, et ce qui se passe si c'est raté.",ideas:["On dépose l'antigène connu au fond des puits","La plaque est en polystyrène","Fixation par adsorption passive, non covalente, surtout hydrophobe","Tampon de tapissage (carbonate pH 9,6), sans autre protéine","Incubation (nuit à 4 °C ou 1-2 h à 37 °C), plaque couverte","Mal fait : peu d'antigène fixé, signal faible, faux négatifs"],kw:[["antigene"],["polystyrene","plastique"],["adsorption","hydrophobe","non covalent"],["tampon","carbonate","ph"],["incub","4 °c","4°c","37"],["faux negatif","signal faible","moins d'antigene","peu d'antigene"]]},
+ cascade:{t:"Explique la dilution en cascade sans formule",p:"Explique comment on fait 1/2, 1/4, 1/8 dans des puits, pourquoi chaque puits est deux fois plus dilué, et comment on calcule le puits 5.",ideas:["Même volume de diluant dans chaque puits","On prélève dans le puits précédent après avoir mélangé","Chaque transfert divise la concentration par la raison","Les facteurs se multiplient : puits n = r puissance n","On jette le surplus du dernier puits","Une erreur se propage aux puits suivants"],kw:[["diluant"],["precedent","transfer"],["melang","homogen"],["multipl","puissance","2^","2 puissance"],["jet"],["propag","erreur"]]},
+ tpha:{t:"Explique le TPHA comme si tu faisais la démonstration",p:"Ce qu'on cherche, sur quoi repose la réaction, ce qu'on voit dans un puits positif et négatif, à quoi servent les hématies témoins, et ce qu'est le titre.",ideas:["On cherche les anticorps anti-Treponema pallidum","Hématies sensibilisées par des antigènes du tréponème : hémagglutination passive","Positif : tapis/voile ; négatif : bouton au centre","Hématies témoins non sensibilisées : détectent la réaction non spécifique","Titre : plus forte dilution encore positive","Test tréponémique : confirmation, reste positif à vie"],kw:[["anticorps"],["sensibilis","passive"],["tapis","voile"],["bouton"],["temoin"],["titre","dilution"]]}
+};
+
+const DIL80=[80,160,320,640,1280,2560,5120,10240];
+/* res: pos, neg, dout, nsp (ininterprétable), inv (série invalide) */
+const TPHA_CASES=[
+ {id:"q1",n:"Qualitatif 1",kind:"qual",ctx:"Bilan prénatal. Lecture à 1/80.",t:[4],c:0,kp:4,kn:0,res:"pos",tit:0,ex:"Témoins du kit conformes (positif = tapis, négatif = bouton). Hématies témoins : bouton → pas d'agglutination non spécifique. Hématies test : tapis 4+ à 1/80 → <b>TPHA positif</b> : présence d'anticorps anti-<i>T. pallidum</i>. Étape suivante : titrage, et confronter au VDRL."},
+ {id:"q2",n:"Qualitatif 2",kind:"qual",ctx:"Bilan systématique.",t:[0],c:0,kp:4,kn:0,res:"neg",tit:0,ex:"Témoins conformes. Hématies test : bouton net à 1/80 → <b>TPHA négatif</b>. Pas d'Ac anti-tréponème détectables. Si chancre ou exposition récente : les Ac apparaissent en 1 à 4 semaines (document), refaire plus tard et faire un fond noir."},
+ {id:"q3",n:"Douteux",kind:"qual",ctx:"Partenaire d'un patient traité il y a 3 semaines.",t:[0.5],c:0,kp:4,kn:0,res:"dout",tit:0,ex:"Témoins conformes. Hématies test : anneau à centre clair (±) → <b>résultat douteux</b>. On ne conclut pas : contrôler par un autre test tréponémique (FTA-ABS, ELISA) et refaire la sérologie sur un nouveau prélèvement 2 à 3 semaines plus tard."},
+ {id:"q4",n:"Avec témoins (1)",kind:"qual",ctx:"Patiente lupique.",t:[3],c:3,kp:4,kn:0,res:"nsp",tit:0,ex:"Les <b>hématies témoins agglutinent</b> (3+) alors qu'elles ne portent pas d'antigène : le sérum contient des Ac qui agglutinent les hématies elles-mêmes. L'agglutination des hématies test n'est donc pas interprétable : <b>résultat ininterprétable</b>. Absorber le sérum sur des hématies non sensibilisées et refaire le test."},
+ {id:"q5",n:"Avec témoins (2)",kind:"qual",ctx:"Série du matin, 12 patients.",t:[0],c:0,kp:0,kn:0,res:"inv",tit:0,ex:"Le <b>témoin positif du kit donne un bouton</b> : les réactifs n'ont pas fonctionné (hématies périmées, mauvaise conservation, erreur de dépôt). La <b>série est invalide</b> : aucun résultat ne peut être rendu, même le négatif de ce patient. On refait la série."},
+ {id:"t1",n:"Titrage 1",kind:"quant",ctx:"TPHA qualitatif positif. VDRL positif au 1/16.",t:[4,4,4,3,2,0,0,0],c:0,kp:4,kn:0,res:"pos",tit:1280,ex:"Témoins conformes. Tapis de 1/80 à 1/1280 (encore 2+), bouton à partir de 1/2560 → <b>titre = 1/1280</b>. Avec un VDRL positif : syphilis active probable."},
+ {id:"t2",n:"Titrage 2",kind:"quant",ctx:"Homme, syphilis traitée il y a 20 ans. VDRL négatif.",t:[2,1,0,0,0,0,0,0],c:0,kp:4,kn:0,res:"pos",tit:160,ex:"Témoins conformes. 2+ à 1/80, 1+ à 1/160 (encore positif), puis bouton → <b>titre = 1/160</b>. Avec un VDRL négatif : cicatrice sérologique d'une syphilis ancienne traitée."},
+ {id:"t3",n:"Titrage 3 (piège ±)",kind:"quant",ctx:"Femme, contrôle.",t:[4,4,3,2,1,0.5,0,0],c:0,kp:4,kn:0,res:"pos",tit:1280,ex:"Témoins conformes. Dernier puits ≥ 1+ : 1/1280 (1+). Le puits à 1/2560 est ± : <b>il ne compte pas</b>. <b>Titre = 1/1280</b>."},
+ {id:"t4",n:"Titrage 4",kind:"quant",ctx:"Éruption palmo-plantaire. VDRL au 1/64.",t:[4,4,4,4,4,4,3,1],c:0,kp:4,kn:0,res:"pos",tit:10240,ex:"Témoins conformes. Tous les puits sont positifs : <b>titre ≥ 1/10240</b>. Il faut prolonger la cascade pour trouver le titre exact. Titre très élevé avec VDRL élevé et éruption : syphilis secondaire."}
+];
+const RES_LBL={pos:"Positif",neg:"Négatif",dout:"Douteux",nsp:"Ininterprétable (non spécifique)",inv:"Série invalide"};
+
+const CR_TYPES=[
+ {t:"Principe d'une technique",q:"« Donner le principe du TPHA. »",s:"Le TPHA est une hémagglutination passive : des hématies sensibilisées par des antigènes de <i>T. pallidum</i> sont agglutinées par les anticorps anti-tréponème du sérum, ce qui donne un tapis au fond du puits ; en leur absence, les hématies sédimentent en bouton.",e:"Un principe = la réaction Ag-Ac + ce qui est fixé où + comment on la voit. Pour l'ELISA : antigène fixé sur plaque, Ac du patient, conjugué enzymatique, substrat coloré, DO proportionnelle.",k:"hémagglutination passive, hématies sensibilisées, anticorps anti-<i>T. pallidum</i>, tapis, bouton ; adsorption, conjugué, substrat, densité optique",f:"Décrire le mode opératoire au lieu du principe ; oublier ce qu'on cherche (les anticorps)."},
+ {t:"But d'une manipulation",q:"« Quel est le but de cette manipulation ? »",s:"Rechercher (qualitatif) et titrer (quantitatif) les anticorps anti-<i>Treponema pallidum</i> dans le sérum du patient, pour confirmer une syphilis.",e:"Le but répond à « pour quoi faire ? ». Il faut le verbe (rechercher, doser, titrer), l'objet (Ac anti-T. pallidum), l'échantillon (sérum) et l'intérêt diagnostique.",k:"rechercher, titrer, sérum, diagnostic indirect, confirmation",f:"Écrire « rechercher la syphilis » : on recherche des anticorps, pas une maladie."},
+ {t:"Rôle d'un réactif",q:"« Quel est le rôle de la BSA ? du Tween ? des hématies témoins ? »",s:"La BSA sature les sites du plastique restés libres après le tapissage, pour éviter la fixation non spécifique des anticorps et du conjugué.",e:"Pour chaque réactif : ce qu'il est, ce qu'il fait, ce qui arrive sans lui.",k:"saturation, sites libres, fixation non spécifique, bruit de fond ; détergent ; agglutination non spécifique",f:"Dire « la BSA fixe l'antigène » (non, elle bouche les trous) ; confondre Tween (lavage) et BSA (saturation)."},
+ {t:"Étapes d'un protocole",q:"« Décrire les étapes de l'ELISA indirect. »",s:"Tapissage par l'antigène, lavage, saturation, lavage, sérum dilué, lavage, conjugué anti-IgG humaine-peroxydase, lavage, substrat TMB, arrêt H₂SO₄, lecture à 450 nm.",e:"Ordre + un mot de justification par étape. Les lavages séparent le fixé du libre.",k:"tapissage, saturation, lavage, conjugué, substrat, arrêt, lecture",f:"Oublier les lavages ; mettre la saturation avant le tapissage."},
+ {t:"Calcul de dilution",q:"« Quel volume d'antigène à 1 mg/mL pour 10 mL à 5 µg/mL ? »",s:"C₁V₁ = C₂V₂ → V₁ = 5 µg/mL × 10 mL / 1000 µg/mL = 0,05 mL = 50 µL d'antigène + 9,95 mL de tampon.",e:"Formule littérale, conversion des unités, application numérique, résultat avec unité, phrase de conclusion.",k:"C₁V₁ = C₂V₂, facteur de dilution, conversion",f:"Oublier le facteur 1000 ; donner 10 mL de tampon (oublier de retirer le volume de stock)."},
+ {t:"Interprétation d'un résultat",q:"« Interpréter le résultat du patient. »",s:"Les témoins sont conformes, la série est valide. Hématies témoins : bouton. Hématies test : tapis jusqu'à 1/640. TPHA positif, titre 1/640 : présence d'anticorps anti-<i>T. pallidum</i>, à confronter au VDRL et à la clinique.",e:"Toujours : validité → observation → conclusion → limite.",k:"série valide, témoins conformes, titre, positif, tréponémique",f:"Commencer par le patient sans valider les témoins ; affirmer un diagnostic sur un seul test."},
+ {t:"Témoins et utilité",q:"« Quels témoins ? À quoi servent-ils ? »",s:"Témoin positif (les réactifs fonctionnent), témoin négatif (pas de réaction parasite), hématies témoins (pas d'agglutination non spécifique) ; en ELISA, le blanc (zéro de l'appareil).",e:"Un témoin = un résultat attendu connu à l'avance. S'il n'est pas obtenu, on ne peut rien conclure.",k:"validation, contrôle positif, contrôle négatif, blanc, non spécifique",f:"Dire « le témoin négatif est le patient sain » sans dire à quoi il sert."},
+ {t:"Erreurs expérimentales",q:"« Citer des causes d'erreur. »",s:"Erreur de pipetage ou de dilution, mélange insuffisant en cascade, bulles, puits secs, lavages insuffisants, vibrations de la plaque TPHA, lecture trop tôt ou trop tard, réactifs périmés.",e:"Les classer : pré-analytique (sérum hémolysé, mal identifié), analytique (pipetage, temps), lecture.",k:"propagation d'erreur, homogénéisation, faux positif, faux négatif",f:"Lister sans dire la conséquence (faux positif ou faux négatif)."},
+ {t:"Conclusion biologique",q:"« Conclure. »",s:"Le sérum contient des anticorps anti-<i>T. pallidum</i> à un titre de 1/1280. Associé à un VDRL positif, ce résultat évoque une syphilis active ; le suivi du traitement se fera par le titre du VDRL.",e:"La conclusion relie le résultat au diagnostic, avec les limites du test.",k:"anticorps, titre, VDRL, suivi, confirmation",f:"Proposer de suivre le traitement avec le TPHA."}
+];
+
+const SUJETS=[
+ {n:"Sujet 1 · Bases",dur:"20 min",qs:[
+  {q:"Quel est le but du TPHA ?",p:3,model:"Rechercher (qualitatif) et titrer (quantitatif) les anticorps anti-Treponema pallidum dans le sérum du patient, pour confirmer le diagnostic de syphilis. C'est un test tréponémique.",crit:[["Anticorps anti-T. pallidum",1.5,[["anticorps","ac "],["pallidum","trepon"]]],["Sérum, qualitatif/titrage",0.5,[["serum","titr","qualitatif"]]],["Test tréponémique / confirmation",1,[["treponemique","confirm","specifique"]]]]},
+  {q:"Expliquer le principe de l'hémagglutination passive.",p:5,model:"Des hématies sont sensibilisées par fixation d'antigènes de T. pallidum. Les anticorps du sérum, au moins bivalents, relient plusieurs hématies entre elles et forment un réseau qui se dépose en tapis au fond du puits. Sans anticorps, les hématies roulent au fond et forment un bouton. Passive : l'hématie n'est qu'un support visible de la réaction Ag-Ac.",crit:[["Hématies sensibilisées par l'antigène",1.5,[["sensibilis","fixe","porte"],["antigene"]]],["Pont / réseau",1.5,[["pont","reseau","relie","agglut"]]],["Tapis vs bouton",1.5,[["tapis","voile","nappe"],["bouton"]]],["Sens de « passive »",0.5,[["support","passive","pas naturel"]]]]},
+  {q:"Quel est le rôle des hématies témoins ?",p:4,model:"Ce sont les mêmes hématies, non sensibilisées (sans antigène). Elles doivent donner un bouton. Si elles agglutinent, le sérum contient des anticorps qui agglutinent les hématies elles-mêmes : réaction non spécifique, le résultat est ininterprétable.",crit:[["Non sensibilisées / sans antigène",1.5,[["non sensibilis","sans antigene","sans ag"]]],["Bouton attendu",1,[["bouton"]]],["Détecte le non spécifique → ininterprétable",1.5,[["non specifique","ininterpret","parasite"]]]]},
+  {q:"Calculer la dilution obtenue avec 10 µL de sérum + 190 µL de diluant, puis après ajout de 25 µL de ce mélange à 75 µL d'hématies.",p:4,model:"FD₁ = (10 + 190) / 10 = 20 → 1/20. FD₂ = (25 + 75) / 25 = 4. FD total = 20 × 4 = 80 → dilution finale 1/80.",crit:[["1/20 avec formule",1.5,[["1/20","20"]]],["Facteur 4",1,[["4"]]],["1/80 (multiplication)",1.5,[["1/80","80"]]]]},
+  {q:"Pourquoi le diagnostic sérologique peut-il être négatif au stade primaire ?",p:4,model:"Parce que la formation des anticorps prend 1 à 4 semaines (document). Au début du chancre, il faut rechercher directement le tréponème : microscopie à fond noir ou immunofluorescence directe sur l'exsudat.",crit:[["Délai d'apparition des Ac (1-4 sem)",2,[["semaine","delai","pas encore","temps"]]],["Fond noir / IF directe",2,[["fond noir","immunofluo","microscop"]]]]}
+ ]},
+ {n:"Sujet 2 · ELISA et calculs",dur:"30 min",qs:[
+  {q:"Qu'est-ce que le tapissage et comment l'antigène se fixe-t-il ?",p:4,model:"Première étape de l'ELISA indirect : fixation de l'antigène connu au fond des puits d'une plaque en polystyrène. La fixation se fait par adsorption passive (liaisons non covalentes, surtout hydrophobes), dans un tampon de tapissage (carbonate pH 9,6), pendant une incubation (nuit à 4 °C ou 1-2 h à 37 °C).",crit:[["Fixation de l'antigène sur la plaque",1,[["antigene"],["puits","plaque","fond"]]],["Adsorption passive, non covalente / hydrophobe",1.5,[["adsorption","hydrophobe","non covalent"]]],["Tampon de tapissage",1,[["tampon","carbonate","ph"]]],["Incubation",0.5,[["incub","4","37"]]]]},
+  {q:"Différencier saturation et lavage.",p:4,model:"La saturation dépose une protéine inerte (BSA) qui occupe les sites libres du plastique pour empêcher la fixation non spécifique. Le lavage (PBS-Tween) élimine ce qui n'est pas fixé entre deux étapes. Sans saturation : bruit de fond ; sans lavage : faux positifs.",crit:[["Saturation = protéine inerte sur sites libres",2,[["bsa","proteine","lait"],["site","libre","plastique"]]],["Lavage = élimine le non fixé",1.5,[["elimin","retir","non fix","libre"]]],["Conséquence",0.5,[["faux positif","bruit"]]]]},
+  {q:"Antigène stock à 0,5 mg/mL. Tapisser 48 puits à 100 µL avec une solution à 4 µg/mL (sans marge). Volumes ?",p:6,model:"V total = 48 × 100 µL = 4,8 mL. C₁ = 0,5 mg/mL = 500 µg/mL. V₁ = C₂ × V₂ / C₁ = 4 × 4,8 / 500 = 0,0384 mL = 38,4 µL d'antigène. Tampon = 4,8 − 0,0384 = 4,7616 mL ≈ 4,76 mL.",crit:[["V total 4,8 mL",1.5,[["4,8","4.8","4800"]]],["Conversion 500 µg/mL",1.5,[["500"]]],["V antigène 38,4 µL",2,[["38,4","38.4","0,0384","0.0384"]]],["V tampon ≈ 4,76 mL",1,[["4,76","4.76","4761","4762"]]]]},
+  {q:"Pourquoi ajoute-t-on H₂SO₄ et à quelle longueur d'onde lit-on ?",p:3,model:"H₂SO₄ arrête la réaction enzymatique (dénature la peroxydase) au même moment dans tous les puits ; le TMB vire du bleu au jaune. Lecture à 450 nm.",crit:[["Arrêt de la réaction enzymatique",1.5,[["arret","stop","dénatur","denatur"]]],["Bleu → jaune",0.5,[["jaune"]]],["450 nm",1,[["450"]]]]},
+  {q:"Citer deux erreurs de tapissage et leurs conséquences.",p:3,model:"Toucher le fond avec la pointe (antigène arraché, puits faussé) ; antigène trop dilué ou temps trop court (signal faible, faux négatifs) ; BSA dans le tampon (compétition) ; plaque non couverte (évaporation, effet de bord).",crit:[["Erreur 1 + conséquence",1.5,[["pointe","fond","dilu","temps","bsa","evapor","couvr","sec"]]],["Erreur 2 + conséquence",1.5,[["faux negatif","signal faible","effet de bord","competition","arrach"]]]]}
+ ]},
+ {n:"Sujet 3 · Niveau examen",dur:"40 min",qs:[
+  {q:"Sérum prédilué au 1/20. Cascade de raison 2 sur 6 puits (25 µL transférés, puits 1 = sérum prédilué seul), puis 75 µL d'hématies dans chaque puits. Donner la dilution finale de chaque puits.",p:5,model:"Avant hématies : 1/20, 1/40, 1/80, 1/160, 1/320, 1/640. Après ajout de 75 µL à 25 µL (×4) : 1/80, 1/160, 1/320, 1/640, 1/1280, 1/2560.",crit:[["Dilutions avant hématies",2,[["1/40","40"],["1/640","640"]]],["Facteur 4 des hématies",1,[["4"]]],["Dilutions finales 1/80 → 1/2560",2,[["1/80"],["2560"]]]]},
+  {q:"Les puits donnent : 4+, 4+, 3+, 1+, ±, −. Témoins conformes. Donner le titre et justifier.",p:4,model:"Le dernier puits ≥ 1+ est le 4e, à 1/640. Le ± (1/1280) ne compte pas. Titre = 1/640.",crit:[["Titre 1/640",2.5,[["640"]]],["± non compté",1,[["±","douteux","ne compte"]]],["Témoins validés",0.5,[["temoin"]]]]},
+  {q:"TPHA positif, VDRL négatif : interpréter.",p:4,model:"Le plus souvent syphilis ancienne traitée et guérie (cicatrice sérologique) : le TPHA reste positif à vie alors que le VDRL se négative après traitement. Plus rarement syphilis très précoce ou tréponématose non vénérienne (pian).",crit:[["Syphilis ancienne traitée / cicatrice",2,[["ancien","cicatrice","gueri","traite"]]],["TPHA positif à vie, VDRL se négative",1.5,[["vie","persist"]]],["Autres hypothèses",0.5,[["pian","precoce","non venerien"]]]]},
+  {q:"Les hématies témoins agglutinent. Que concluez-vous et que faites-vous ?",p:3,model:"Agglutination non spécifique : le sérum contient des anticorps qui agglutinent les hématies sans antigène. Le résultat est ininterprétable. On absorbe le sérum sur des hématies non sensibilisées et on refait le test.",crit:[["Non spécifique",1,[["non specifique"]]],["Ininterprétable",1,[["ininterpret","pas interpret","invalide"]]],["Absorption et nouveau test",1,[["absorb","refaire","nouveau"]]]]},
+  {q:"Pourquoi le TPHA n'est-il pas utilisé pour suivre le traitement ?",p:4,model:"Les anticorps anti-tréponème persistent toute la vie, même après guérison : le TPHA reste positif. Le suivi se fait par le titre d'un test non tréponémique (VDRL ou RPR), qui baisse puis se négative si le traitement est efficace.",crit:[["Persistance à vie",2,[["vie","persist","reste positif"]]],["Suivi par VDRL/RPR",2,[["vdrl","rpr","non treponem"]]]]}
+ ]}
+];
+
+const ORAL=[
+ ["Pourquoi réalise-t-on le tapissage dans un tampon à pH 9,6 et pas dans de l'eau ?","Le tampon fixe le pH et la force ionique. À pH 9,6, la plupart des protéines sont loin de leur pH isoélectrique et exposent leurs zones hydrophobes, ce qui favorise l'adsorption au polystyrène. L'eau ne tamponne rien : la fixation serait irrégulière."],
+ ["Quel est le rôle exact du Tween dans le tampon de lavage ?","C'est un détergent doux. Il décroche les liaisons faibles non spécifiques (protéines collées au plastique) sans rompre la liaison Ag-Ac, plus forte et spécifique. On ne le met jamais dans le tampon de tapissage."],
+ ["Pourquoi effectue-t-on plusieurs lavages plutôt qu'un seul, long ?","Chaque lavage dilue ce qui reste dans le puits. Trois lavages successifs éliminent beaucoup plus de molécules libres qu'un seul grand volume. Après le conjugué, c'est l'étape qui conditionne l'absence de faux positifs."],
+ ["Que signifie un témoin positif du TPHA qui donne un bouton ?","Les réactifs n'ont pas fonctionné (hématies dégradées, mauvaise conservation, erreur de dépôt). La série est invalide : on ne rend aucun résultat, même les négatifs, et on refait la série."],
+ ["Comment expliquer un tapis dans les hématies témoins ?","Le sérum contient des anticorps dirigés contre les hématies elles-mêmes (ou d'autres agglutinines). L'agglutination n'est pas due aux Ac anti-tréponème : résultat ininterprétable, on absorbe le sérum et on refait."],
+ ["Quelle différence entre un 1+ et un ± ?","1+ : petit tapis entouré d'un anneau, c'est encore une agglutination, donc positif. ± : anneau à centre clair, les hématies ont presque toutes roulé : on ne peut pas conclure, c'est douteux. Le titre s'arrête au dernier 1+."],
+ ["Si je me trompe de volume au puits 2 d'une cascade, quelles conséquences ?","L'erreur se propage : tous les puits suivants héritent de la mauvaise concentration. Le titre ou la courbe sera décalé. C'est pour ça qu'on mélange bien et qu'on vérifie chaque volume, et qu'on fait les échantillons en double."],
+ ["Pourquoi le puits du bord de plaque donne-t-il parfois une DO différente ?","L'effet de bord : les puits du bord chauffent et s'évaporent plus vite pendant les incubations. On couvre la plaque et on évite parfois de mettre les échantillons importants sur le pourtour."],
+ ["Pourquoi le document dit-il que le TPHA (agglutination) ne sert pas au début du chancre ?","Le document dit que les anticorps mettent 1 à 4 semaines à se former : au tout début, tous les tests sérologiques peuvent être négatifs. On recherche alors la bactérie elle-même au fond noir."],
+ ["Pourquoi le VDRL peut-il être positif sans syphilis ?","Il détecte des réagines dirigées contre des lipides (cardiolipide) qui ne sont pas propres au tréponème. Grossesse, maladies auto-immunes ou autres infections peuvent en produire : faux positif biologique, d'où la confirmation par un test tréponémique."]
+];
+
+/* QCM : a = index bonne réponse ; src doc/comp */
+const QCM=[
+ {id:"s1",tag:"syph",src:"doc",q:"Quel est le diamètre approximatif de <i>T. pallidum</i> ?",o:["2 µm","0,2 µm","20 nm","1 mm"],a:1,ex:"≈ 0,2 µm : à la limite de résolution du microscope à fond clair (document)."},
+ {id:"s2",tag:"syph",src:"doc",q:"Au stade primaire, la méthode la plus adaptée est :",o:["Le TPHA","Le VDRL","La microscopie à fond noir sur l'exsudat du chancre","La culture sur gélose"],a:2,ex:"Les Ac mettent 1 à 4 semaines à apparaître ; la bactérie est visible au fond noir dans l'exsudat (document). Elle ne se cultive pas sur gélose."},
+ {id:"s3",tag:"syph",src:"doc",q:"Après 2 à 4 ans de latence, qui peut encore transmettre le tréponème ?",o:["Personne","Tout patient non traité","La femme enceinte, à son fœtus","Seulement les hommes"],a:2,ex:"Le document précise que le patient n'est plus infectieux, sauf la femme enceinte qui peut transmettre au fœtus."},
+ {id:"s4",tag:"syph",src:"doc",q:"Traitement de référence cité par le document :",o:["Azithromycine","Pénicilline G benzathine","Vancomycine","Ceftriaxone"],a:1,ex:"Pénicilline G benzathine (effet prolongé ≈ 2 semaines) ; doxycycline si allergie."},
+ {id:"s5",tag:"tests",src:"doc",q:"L'antigène des tests non tréponémiques (VDRL, RPR) est :",o:["Une protéine de <i>T. pallidum</i>","Le cardiolipide d'un extrait de cœur de bœuf","Des hématies de mouton","Une IgG humaine"],a:1,ex:"Le document : extrait de cœur de bœuf (cardiolipide) ; on détecte des réagines."},
+ {id:"s6",tag:"tests",src:"doc",q:"Lequel est un test tréponémique ?",o:["VDRL","RPR","FTA-ABS","Aucun"],a:2,ex:"FTA-ABS (IF indirecte), comme les EIA et l'agglutination de particules (TPHA). VDRL et RPR sont non tréponémiques."},
+ {id:"s7",tag:"tests",src:"comp",q:"Pour suivre l'efficacité du traitement, on utilise :",o:["Le titre du TPHA","Le titre du VDRL ou du RPR","Le FTA-ABS","La microscopie à fond noir"],a:1,ex:"Les tests tréponémiques restent positifs à vie ; le titre des réagines baisse après traitement efficace."},
+ {id:"p1",tag:"tphaP",src:"comp",q:"Dans le TPHA, les hématies « sensibilisées » portent :",o:["Des anticorps anti-tréponème","Des antigènes de <i>T. pallidum</i>","Du cardiolipide","Rien"],a:1,ex:"Elles portent l'antigène ; ce sont les Ac du patient qui viendront les relier."},
+ {id:"p2",tag:"tphaP",src:"comp",q:"« Passive » dans hémagglutination passive signifie :",o:["La réaction se fait sans anticorps","L'hématie sert de support à un antigène qui n'est pas le sien","L'agglutination est lente","On n'incube pas"],a:1,ex:"L'antigène est fixé artificiellement sur l'hématie, qui sert de support visible."},
+ {id:"p3",tag:"tphaP",src:"comp",q:"Le TPHA recherche dans le sérum :",o:["Le tréponème","Des réagines","Des anticorps anti-<i>T. pallidum</i>","Des antigènes de <i>T. pallidum</i>"],a:2,ex:"Diagnostic indirect : on cherche la réponse anticorps."},
+ {id:"l1",tag:"tphaL",src:"comp",q:"Un bouton rouge compact au centre du puits signifie :",o:["Positif fort","Négatif","Douteux","Série invalide"],a:1,ex:"Sans Ac, les hématies roulent au fond du U et se rassemblent en bouton."},
+ {id:"l2",tag:"tphaL",src:"comp",q:"Un anneau à centre clair est noté :",o:["4+","1+","±","−"],a:2,ex:"± = douteux. Le 1+ est un petit tapis entouré d'un anneau."},
+ {id:"l3",tag:"tphaL",src:"comp",q:"Pourquoi ne pas bouger la plaque TPHA pendant l'attente ?",o:["Pour éviter la contamination","Les vibrations défont le tapis et peuvent faire un faux négatif","Pour garder la température","Ça n'a pas d'importance"],a:1,ex:"Le réseau d'hématies est fragile ; les vibrations le font glisser en bouton."},
+ {id:"w1",tag:"tphaT",src:"comp",q:"Hématies témoins agglutinées : le résultat est :",o:["Positif","Négatif","Ininterprétable","À rendre avec le titre"],a:2,ex:"Agglutination non spécifique : on ne peut pas attribuer la réaction aux Ac anti-tréponème."},
+ {id:"w2",tag:"tphaT",src:"comp",q:"Le témoin positif du kit donne un bouton. Que faire ?",o:["Rendre les patients négatifs","Rendre seulement les positifs","Invalider la série et la refaire","Rien"],a:2,ex:"Les réactifs n'ont pas fonctionné : aucun résultat n'est fiable."},
+ {id:"t1",tag:"tphaTit",src:"comp",q:"Tapis à 1/80, 1/160, 1/320 (1+), puis boutons. Titre ?",o:["1/80","1/160","1/320","1/640"],a:2,ex:"Dernière dilution encore ≥ 1+ : 1/320."},
+ {id:"t2",tag:"tphaTit",src:"comp",q:"4+, 3+, 2+, 1+, ±, − de 1/80 à 1/2560. Titre ?",o:["1/640","1/1280","1/2560","1/80"],a:0,ex:"Le 4e puits (1/640) est le dernier ≥ 1+ ; le ± ne compte pas."},
+ {id:"e1",tag:"elisaP",src:"comp",q:"Dans l'ELISA indirect, ce qui est fixé sur la plaque est :",o:["L'anticorps du patient","L'antigène","Le conjugué","Le substrat"],a:1,ex:"L'antigène connu est tapissé ; on cherche les Ac du patient."},
+ {id:"e2",tag:"elisaP",src:"comp",q:"Le conjugué de l'ELISA indirect pour une sérologie humaine est :",o:["Un anti-IgG humaine couplé à une enzyme","L'antigène couplé à une enzyme","Le TMB","La BSA"],a:0,ex:"Anticorps secondaire anti-Ig humaine, marqué (peroxydase ou phosphatase)."},
+ {id:"e3",tag:"elisaP",src:"comp",q:"Pourquoi dit-on « indirect » ?",o:["L'antigène n'est pas fixé","L'Ac recherché est révélé par un 2e Ac marqué","On lit à 450 nm","On dilue le sérum"],a:1,ex:"L'Ac du patient n'est pas marqué : un anticorps secondaire marqué le révèle."},
+ {id:"c1",tag:"tap",src:"comp",q:"L'antigène se fixe au polystyrène par :",o:["Liaison covalente","Adsorption passive (non covalente, surtout hydrophobe)","Pont disulfure","Réaction enzymatique"],a:1,ex:"Adsorption passive : pas de réaction chimique."},
+ {id:"c2",tag:"tap",src:"comp",q:"Le tampon de tapissage le plus classique est :",o:["PBS-Tween","PBS-BSA 3 %","Carbonate-bicarbonate pH 9,6","H₂SO₄"],a:2,ex:"Carbonate pH 9,6 ; PBS-Tween = lavage ; PBS-BSA = saturation ; H₂SO₄ = arrêt."},
+ {id:"c3",tag:"tap",src:"comp",q:"Pourquoi ne met-on pas de BSA dans le tampon de tapissage ?",o:["Elle colore le puits","Elle entrerait en compétition avec l'antigène pour le plastique","Elle dénature l'antigène","Elle est trop chère"],a:1,ex:"Toute protéine s'adsorbe : la BSA prendrait la place de l'antigène."},
+ {id:"c4",tag:"tap",src:"comp",q:"Plaque de tapissage laissée découverte une nuit :",o:["Aucun effet","Évaporation, effet de bord, puits secs","Meilleure fixation","Contamination par le conjugué"],a:1,ex:"On couvre toujours la plaque pendant les incubations."},
+ {id:"b1",tag:"satlav",src:"comp",q:"Sans saturation, on obtient surtout :",o:["Des faux négatifs","Un bruit de fond et des faux positifs","Un tapis de TPHA","Rien"],a:1,ex:"Ac et conjugué collent aux sites libres du plastique."},
+ {id:"b2",tag:"satlav",src:"comp",q:"Le lavage le plus critique de l'ELISA est celui :",o:["Après le tapissage","Après la saturation","Après le conjugué","Après l'arrêt"],a:2,ex:"Le conjugué libre restant produit de la couleur : faux positif."},
+ {id:"r1",tag:"revel",src:"comp",q:"Le H₂SO₄ sert à :",o:["Laver","Arrêter la réaction enzymatique","Saturer","Tapisser"],a:1,ex:"Il dénature la peroxydase ; le TMB passe du bleu au jaune, lu à 450 nm."},
+ {id:"r2",tag:"revel",src:"comp",q:"La DO lue est proportionnelle à :",o:["La quantité d'antigène tapissé seulement","La quantité d'anticorps spécifiques du sérum","Le volume de H₂SO₄","La température"],a:1,ex:"Plus il y a d'Ac fixés, plus de conjugué, plus de produit coloré."},
+ {id:"d1",tag:"dilS",src:"comp",q:"20 µL de sérum + 180 µL de diluant : dilution ?",o:["1/9","1/10","1/20","1/180"],a:1,ex:"FD = 200 / 20 = 10 → 1/10."},
+ {id:"d2",tag:"conv",src:"comp",q:"2 mg/mL = ? µg/mL",o:["0,002","20","200","2000"],a:3,ex:"1 mg = 1000 µg."},
+ {id:"d3",tag:"cumul",src:"comp",q:"Cascade de raison 2, puits 1 = 1/2. Le puits 5 est à :",o:["1/10","1/16","1/32","1/64"],a:2,ex:"2⁵ = 32."},
+ {id:"d4",tag:"vol",src:"comp",q:"Cascade de raison 4 avec 25 µL transférés : volume de diluant par puits ?",o:["25 µL","50 µL","75 µL","100 µL"],a:2,ex:"(r − 1) × 25 = 75 µL."},
+ {id:"d5",tag:"dilC",src:"comp",q:"Principal inconvénient de la dilution en cascade :",o:["Elle consomme beaucoup de réactif","Une erreur se propage aux puits suivants","Elle ne donne qu'une concentration","Elle est impossible en plaque"],a:1,ex:"Chaque puits dépend du précédent."},
+ {id:"d6",tag:"cumul",src:"comp",q:"Sérum au 1/20, puis 25 µL + 75 µL d'hématies : dilution finale ?",o:["1/24","1/60","1/80","1/95"],a:2,ex:"Les facteurs se multiplient : 20 × 4 = 80."}
+];
+
+/* Questions ouvertes (entraînement + épreuve 5) */
+const OPEN=[
+ {id:"o1",tag:"tap",q:"Expliquer le rôle du tampon carbonate pH 9,6 lors du tapissage.",p:2,model:"Il fixe le pH et la force ionique ; à pH 9,6 la plupart des protéines exposent leurs zones hydrophobes, ce qui favorise leur adsorption passive au polystyrène. Il ne contient ni protéine ni détergent pour éviter la compétition.",crit:[["pH favorisant l'adsorption",1,[["adsorption","fix","hydrophobe"]]],["Pas d'autre protéine / compétition",1,[["competition","sans proteine","pas de bsa","pas de tween","aucune"]]]]},
+ {id:"o2",tag:"satlav",q:"Pourquoi la saturation est-elle indispensable ?",p:2,model:"Après le tapissage, il reste des sites libres sur le plastique. La BSA les occupe ; sinon les anticorps du sérum et le conjugué s'y fixeraient de façon non spécifique, donnant un bruit de fond et des faux positifs.",crit:[["Sites libres occupés par BSA/lait",1,[["site","libre"],["bsa","lait","proteine"]]],["Évite fixation non spécifique / faux positifs",1,[["non specifique","faux positif","bruit"]]]]},
+ {id:"o3",tag:"tphaT",q:"Rôle des hématies témoins dans le TPHA.",p:2,model:"Hématies non sensibilisées : elles doivent donner un bouton. Si elles agglutinent, il y a une agglutination non spécifique et le résultat est ininterprétable.",crit:[["Non sensibilisées, bouton attendu",1,[["non sensibilis","sans antigene"],["bouton"]]],["Non spécifique → ininterprétable",1,[["non specifique","ininterpret"]]]]},
+ {id:"o4",tag:"tphaTit",q:"Définir le titre d'un TPHA et dire comment on le détermine.",p:2,model:"C'est l'inverse de la plus forte dilution du sérum qui donne encore une agglutination nette (≥ 1+). On fait une cascade de raison 2 à partir de 1/80 et on repère le dernier puits positif ; un ± ne compte pas.",crit:[["Plus forte dilution encore positive",1.5,[["plus forte","derniere","plus grande"],["dilution"]]],["Cascade / ± exclu",0.5,[["cascade","serie","±","douteux"]]]]},
+ {id:"o5",tag:"dilC",q:"Expliquer comment réaliser une dilution en cascade de raison 2 sur 5 puits.",p:2,model:"Même volume de diluant (ex. 50 µL) dans chaque puits ; ajouter 50 µL de solution dans le puits 1, mélanger, transférer 50 µL au puits 2, et ainsi de suite ; jeter 50 µL du dernier. Dilutions 1/2, 1/4, 1/8, 1/16, 1/32.",crit:[["Diluant puis transferts successifs avec mélange",1,[["diluant"],["transfer","prelev"],["melang","homogen"]]],["Dilutions 1/2 → 1/32 et surplus jeté",1,[["32"],["jet"]]]]},
+ {id:"o6",tag:"elisaP",q:"Donner le principe de l'ELISA indirect.",p:2,model:"Antigène fixé sur une plaque ; les anticorps spécifiques du sérum s'y fixent ; un anticorps anti-IgG humaine couplé à une enzyme se fixe sur eux ; l'enzyme transforme un substrat en produit coloré dont la DO est proportionnelle à la quantité d'anticorps.",crit:[["Ag fixé + Ac du patient",0.75,[["antigene"],["anticorps"]]],["Conjugué enzymatique anti-IgG",0.75,[["conjug","anti-ig","enzyme","peroxydase"]]],["Substrat → couleur, DO proportionnelle",0.5,[["substrat","couleur","densite optique","do "]]]]}
+];
+/* ===================== OUTILS ===================== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function fmt(x,max=4){if(x===null||x===undefined||!isFinite(x))return"—";const r=+(+x).toPrecision(6);let s=(Math.abs(r)>=1e6||(Math.abs(r)<1e-4&&r!==0))?r.toExponential(2):(+r.toFixed(max)).toString();return s.replace(".",",")}
+const fint=x=>Math.round(x).toLocaleString("fr-FR");
+function pnum(v){if(v===null||v===undefined)return NaN;let s=String(v).trim().replace(/\s/g,"").replace(",",".");if(s==="")return NaN;const m=s.match(/^1\/(\d+(\.\d+)?)$/);if(m)return +m[1];return Number(s)}
+const near=(v,a)=>isFinite(v)&&Math.abs(v-a)<=Math.max(1e-9,Math.abs(a)*0.015);
+
+/* ===================== MÉMOIRE (navigateur) ===================== */
+const KEY="tp-tam-elisa-tpha-v2";
+const blank=()=>({tags:{},qcm:{},seen:{},dil:{},tpha:{},exams:[],errs:{},sess:{},bag:{},order:0,feyn:{},sujet:{},drafts:{}});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}updateProgress()}
+function rec(tag,ok,w=1){if(!tag)return;const t=S.tags[tag]||(S.tags[tag]={ok:0,ko:0});ok?t.ok+=w:t.ko+=w}
+function err(type){S.errs[type]=(S.errs[type]||0)+1}
+
+/* ===================== CLAUDE (capacité sample) ===================== */
+let SAMPLE=null;
+(async()=>{try{const s=await window.claude?.use?.("sample");if(s){SAMPLE=s;document.body.classList.add("has-claude")}}catch(e){}})();
+function claudeErr(e){const c=e&&e.code;if(c==="not_granted"||c==="sampling_disabled"||c==="not_declared"||c==="capability_disabled"){document.body.classList.remove("has-claude");SAMPLE=null;return"La correction par Claude n'est pas autorisée ici : utilise la correction automatique."}
+ if(c==="rate_limited")return"Trop de demandes pour l'instant : réessaie dans un moment.";if(c==="cancelled")return"";return"La correction par Claude n'a pas abouti. Réessaie ou utilise la correction automatique."}
+const PROF="Tu es professeur universitaire de techniques d'analyses médicales (immunologie, sérologie de la syphilis, ELISA, TPHA). Tu corriges en français un étudiant de licence, de façon exigeante mais juste. Les valeurs de protocole (volumes, pH, temps) peuvent varier selon l'enseignant : ne pénalise pas une valeur différente si elle est plausible et justifiée.";
+
+/* ===================== NOTATION PAR MOTS-CLÉS (secours) ===================== */
+function kwGrade(ans,crit){const a=norm(ans);let tot=0;const det=crit.map(([c,p,groups])=>{const hit=groups.filter(g=>g.some(k=>a.includes(norm(k)))).length;const got=groups.length?Math.round(p*hit/groups.length*4)/4:0;tot+=got;return{c,p,got}});return{tot,det}}
+async function claudeGrade(items){
+ const body=items.map((it,i)=>`### Question ${i+1} (${it.p} points)\n${it.q}\nBarème : ${it.crit.map(c=>`${c[0]} (${c[1]} pt)`).join(" ; ")}\nRéponse modèle : ${it.model}\nRéponse de l'étudiant : ${it.answer||"(vide)"}`).join("\n\n");
+ const prompt=`${PROF}\n\nNote chaque réponse selon son barème (quarts de point autorisés, jamais plus que le maximum). Une réponse vide vaut 0.\n\n${body}\n\nRéponds uniquement avec un tableau JSON, un objet par question, dans l'ordre : [{"note": nombre, "criteres": [{"critere": "texte", "obtenu": nombre}], "commentaire": "2 phrases max : ce qui est juste et ce qui manque", "a_corriger": "la phrase ou le mot-clé à ajouter pour avoir tous les points"}]`;
+ const r=await SAMPLE.json(prompt,{modelTier:"default"});
+ if(!Array.isArray(r))throw{code:"invalid_json"};
+ return r.map((x,i)=>({tot:Math.max(0,Math.min(items[i].p,+x.note||0)),det:(x.criteres||[]).map(c=>({c:c.critere,got:+c.obtenu||0})),com:x.commentaire||"",fix:x.a_corriger||""}));
+}
+
+/* ===================== ROUTAGE ===================== */
+$("#tabs").innerHTML=TABS.map(([k,l],i)=>`<a href="#${k}" data-k="${k}"><span class="n">${i+1}</span>${l}</a>`).join("");
+function route(){let k=(location.hash||"#accueil").slice(1);if(!TABS.some(t=>t[0]===k))k="accueil";
+ $$("section.view").forEach(s=>s.classList.toggle("on",s.dataset.view===k));
+ $$("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.k===k?"page":"false"));
+ S.seen[k]=1;save();window.scrollTo(0,0);
+ const a=$(`#tabs a[data-k="${k}"]`);a&&a.scrollIntoView({block:"nearest",inline:"nearest"});
+ if(k==="accueil")renderOverview();}
+window.addEventListener("hashchange",route);
+
+/* ===================== PROGRESSION ===================== */
+function modProgress(m){
+ const n=o=>Object.keys(o||{}).length;
+ switch(m){
+  case"accueil":return S.seen.accueil?1:0;
+  case"syphilis":{const q=QCM.filter(x=>x.tag==="syph"||x.tag==="tests").filter(x=>S.qcm[x.id]).length;return Math.min(1,(S.seen.syphilis?.4:0)+q/7*.6)}
+  case"elisa":return Math.min(1,(S.seen.elisa?.3:0)+(S.order?.4:0)+(S.feyn.tapissage?.3:0));
+  case"dilutions":return Math.min(1,n(S.dil)/5);
+  case"tpha":return Math.min(1,Object.values(S.tpha).filter(Boolean).length/TPHA_CASES.length);
+  case"cr":return Math.min(1,n(S.sujet)/3);
+  case"participer":return S.seen.participer?1:0;
+  case"entrainement":return Math.min(1,n(S.qcm)/QCM.length);
+  case"examen":return Math.min(1,S.exams.length?(S.exams.some(e=>e.score>=14)?1:.6):0);
+  case"fiche":return S.seen.fiche?1:0;}return 0}
+function updateProgress(){const v=TABS.map(t=>modProgress(t[0]));const g=Math.round(v.reduce((a,b)=>a+b,0)/v.length*100);$("#gProg").style.width=g+"%";$("#gProgT").textContent=g+" %"}
+function renderOverview(){
+ $("#modProg").innerHTML=TABS.map(([k,l])=>{const p=Math.round(modProgress(k)*100);return`<div class="statrow" style="grid-template-columns:minmax(0,1fr) 110px 44px"><a href="#${k}" style="color:inherit;text-decoration:none">${l}</a><div class="bar"><i style="width:${p}%"></i></div><span class="mono small">${p} %</span></div>`}).join("")+
+ (S.exams.length?`<p class="small" style="margin-top:8px">Dernier examen blanc : <b class="mono">${fmt(S.exams[S.exams.length-1].score,2)}/20</b> · meilleur : <b class="mono">${fmt(Math.max(...S.exams.map(e=>e.score)),2)}/20</b></p>`:"");
+ $("#modCards").innerHTML=TABS.map(([k,l],i)=>`<a class="mod" href="#${k}"><span class="n">${String(i+1).padStart(2,"0")}</span><b>${l}</b><span class="small muted">${MODS[k]}</span></a>`).join("");
+}
+$("#resetAll").addEventListener("click",()=>{$("#resetConfirm").innerHTML=`<div class="warn">Effacer toute ta progression, tes notes et tes brouillons ? <button class="btn sm" id="rsYes">Oui, effacer</button> <button class="btn sm" id="rsNo">Annuler</button></div>`;
+ $("#rsYes").onclick=()=>{S=blank();save();location.reload()};$("#rsNo").onclick=()=>$("#resetConfirm").innerHTML=""});
+["c1","c2","c3","c4"].forEach(id=>{const el=$("#"+id);el.checked=!!S.bag[id];el.addEventListener("change",()=>{S.bag[id]=el.checked;save()})});
+
+/* Valeurs de séance */
+const SESS=[["agStock","Antigène stock (valeur)"],["agUnit","Unité du stock"],["agCoat","Concentration de tapissage (µg/mL)"],["vWell","Volume par puits (µL)"],["buffer","Tampon de tapissage"],["coatTime","Temps / température de tapissage"],["raison","Raison de la cascade"],["vTr","Volume transféré (µL)"],["tphaDil","TPHA : dilutions utilisées"],["tphaTime","TPHA : temps de lecture"]];
+$("#sessFields").innerHTML=SESS.map(([k,l])=>`<label class="field" for="se-${k}">${l}<input type="text" id="se-${k}" value="${esc(S.sess[k]||"")}" placeholder="donné en TP"></label>`).join("");
+SESS.forEach(([k])=>$("#se-"+k).addEventListener("input",e=>{S.sess[k]=e.target.value;save();$("#sessSaved").textContent="Enregistré dans ce navigateur."}));
+
+/* ===================== DESSINS ===================== */
+function wellSVG(g,size=56){const c=29;let inner="";
+ if(g===0)inner=`<circle cx="${c}" cy="${c}" r="6.5" style="fill:var(--cell)"/>`;
+ else if(g===0.5)inner=`<circle cx="${c}" cy="${c}" r="9" style="fill:none;stroke:var(--cell);stroke-width:4"/><circle cx="${c}" cy="${c}" r="3" style="fill:var(--cell2)"/>`;
+ else{const R={1:12,2:16,3:20,4:23.5}[g];const ring=g<=2?`<circle cx="${c}" cy="${c}" r="${R}" style="fill:none;stroke:var(--cell);stroke-width:${g===1?3:2}"/>`:"";let d="";const n=g*14;for(let i=0;i<n;i++){const a=i*2.399,rr=R*Math.sqrt((i+.5)/n)*.92;d+=`<circle cx="${(c+rr*Math.cos(a)).toFixed(1)}" cy="${(c+rr*Math.sin(a)).toFixed(1)}" r="1.1" style="fill:var(--cell)"/>`}inner=`<circle cx="${c}" cy="${c}" r="${R}" style="fill:var(--cell2);opacity:.85"/>${d}${ring}`}
+ return`<svg viewBox="0 0 58 58" width="${size}" height="${size}" aria-hidden="true"><circle cx="29" cy="29" r="27" style="fill:var(--well);stroke:var(--line);stroke-width:1.5"/>${inner}</svg>`}
+$("#legend").innerHTML=[[4,"4+","Tapis sur tout le fond, bords parfois repliés"],[3,"3+","Tapis couvrant presque tout le fond"],[2,"2+","Tapis plus petit, anneau rouge diffus"],[1,"1+","Petit tapis entouré d'un anneau : encore positif"],[0.5,"±","Anneau à centre clair : douteux"],[0,"−","Bouton compact, bord net : négatif"]].map(([g,k,t])=>`<figure>${wellSVG(g,68)}<b>${k}</b><span class="muted">${t}</span></figure>`).join("");
+
+(function elisaSvg(){const steps=["1. Ag tapissé","2. Saturation","3. Ac du patient","4. Conjugué","5. Substrat → couleur"];let s="";
+ steps.forEach((t,i)=>{const x=12+i*142,w=126,base=182;
+  s+=`<text x="${x+w/2}" y="20" text-anchor="middle" style="font-weight:700;font-size:12px">${t}</text><path d="M${x} 40 v130 q0 18 18 18 h${w-36} q18 0 18 -18 v-130" style="fill:${i===4?"var(--stop-soft)":"var(--surface)"};stroke:var(--muted);stroke-width:1.5"/>`;
+  for(let j=0;j<4;j++)s+=`<path d="M${x+20+j*26} ${base} l8 -12 l8 12z" style="fill:var(--acc)"/>`;
+  if(i>=1)for(let j=0;j<3;j++)s+=`<rect x="${x+36+j*26}" y="${base-6}" width="8" height="6" rx="2" style="fill:var(--muted);opacity:.6"/>`;
+  if(i>=2)[0,2].forEach(j=>{const ax=x+28+j*26;s+=`<path d="M${ax} ${base-14} v-18 M${ax} ${base-32} l-8 -10 M${ax} ${base-32} l8 -10" style="stroke:var(--hem);stroke-width:3;fill:none;stroke-linecap:round"/>`});
+  if(i>=3)[0,2].forEach(j=>{const ax=x+28+j*26;s+=`<path d="M${ax-8} ${base-44} l-6 -14 M${ax-14} ${base-58} l-7 -8 M${ax-14} ${base-58} l7 -8" style="stroke:var(--good);stroke-width:3;fill:none;stroke-linecap:round"/><circle cx="${ax-21}" cy="${base-72}" r="6" style="fill:var(--stop)"/>`});
+  if(i===4)[0,2].forEach(j=>{const ax=x+7+j*26;for(let m=0;m<5;m++)s+=`<circle cx="${ax+((m*7)%16)-4}" cy="${base-86-m*7}" r="2.6" style="fill:var(--stop);opacity:.8"/>`});});
+ s+=`<g transform="translate(12 212)"><path d="M0 -8 l7 -11 l7 11z" style="fill:var(--acc)"/><text x="18" y="-9" class="lbl">antigène</text><rect x="80" y="-14" width="9" height="7" rx="2" style="fill:var(--muted);opacity:.6"/><text x="95" y="-8" class="lbl">BSA</text><path d="M145 -6 v-8 l-5 -6 M145 -14 l5 -6" style="stroke:var(--hem);stroke-width:2.5;fill:none"/><text x="156" y="-8" class="lbl">IgG du patient</text><path d="M250 -6 v-8 l-5 -6 M250 -14 l5 -6" style="stroke:var(--good);stroke-width:2.5;fill:none"/><circle cx="262" cy="-12" r="4" style="fill:var(--stop)"/><text x="272" y="-8" class="lbl">anti-IgG humaine-HRP</text><circle cx="420" cy="-11" r="3" style="fill:var(--stop)"/><text x="430" y="-8" class="lbl">produit coloré (TMB oxydé)</text></g>`;
+ $("#elisaSvg").innerHTML=s})();
+
+(function cascSvg(){let s="";const n=6;
+ for(let i=0;i<n;i++){const x=60+i*110,cy=105,op=Math.max(.08,1/Math.pow(2,i));
+  s+=`<circle cx="${x}" cy="${cy}" r="34" style="fill:var(--well);stroke:var(--muted);stroke-width:1.5"/><circle cx="${x}" cy="${cy}" r="30" style="fill:var(--hem);opacity:${op.toFixed(2)}"/><text x="${x}" y="${cy+5}" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700">1/${Math.pow(2,i+1)}</text><text x="${x}" y="170" text-anchor="middle" class="lbl">puits ${i+1}</text><text x="${x}" y="186" text-anchor="middle" class="lbl">${i===0?"50 sol. + 50 dil.":"50 dil. + 50 transf."}</text>`;
+  if(i<n-1)s+=`<path d="M${x+20} ${cy-40} Q ${x+55} ${cy-78} ${x+90} ${cy-40}" style="fill:none;stroke:var(--acc);stroke-width:2"/><path d="M${x+90} ${cy-40} l-9 -3 l3 8z" style="fill:var(--acc)"/><text x="${x+55}" y="${cy-70}" text-anchor="middle" class="lbl" style="fill:var(--acc)">50 µL</text>`}
+ const lx=60+(n-1)*110;s+=`<path d="M${lx+28} 75 l30 -22" style="stroke:var(--bad);stroke-width:2"/><text x="${lx+30}" y="44" class="lbl" style="fill:var(--bad)">50 µL jetés</text><text x="10" y="18" class="lbl">Raison 2, diluant dans tous les puits : 50 µL de solution mère dans les 50 µL du puits 1</text>`;
+ $("#cascSvg").innerHTML=s})();
+
+(function tphaCut(){let s="";
+ const well=(x,lab,pos)=>{let g=`<path d="M${x} 40 v70 a70 70 0 0 0 140 0 v-70" style="fill:var(--well);stroke:var(--muted);stroke-width:1.6"/>`;
+  if(pos){for(let i=0;i<46;i++){const t=-1.25+i*2.5/45;const px=x+70+66*Math.sin(t),py=110+62*Math.cos(t);g+=`<circle cx="${px.toFixed(1)}" cy="${(py-4).toFixed(1)}" r="4.2" style="fill:var(--cell2);stroke:var(--cell);stroke-width:.8"/>`}
+   for(let i=0;i<14;i++){const t=-1.1+i*2.2/13;g+=`<path d="M${(x+70+58*Math.sin(t)).toFixed(1)} ${(110+54*Math.cos(t)-4).toFixed(1)} l6 -6 l6 6" style="fill:none;stroke:var(--acc);stroke-width:1.4"/>`}}
+  else{for(let r=0;r<4;r++)for(let c=0;c<6-r;c++){g+=`<circle cx="${x+70-((5-r)*4.2)+c*8.4+(r*0)}" cy="${172-r*7}" r="4.2" style="fill:var(--cell);stroke:var(--cell);stroke-width:.6"/>`}}
+  g+=`<text x="${x+70}" y="24" text-anchor="middle" style="font-weight:700;font-size:13px">${lab}</text>`;return g};
+ s+=well(60,"Positif : tapis",1)+well(400,"Négatif : bouton",0);
+ s+=`<text x="230" y="120" class="lbl">les Ac (bleu) relient</text><text x="230" y="134" class="lbl">les hématies : réseau</text><text x="230" y="148" class="lbl">étalé sur la pente</text>`;
+ s+=`<text x="560" y="120" class="lbl">sans Ac, les hématies</text><text x="560" y="134" class="lbl">roulent au fond du U</text><text x="560" y="148" class="lbl">et s'empilent</text>`;
+ s+=`<text x="360" y="222" text-anchor="middle" class="lbl">Vue de dessus : tapis = grand disque rosé ; bouton = petit point rouge net</text>`;
+ $("#tphaCut").innerHTML=s})();
+
+/* ===================== CONTENUS STATIQUES ===================== */
+$("#docQ").innerHTML=DOCQ.map(([q,a])=>`<details><summary>${q} <span class="src doc">Document</span></summary><div class="ans">${a}</div></details>`).join("");
+$("#tapQ").innerHTML=TAPQ.map(([q,a],i)=>`<details${i<2?" open":""}><summary>${q}</summary><div class="ans">${a}</div></details>`).join("");
+$("#elisaSteps").innerHTML=ELISA_STEPS.map(s=>`<li class="${s.hl?"hl":""}"><div><b class="t">${s.t}${s.hl?' <span class="tag s">ta manipulation probable</span>':""}</b><div class="qfour"><div><span class="k">Quoi</span>${s.q}</div><div><span class="k">Comment</span>${s.c}</div><div class="why2"><span class="k">Pourquoi</span>${s.w}</div><div class="risk"><span class="k">Si c'est mal fait</span>${s.r}</div></div></div></li>`).join("");
+$("#crTypes").innerHTML=CR_TYPES.map((t,i)=>`<details><summary><span class="tag a">${i+1}</span> ${t.t} <span class="muted small">· ex. ${t.q}</span></summary><div class="ans"><div class="qfour"><div><span class="k">Réponse courte (copie)</span>${t.s}</div><div><span class="k">Explication</span>${t.e}</div><div class="why2"><span class="k">Mots-clés indispensables</span>${t.k}</div><div class="risk"><span class="k">Erreurs fréquentes</span>${t.f}</div></div></div></details>`).join("");
+$("#oralList").innerHTML=ORAL.map(([q,a])=>`<details><summary>« ${q} »</summary><div class="ans">${a}</div></details>`).join("");
+
+/* ===================== COMPOSANT : ORDRE ===================== */
+function makeOrder(el,items,{exam=false,onDone}={}){
+ let pool=shuffle(items.map((t,i)=>({t,i}))),seq=[];
+ function draw(res){el.innerHTML=`<p class="small muted" style="margin-top:0">Clique les étapes dans l'ordre. Clique une étape placée pour la retirer.</p><div class="pool">${pool.map((p,j)=>`<button class="piece" data-p="${j}">${p.t}</button>`).join("")||'<span class="small muted">Tout est placé.</span>'}</div><div class="seq" style="margin-top:8px">${seq.map((p,j)=>`<button class="piece ${res?(res[j]?"ok":"ko"):""}" data-s="${j}"><span class="i">${j+1}</span>${p.t}</button>`).join("")||'<span class="small muted">Ta séquence apparaîtra ici.</span>'}</div>${exam?"":`<div class="row" style="margin-top:10px"><button class="btn primary" data-a="chk" ${pool.length?"disabled":""}>Vérifier</button><button class="btn" data-a="rst">Recommencer</button></div><div class="ofb"></div>`}`}
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.p!==undefined){seq.push(pool.splice(+b.dataset.p,1)[0]);draw()}
+  else if(b.dataset.s!==undefined){pool.push(seq.splice(+b.dataset.s,1)[0]);draw()}
+  else if(b.dataset.a==="rst"){pool=shuffle(items.map((t,i)=>({t,i})));seq=[];draw()}
+  else if(b.dataset.a==="chk"){const r=score();draw(r.res);const f=$(".ofb",el);f.innerHTML=`<div class="fb ${r.frac===1?"ok":"ko"}">${r.good}/${items.length} étapes bien placées.${r.frac===1?" Parfait.":" Ordre attendu : "+items.map((t,i)=>`${i+1}. ${t}`).join(" · ")}</div>`;onDone&&onDone(r.frac)}});
+ function score(){const res=seq.map((p,j)=>items[j]===p.t);const good=res.filter(Boolean).length;return{res,good,frac:good/items.length}}
+ draw();return{score,draw}}
+makeOrder($("#orderElisa"),ELISA_ORDER,{onDone:f=>{rec("elisaP",f===1);if(f===1)S.order=1;save()}});
+
+/* ===================== COMPOSANT : FEYNMAN ===================== */
+$$("[data-feynman]").forEach(el=>{const k=el.dataset.feynman,F=FEYN[k];
+ el.innerHTML=`<div class="qt">${F.t}</div><p class="small muted">${F.p}</p><textarea id="fy-${k}" placeholder="Écris avec tes mots, sans recopier.">${esc(S.drafts["fy-"+k]||"")}</textarea><div class="row" style="margin-top:8px"><button class="btn claude needs-claude" data-a="cl">Faire vérifier par Claude</button><button class="btn" data-a="self">Comparer aux idées clés</button></div><div class="fyo"></div>`;
+ const ta=$("textarea",el),out=$(".fyo",el);ta.addEventListener("input",()=>{S.drafts["fy-"+k]=ta.value;save()});
+ el.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const txt=ta.value.trim();
+  if(txt.length<30){out.innerHTML=`<div class="fb ko">Écris au moins 2 ou 3 phrases d'abord.</div>`;return}
+  if(b.dataset.a==="self"){const a=norm(txt);const hits=F.kw.map(g=>g.some(w=>a.includes(norm(w))));const n=hits.filter(Boolean).length;
+   out.innerHTML=`<div class="fb ${n>=5?"ok":n>=3?"mid":"ko"}"><b>${n}/${F.ideas.length} idées clés repérées.</b><ul>${F.ideas.map((t,i)=>`<li>${hits[i]?"✓":"✗"} ${t}</li>`).join("")}</ul><span class="small muted">Repérage par mots-clés : relis ce qui manque et reformule.</span></div>`;S.feyn[k]=Math.max(S.feyn[k]||0,n/F.ideas.length);save();return}
+  if(!SAMPLE)return;b.disabled=true;out.innerHTML=`<div class="fb mid claude-out">Claude lit ton explication…</div>`;
+  try{const prompt=`${PROF}\n\nL'étudiant applique la méthode Feynman. Consigne : ${F.t}. ${F.p}\nIdées attendues : ${F.ideas.join(" ; ")}.\n\nSon explication :\n"""${txt}"""\n\nRéponds en français, en texte simple sans Markdown, en 4 parties courtes : 1) Ce qui est juste. 2) Les erreurs scientifiques (cite-les). 3) Les idées manquantes. 4) Une seule question de vérification pour qu'il reformule le point le plus faible. 120 mots maximum.`;
+   await SAMPLE(prompt,{cache:false,onText:({text})=>{out.firstChild.textContent=text}});S.feyn[k]=Math.max(S.feyn[k]||0,.8);save()}
+  catch(er){out.innerHTML=`<div class="fb ko">${claudeErr(er)}</div>`}finally{b.disabled=false}})});
+
+/* ===================== CALCULATRICES ===================== */
+function inputs(defs){return`<div class="fields">${defs.map(([id,l,v,type])=>type==="sel"?`<label class="field" for="${id}">${l}<select id="${id}">${v}</select></label>`:`<label class="field" for="${id}">${l}<input type="number" id="${id}" value="${v}" step="any" min="0"></label>`).join("")}</div>`}
+$("#calcSimple").innerHTML=inputs([["sC1","C₁ (solution mère)",1],["sU","Unité de C₁",'<option value="1000">mg/mL</option><option value="1">µg/mL</option>',"sel"],["sC2","C₂ voulue (µg/mL)",5],["sV2","V₂ final (mL)",10]])+`<div class="out" id="sOut"></div>`;
+function calcSimple(){const c1=pnum($("#sC1").value)*(+$("#sU").value),c2=pnum($("#sC2").value),v2=pnum($("#sV2").value),o=$("#sOut");
+ if(!(c1>0&&c2>0&&v2>0)){o.textContent="Renseigne des valeurs positives.";return}if(c2>=c1){o.innerHTML="C₂ doit être inférieure à C₁.";return}
+ const v1=c2*v2/c1;o.innerHTML=`V₁ = C₂ × V₂ / C₁ = ${fmt(c2)} × ${fmt(v2)} / ${fmt(c1)} = <span class="big">${fmt(v1*1000)} µL</span> de solution mère + <span class="big">${fmt(v2-v1)} mL</span> de diluant. FD = ${fmt(c1/c2)}.${v1*1000<2?'<div class="warn">Moins de 2 µL : fais une dilution intermédiaire.</div>':""}`}
+["sC1","sU","sC2","sV2"].forEach(id=>$("#"+id).addEventListener("input",calcSimple));calcSimple();
+
+$("#calcCoat").innerHTML=inputs([["cStock","Antigène stock",pnum(S.sess.agStock)||1],["cU","Unité",'<option value="1000">mg/mL</option><option value="1">µg/mL</option>',"sel"],["cTarget","Concentration voulue (µg/mL)",pnum(S.sess.agCoat)||5],["cN","Nombre de puits",96],["cV","Volume par puits (µL)",pnum(S.sess.vWell)||100],["cM","Marge (%)",10]])+`<div class="out" id="cOut"></div>`;
+if(/µg|ug/i.test(S.sess.agUnit||""))$("#cU").value="1";
+function calcCoat(){const cs=pnum($("#cStock").value)*(+$("#cU").value),ct=pnum($("#cTarget").value),n=pnum($("#cN").value),v=pnum($("#cV").value),m=pnum($("#cM").value)||0,o=$("#cOut");
+ if(!(cs>0&&ct>0&&n>0&&v>0)){o.textContent="Renseigne des valeurs positives.";return}if(ct>=cs){o.textContent="La concentration voulue doit être inférieure à celle du stock.";return}
+ const vt=n*v*(1+m/100)/1000,vs=ct*vt/cs*1000;
+ o.innerHTML=`Volume total : <span class="big">${fmt(vt)} mL</span> <span class="small muted">(${fint(n)} × ${fmt(v)} µL + ${fmt(m)} %)</span><br>Antigène : <span class="big">${fmt(vs)} µL</span> · Tampon : <span class="big">${fmt(vt-vs/1000)} mL</span><div class="small" style="margin-top:6px">V₁ = ${fmt(ct)} × ${fmt(vt*1000)} µL / ${fmt(cs)} = ${fmt(vs)} µL · antigène par puits : ${fmt(ct)} µg/mL × ${fmt(v)} µL = <b>${fmt(ct*v)} ng</b></div>${vs<2?`<div class="warn">Volume trop petit pour être précis : dilution intermédiaire au 1/10 d'abord, puis prélève ${fmt(vs*10)} µL.</div>`:""}`}
+["cStock","cU","cTarget","cN","cV","cM"].forEach(id=>$("#"+id).addEventListener("input",calcCoat));calcCoat();
+
+$("#calcCasc").innerHTML=`<div class="row" style="margin-bottom:10px"><span class="small muted">Préréglages :</span><button class="btn sm" data-pre="tpha">TPHA quantitatif</button><button class="btn sm" data-pre="elisa">Sérum ELISA</button><button class="btn sm" data-pre="dec">Au 1/10</button></div>`+inputs([["kD0","Prédilution (1/…)",20],["kR","Raison",2],["kN","Nombre de puits",8],["kV","Volume transféré (µL)",25],["kMode","Puits 1",'<option value="pur">reçoit la solution seule</option><option value="dil">contient aussi du diluant</option>',"sel"],["kF","Facteur ajouté après (1/…)",4],["kC0","Concentration de départ (optionnel)",""]])+`<p class="small" id="kHow"></p><div class="tbl"><table id="kTab"></table></div>`;
+function calcCasc(){const d0=pnum($("#kD0").value)||1,r=pnum($("#kR").value),n=Math.min(12,Math.max(1,Math.round(pnum($("#kN").value)||1))),v=pnum($("#kV").value),mode=$("#kMode").value,f=pnum($("#kF").value)||1,c0=pnum($("#kC0").value);
+ if(!(r>1&&v>0)){$("#kTab").innerHTML="";$("#kHow").textContent="La raison doit être supérieure à 1.";return}const dil=v*(r-1);
+ let how=mode==="pur"?`Mettre <b>${fmt(dil)} µL</b> de diluant dans les puits 2 à ${n} et <b>${fmt(v*r)} µL</b> de solution${d0>1?` prédiluée au 1/${fmt(d0)}`:""} dans le puits 1. Transférer <b>${fmt(v)} µL</b> de puits en puits en mélangeant, jeter ${fmt(v)} µL du puits ${n}.`:`Mettre <b>${fmt(dil)} µL</b> de diluant dans les puits 1 à ${n}. Ajouter <b>${fmt(v)} µL</b> de solution${d0>1?` prédiluée au 1/${fmt(d0)}`:""} au puits 1, transférer ${fmt(v)} µL de puits en puits, jeter ${fmt(v)} µL du puits ${n}.`;
+ if(f>1)how+=` Puis ajouter le réactif qui dilue encore au 1/${fmt(f)}.`;$("#kHow").innerHTML=how;
+ let h=`<tr><th>Puits</th><th>Dilution</th>${f>1?`<th>Finale (× ${fmt(f)})</th>`:""}${isFinite(c0)?"<th>Concentration</th>":""}<th>Calcul</th></tr>`;
+ for(let k=1;k<=n;k++){const e=mode==="pur"?k-1:k,D=d0*Math.pow(r,e),DF=D*f;h+=`<tr><td class="mono">${k}</td><td class="mono">1/${fint(D)}</td>${f>1?`<td class="mono"><b>1/${fint(DF)}</b></td>`:""}${isFinite(c0)?`<td class="mono">${fmt(c0/DF)}</td>`:""}<td class="mono small">${fmt(d0)} × ${fmt(r)}<sup>${e}</sup>${f>1?` × ${fmt(f)}`:""}</td></tr>`}
+ $("#kTab").innerHTML=h}
+["kD0","kR","kN","kV","kMode","kF","kC0"].forEach(id=>$("#"+id).addEventListener("input",calcCasc));
+$$("[data-pre]").forEach(b=>b.addEventListener("click",()=>{const p={tpha:[20,2,8,25,"pur",4,""],elisa:[100,2,8,50,"pur",1,""],dec:[1,10,6,100,"dil",1,""]}[b.dataset.pre];["kD0","kR","kN","kV","kMode","kF","kC0"].forEach((id,i)=>$("#"+id).value=p[i]);calcCasc()}));calcCasc();
+
+/* ===================== GÉNÉRATEUR D'EXERCICES DE DILUTION ===================== */
+const LEVELS=[
+ {k:1,n:"Niveau 1 · Dilution simple"},{k:2,n:"Niveau 2 · Cascade de raison 2"},{k:3,n:"Niveau 3 · Raison variable"},{k:4,n:"Niveau 4 · Conversion d'unités"},{k:5,n:"Niveau 5 · Examen : cascade TPHA"}];
+function genDil(L){
+ if(L===1){let C0,d,V;do{C0=pick([100,200,500,50]);d=pick([2,4,5,10,20,25,50]);V=pick([1000,500,200,2000])}while((V/d)%1);
+  const Vp=V/d;return{L,st:`Solution mère à <b>${C0} µg/mL</b>. Prépare <b>${V} µL</b> d'une dilution au <b>1/${d}</b>.`,cols:[["vp","Volume à prélever","µL","vol"],["vd","Volume de diluant","µL","vol"],["fd","Facteur de dilution","","dilS"],["c","Concentration obtenue","µg/mL","dilS"]],
+   wells:[{vp:Vp,vd:V-Vp,fd:d,c:C0/d,ex:`V<sub>prélevé</sub> = V<sub>final</sub> / FD = ${V} / ${d} = <b>${fmt(Vp)} µL</b> ; diluant = ${V} − ${fmt(Vp)} = <b>${fmt(V-Vp)} µL</b> ; FD = <b>${d}</b> ; C = ${C0} / ${d} = <b>${fmt(C0/d)} µg/mL</b>.`}],r:d,C0,unit:"µg/mL"}}
+ if(L===2||L===3){const r=L===2?2:pick([3,4,5,10]),n=L===2?5:4;const Vt=r===10?pick([50,100]):L===2?pick([50,100]):pick([20,25,50]);const C0=L===2?pick([64,128,256,320]):{3:810,4:512,5:1250,10:10000}[r];
+  const wells=[];for(let k=1;k<=n;k++){const FD=Math.pow(r,k);wells.push({vp:Vt,vd:Vt*(r-1),fd:FD,c:C0/FD,ex:`Prélever <b>${Vt} µL</b> ${k===1?"de solution mère":"du puits "+(k-1)+" (après mélange)"} dans <b>${Vt*(r-1)} µL</b> de diluant [(r − 1) × ${Vt}]. FD = ${r}<sup>${k}</sup> = <b>${fint(FD)}</b> ; C = ${fmt(C0)} / ${fint(FD)} = <b>${fmt(C0/FD)} µg/mL</b>.`})}
+  return{L,st:`Solution mère à <b>${fmt(C0)} µg/mL</b>. Dilution en cascade de <b>raison ${r}</b> sur <b>${n} puits</b>. Chaque puits contient du diluant ; on transfère <b>${Vt} µL</b> à chaque étape (puits 1 ← solution mère) et on jette ${Vt} µL du dernier puits.`,cols:[["vp","Volume prélevé","µL","vol"],["vd","Volume de diluant","µL","vol"],["fd","FD cumulé","","cumul"],["c","Concentration","µg/mL","dilC"]],wells,r,C0,unit:"µg/mL"}}
+ if(L===4){const C0mg=pick([0.5,1,2]),pre=pick([[10,90],[20,180],[50,450],[10,190],[25,225]]),r=pick([2,4]),Vt=r===4?25:50,n=4;const FD0=(pre[0]+pre[1])/pre[0],C0=C0mg*1000,Cp=C0/FD0;
+  const wells=[];for(let k=1;k<=n;k++){const FD=FD0*Math.pow(r,k);wells.push({vp:Vt,vd:Vt*(r-1),fd:FD,c:C0/FD,ex:`${Vt} µL ${k===1?"de la prédilution":"du puits "+(k-1)} + ${Vt*(r-1)} µL de diluant. FD = ${fmt(FD0)} × ${r}<sup>${k}</sup> = <b>${fint(FD)}</b> ; C = ${fint(C0)} µg/mL / ${fint(FD)} = <b>${fmt(C0/FD)} µg/mL</b>.`})}
+  return{L,st:`Antigène stock à <b>${fmt(C0mg)} mg/mL</b>. On fait une prédilution : <b>${pre[0]} µL</b> de stock + <b>${pre[1]} µL</b> de diluant. Puis cascade de <b>raison ${r}</b> sur ${n} puits contenant du diluant (transfert de <b>${Vt} µL</b>, puits 1 ← prédilution). Donne les concentrations en <b>µg/mL</b>. Les FD sont cumulés depuis le stock.`,
+   extra:[{k:"fd0",l:"FD de la prédilution",a:FD0,tag:"dilS",ex:`FD₀ = (${pre[0]} + ${pre[1]}) / ${pre[0]} = <b>${fmt(FD0)}</b>`},{k:"cp",l:"Concentration de la prédilution (µg/mL)",a:Cp,tag:"conv",ex:`${fmt(C0mg)} mg/mL = ${fint(C0)} µg/mL ; ${fint(C0)} / ${fmt(FD0)} = <b>${fmt(Cp)} µg/mL</b>`}],
+   cols:[["vp","Volume prélevé","µL","vol"],["vd","Volume de diluant","µL","vol"],["fd","FD cumulé","","cumul"],["c","Concentration","µg/mL","conv"]],wells,r,C0,unit:"µg/mL"}}
+ /* L5 : TPHA */
+ const n=6,pos=pick([2,3,4,5]);const wells=[];
+ for(let k=1;k<=n;k++){const FD=20*Math.pow(2,k-1);wells.push({vp:k===1?50:25,vd:k===1?0:25,fd:FD,ff:FD*4,ex:k===1?`Puits 1 : <b>50 µL</b> de sérum prédilué, <b>0 µL</b> de diluant (on en transfère 25 µL). FD = <b>20</b> ; après 75 µL d'hématies dans 25 µL : × 4 → <b>1/80</b>.`:`25 µL du puits ${k-1} + 25 µL de diluant. FD = 20 × 2<sup>${k-1}</sup> = <b>${fint(FD)}</b> ; finale × 4 = <b>1/${fint(FD*4)}</b>.`})}
+ const reads=wells.map((w,i)=>i<pos?Math.max(1,4-Math.max(0,i-(pos-4))):(i===pos?pick([0.5,0]):0));reads[pos-1]=1;
+ return{L,st:`Sérum prédilué : <b>10 µL</b> de sérum + <b>190 µL</b> de diluant. Puits 1 : <b>50 µL</b> de sérum prédilué seul. Puits 2 à ${n} : <b>25 µL</b> de diluant. Transfert de <b>25 µL</b> de puits en puits, 25 µL jetés du puits ${n}. Puis <b>75 µL</b> d'hématies sensibilisées dans chaque puits.`,
+  extra:[{k:"fd0",l:"Dilution du sérum prédilué (1/…)",a:20,tag:"dilS",ex:`(10 + 190) / 10 = <b>20</b> → 1/20`}],
+  cols:[["vp","Volume déposé / prélevé","µL","vol"],["vd","Volume de diluant","µL","vol"],["fd","FD avant hématies","","cumul"],["ff","FD final (après hématies)","","cumul"]],wells,reads,
+  extra2:{k:"tit",l:"Lecture ci-dessous : titre (1/…)",a:wells[pos-1].ff,tag:"tphaTit",ex:`Dernier puits ≥ 1+ : puits ${pos} → <b>titre = 1/${fint(wells[pos-1].ff)}</b>${reads[pos]===0.5?" (le ± suivant ne compte pas)":""}.`},r:2}}
+
+function makeDilLab(el,{levels=[1,2,3,4,5],exam=false,fixed=null,onScore}={}){
+ let cur=fixed||genDil(levels[0]);let lvl=cur.L;
+ function draw(){const ex=cur;
+  const head=exam?"":`<div class="row" style="margin-bottom:10px">${levels.map(l=>`<button class="btn sm" data-l="${l}" aria-pressed="${l===lvl}">${LEVELS[l-1].n}${S.dil[l]?" ✓":""}</button>`).join("")}</div>`;
+  const xtra=[...(ex.extra||[])].map(x=>`<label class="field" for="x-${x.k}-${el.id}">${x.l}<input class="num" type="text" inputmode="decimal" id="x-${x.k}-${el.id}" data-x="${x.k}"></label>`).join("");
+  const plate=ex.reads?`<div class="svgbox" style="margin:8px 0"><div class="plate">${ex.reads.map((g,i)=>`<figure>${wellSVG(g)}<span>puits ${i+1}</span></figure>`).join("")}<span class="sep"></span><figure>${wellSVG(0)}<span>témoin hém.</span></figure></div></div>`:"";
+  el.innerHTML=`${head}<div class="panel" style="background:var(--sunk);border:0;margin-bottom:10px">${ex.st}</div>${xtra?`<div class="fields">${xtra}</div>`:""}
+  <div class="tbl"><table class="dtab"><tr><th>Puits</th>${ex.cols.map(c=>`<th>${c[1]}${c[2]?` <span class="muted">(${c[2]})</span>`:""}</th>`).join("")}</tr>${ex.wells.map((w,i)=>`<tr><td class="mono">${i+1}</td>${ex.cols.map(c=>`<td><input class="num" type="text" inputmode="decimal" data-w="${i}" data-c="${c[0]}" aria-label="Puits ${i+1} ${c[1]}"></td>`).join("")}</tr>`).join("")}</table></div>
+  ${plate}${ex.extra2?`<div class="fields"><label class="field" for="x-tit-${el.id}">${ex.extra2.l}<input class="num" type="text" inputmode="decimal" id="x-tit-${el.id}" data-x2="1"></label></div>`:""}
+  <p class="small muted">Écris les facteurs de dilution comme un nombre (20) ou une fraction (1/20). Virgule ou point acceptés.</p>
+  ${exam?"":`<div class="row"><button class="btn primary" data-a="chk">Corriger</button><button class="btn" data-a="new">Nouvel exercice</button><button class="btn" data-a="sol">Voir la solution</button></div><div class="dfb"></div>`}`}
+ function grade(show=true){const ex=cur;let ok=0,tot=0;const errs=[];
+  (ex.extra||[]).forEach(x=>{const inp=$(`[data-x="${x.k}"]`,el);const v=pnum(inp.value);const g=near(v,x.a);tot++;if(g)ok++;else errs.push(x.tag);if(show)inp.parentElement.style.color=g?"var(--good)":"var(--bad)";rec(x.tag,g);if(!g&&x.k==="cp"&&(near(v*1000,x.a)||near(v/1000,x.a)))err("conv")});
+  ex.wells.forEach((w,i)=>ex.cols.forEach(([c,,,tag])=>{const inp=$(`[data-w="${i}"][data-c="${c}"]`,el);const v=pnum(inp.value);const g=near(v,w[c]);tot++;if(g)ok++;
+   if(show)inp.parentElement.className=g?"ok":"ko";rec(tag,g,.25);
+   if(!g&&isFinite(v)){if((c==="fd"||c==="ff")&&i>0&&(near(v,ex.r*(i+1))||near(v,ex.r)))err("cumul");if(c==="c"&&(near(v*1000,w[c])||near(v/1000,w[c])))err("conv");if(c==="vd"&&near(v,w.vp)&&w.vd!==w.vp)err("vol")}
+   if(!g)errs.push(tag)}));
+  if(ex.extra2){const inp=$(`[data-x2]`,el);const v=pnum(inp.value);const g=near(v,ex.extra2.a);tot++;if(g)ok++;else errs.push("tphaTit");rec("tphaTit",g);if(show)inp.parentElement.style.color=g?"var(--good)":"var(--bad)"}
+  return{ok,tot,frac:tot?ok/tot:0,errs}}
+ function solution(){const ex=cur;return`<ol>${(ex.extra||[]).map(x=>`<li>${x.ex}</li>`).join("")}${ex.wells.map((w,i)=>`<li><b>Puits ${i+1}.</b> ${w.ex}</li>`).join("")}${ex.extra2?`<li>${ex.extra2.ex}</li>`:""}</ol>`}
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.l){lvl=+b.dataset.l;cur=genDil(lvl);draw()}
+  else if(b.dataset.a==="new"){cur=genDil(lvl);draw()}
+  else if(b.dataset.a==="sol"){$(".dfb",el).innerHTML=`<div class="fb mid"><b>Solution détaillée</b>${solution()}</div>`}
+  else if(b.dataset.a==="chk"){const r=grade(true);const p=Math.round(r.frac*100);if(r.frac>=.9){S.dil[lvl]=1}save();onScore&&onScore(r);
+   const hint=[];if(r.errs.includes("cumul"))hint.push("Les FD se <b>multiplient</b> : le puits n est à r<sup>n</sup>, pas à r × n.");if(r.errs.includes("conv"))hint.push("Vérifie la conversion : 1 mg/mL = 1000 µg/mL.");if(r.errs.includes("vol"))hint.push("Diluant = (r − 1) × volume transféré.");
+   $(".dfb",el).innerHTML=`<div class="fb ${r.frac>=.9?"ok":r.frac>=.5?"mid":"ko"}"><b>${r.ok}/${r.tot} réponses justes (${p} %).</b>${hint.length?`<ul>${hint.map(h=>`<li>${h}</li>`).join("")}</ul>`:""}<details style="margin-top:8px;background:transparent"><summary>Correction étape par étape</summary>${solution()}</details>${r.frac>=.9?"":'<p class="small" style="margin:6px 0 0">Corrige les cases en rouge puis clique à nouveau sur « Corriger », ou prends un nouvel exercice du même niveau.</p>'}</div>`}});
+ draw();return{grade,solution,get ex(){return cur}}}
+makeDilLab(Object.assign($("#dilLab"),{id:"dilLab"}));
+
+/* ===================== COMPOSANT : CAS TPHA ===================== */
+function plateHTML(k){const kit=`<span class="sep"></span><figure>${wellSVG(k.kp)}<span>témoin +</span></figure><figure>${wellSVG(k.kn)}<span>témoin −</span></figure>`;
+ const test=k.kind==="qual"?`<figure>${wellSVG(k.t[0])}<span>hém. test<br>1/80</span></figure>`:k.t.map((g,j)=>`<figure>${wellSVG(g)}<span>1/${DIL80[j]}</span></figure>`).join("");
+ return`<div class="svgbox" style="margin:8px 0"><div class="plate">${test}<span class="sep"></span><figure>${wellSVG(k.c)}<span>hém. témoins<br>1/80</span></figure>${kit}</div></div>`}
+function tphaForm(k,uid){return`<div class="opts" role="radiogroup">${Object.entries(RES_LBL).map(([v,l])=>`<label class="opt"><input type="radio" name="r-${uid}" value="${v}"> ${l}</label>`).join("")}</div>${k.kind==="quant"?`<label class="field" for="tit-${uid}" style="max-width:260px">Titre<select id="tit-${uid}"><option value="">— choisir —</option><option value="0">pas de titre</option>${DIL80.map(d=>`<option value="${d}">1/${d}</option>`).join("")}<option value="10240">≥ 1/10240</option></select></label>`:""}`}
+function tphaRead(k,uid,root){const r=$(`input[name="r-${uid}"]:checked`,root);const t=k.kind==="quant"?$(`#tit-${uid}`,root).value:"";return{r:r?r.value:"",t}}
+function tphaScore(k,a){const okR=a.r===k.res;const okT=k.kind!=="quant"?true:(k.res==="pos"?+a.t===k.tit:(a.t===""||a.t==="0"));return{okR,okT}}
+function tphaTag(k){return k.kind==="quant"?"tphaTit":(k.res==="nsp"||k.res==="inv")?"tphaT":"tphaL"}
+function renderTphaCase(el,k){const uid="c"+k.id;
+ el.innerHTML=`<div class="qt">${k.n} <span class="tag ${k.kind==="quant"?"s":"a"}">${k.kind==="quant"?"titrage":"qualitatif"}</span></div><p class="small muted" style="margin:0">${k.ctx}</p>${plateHTML(k)}<p class="small" style="margin:0"><b>Ton interprétation :</b></p>${tphaForm(k,uid)}<div class="row" style="margin-top:10px"><button class="btn primary" data-a="chk">Afficher la correction</button></div><div class="tfb"></div>`;
+ $("[data-a=chk]",el).onclick=()=>{const a=tphaRead(k,uid,el);if(!a.r){$(".tfb",el).innerHTML=`<div class="fb ko">Choisis d'abord une interprétation.</div>`;return}
+  const s=tphaScore(k,a),ok=s.okR&&s.okT;rec(tphaTag(k),ok);S.tpha[k.id]=S.tpha[k.id]||ok;save();
+  $$(`input[name="r-${uid}"]`,el).forEach(i=>{const l=i.parentElement;l.classList.toggle("ok",i.value===k.res);l.classList.toggle("ko",i.checked&&i.value!==k.res)});
+  const exp=RES_LBL[k.res]+(k.kind==="quant"&&k.res==="pos"?`, titre ${k.tit===10240?"≥ ":""}1/${k.tit}`:"");
+  $(".tfb",el).innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"Bonne lecture.":"Pas tout à fait."}</b> Attendu : ${exp}.<br>${k.ex}<p class="small" style="margin:6px 0 0"><b>Démarche :</b> 1. témoins du kit → 2. hématies témoins → 3. hématies test → 4. titre.</p></div>`}}
+let tphaCur=0;
+function drawTphaBtns(){$("#tphaCaseBtns").innerHTML=TPHA_CASES.map((k,i)=>`<button class="btn sm" data-i="${i}" aria-pressed="${i===tphaCur}">${k.n}${S.tpha[k.id]?" ✓":""}</button>`).join("")}
+$("#tphaCaseBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tphaCur=+b.dataset.i;drawTphaBtns();renderTphaCase($("#tphaCase"),TPHA_CASES[tphaCur])});
+drawTphaBtns();renderTphaCase($("#tphaCase"),TPHA_CASES[0]);
+
+/* ===================== SUJETS BLANCS ===================== */
+let sujCur=0;
+function drawSujetBtns(){$("#sujetBtns").innerHTML=SUJETS.map((s,i)=>`<button class="btn sm" data-i="${i}" aria-pressed="${i===sujCur}">${s.n}${S.sujet[i]!==undefined?` · ${fmt(S.sujet[i],2)}/20`:""}</button>`).join("")}
+function renderSujet(){const s=SUJETS[sujCur],el=$("#sujet");
+ el.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>${s.n}</b><span class="tag">durée conseillée ${s.dur} · /20</span></div>${s.qs.map((q,i)=>`<div style="margin-top:14px"><div class="qt">${i+1}. ${q.q} <span class="tag a">${q.p} pts</span></div><textarea id="sj-${sujCur}-${i}" placeholder="Ta réponse, comme sur la double feuille.">${esc(S.drafts[`sj-${sujCur}-${i}`]||"")}</textarea><div class="sjfb" id="sjfb-${i}"></div></div>`).join("")}
+ <div class="row" style="margin-top:12px"><button class="btn claude needs-claude" data-a="cl">Corriger avec Claude (barème)</button><button class="btn" data-a="kw">Correction automatique</button></div><div id="sjTot"></div></div>`;
+ $$("textarea",el).forEach(t=>t.addEventListener("input",()=>{S.drafts[t.id]=t.value;save()}));
+ el.onclick=async e=>{const b=e.target.closest("button");if(!b)return;const items=s.qs.map((q,i)=>({...q,answer:$(`#sj-${sujCur}-${i}`).value.trim()}));
+  let res;if(b.dataset.a==="kw"){res=items.map(it=>kwGrade(it.answer,it.crit));showSujet(items,res,false)}
+  else if(SAMPLE){b.disabled=true;$("#sjTot").innerHTML=`<div class="fb mid">Claude corrige ta copie (30 s à 1 min)…</div>`;
+   try{res=await claudeGrade(items);showSujet(items,res,true)}catch(er){$("#sjTot").innerHTML=`<div class="fb ko">${claudeErr(er)||"Annulé."}</div>`}finally{b.disabled=false}}}}
+function showSujet(items,res,byClaude){let tot=0;
+ items.forEach((it,i)=>{const r=res[i];tot+=r.tot;$(`#sjfb-${i}`).innerHTML=`<div class="fb ${r.tot>=it.p*.8?"ok":r.tot>=it.p*.5?"mid":"ko"}"><b class="mono">${fmt(r.tot,2)}/${it.p}</b>${r.com?` · ${esc(r.com)}`:""}${r.fix?`<br><b>À ajouter :</b> ${esc(r.fix)}`:""}<ul>${(r.det||[]).map(d=>`<li>${esc(d.c)} : ${fmt(d.got,2)}${d.p!==undefined?"/"+d.p:""}</li>`).join("")}</ul><details style="background:transparent"><summary>Réponse modèle</summary>${it.model}</details></div>`;rec(SUJETS[sujCur].qs[i]&&"redac",r.tot>=it.p*.6)});
+ S.sujet[sujCur]=Math.round(tot*100)/100;save();drawSujetBtns();
+ $("#sjTot").innerHTML=`<div class="fb ${tot>=14?"ok":tot>=10?"mid":"ko"}"><span class="score">${fmt(tot,2)}</span> <span class="mono">/20</span> · ${byClaude?"corrigé par Claude selon le barème":"correction par mots-clés : indicative, compare avec les réponses modèles"}</div>`}
+$("#sujetBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sujCur=+b.dataset.i;drawSujetBtns();renderSujet()});
+drawSujetBtns();renderSujet();
+
+/* ===================== ENTRAÎNEMENT ===================== */
+function weakTags(){return Object.entries(S.tags).map(([t,v])=>({t,n:v.ok+v.ko,r:v.ok/((v.ok+v.ko)||1)})).filter(x=>x.n>=1&&x.r<.7).sort((a,b)=>a.r-b.r).map(x=>x.t)}
+const TAG_MOD={syph:"syphilis",tests:"syphilis",tphaP:"tpha",tphaL:"tpha",tphaT:"tpha",tphaTit:"tpha",elisaP:"elisa",tap:"elisa",satlav:"elisa",revel:"elisa",dilS:"dilutions",dilC:"dilutions",cumul:"dilutions",conv:"dilutions",vol:"dilutions",redac:"cr"};
+let trMode="qcm";
+function drawTrModes(){$("#trMode").innerHTML=[["qcm","QCM (tout)"],["weak","Révision ciblée"],["open","Questions ouvertes"],["calc","Calculs"],["read","Lecture TPHA"]].map(([k,l])=>`<button class="btn sm" data-m="${k}" aria-pressed="${k===trMode}">${l}</button>`).join("")}
+$("#trMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;trMode=b.dataset.m;drawTrModes();renderTr()});
+function renderTr(){const body=$("#trBody"),info=$("#trInfo");
+ if(trMode==="qcm"){info.textContent=`${QCM.length} questions, une à la fois, correction immédiate.`;runQcm(body,shuffle(QCM))}
+ else if(trMode==="weak"){const w=weakTags();
+  if(!w.length){info.textContent="";body.innerHTML=`<div class="card">Pas encore de point faible repéré. Fais quelques QCM, la simulation de dilution ou la lecture TPHA : les erreurs seront suivies ici.</div>`;return}
+  info.innerHTML=`Points faibles repérés : ${w.map(t=>`<span class="tag b">${TAGS[t]}</span>`).join(" ")}`;
+  const qs=shuffle(QCM.filter(q=>w.includes(q.tag))).slice(0,10);
+  const calc=w.some(t=>["dilS","dilC","cumul","conv","vol"].includes(t)),read=w.some(t=>t.startsWith("tpha"));
+  body.innerHTML=`${qs.length?'<div id="wq"></div>':""}${calc?'<h3>Exercice de calcul ciblé</h3><div class="card" id="wcalc"></div>':""}${read?'<h3>Lecture TPHA ciblée</h3><div class="card" id="wread"></div>':""}<div class="row">${[...new Set(w.map(t=>TAG_MOD[t]))].map(m=>`<a class="btn sm" href="#${m}">Revoir le module ${TABS.find(t=>t[0]===m)[1]}</a>`).join("")}</div>`;
+  if(qs.length)runQcm($("#wq"),qs);
+  if(calc){const lv=w.includes("conv")?[4]:w.includes("cumul")?[2,3]:[1,2];makeDilLab(Object.assign($("#wcalc"),{id:"wcalc"}),{levels:lv})}
+  if(read){const pool=TPHA_CASES.filter(k=>w.includes(tphaTag(k)));renderTphaCase($("#wread"),pick(pool.length?pool:TPHA_CASES))}}
+ else if(trMode==="open"){info.textContent="Rédige, puis fais corriger.";body.innerHTML=OPEN.map((o,i)=>`<div class="card" id="op-${i}"><div class="qt">${o.q} <span class="tag a">${o.p} pts</span> <span class="tag">${TAGS[o.tag]}</span></div><textarea id="opt-${i}">${esc(S.drafts["opt-"+i]||"")}</textarea><div class="row" style="margin-top:8px"><button class="btn claude needs-claude" data-a="cl" data-i="${i}">Corriger avec Claude</button><button class="btn" data-a="kw" data-i="${i}">Correction automatique</button></div><div class="ofb2"></div></div>`).join("");
+  $$("textarea",body).forEach(t=>t.addEventListener("input",()=>{S.drafts[t.id]=t.value;save()}));
+  body.onclick=async e=>{const b=e.target.closest("button");if(!b||b.dataset.i===undefined)return;const i=+b.dataset.i,o=OPEN[i],ans=$(`#opt-${i}`).value.trim(),out=$(`#op-${i} .ofb2`);let r;
+   if(b.dataset.a==="kw")r=kwGrade(ans,o.crit);else{if(!SAMPLE)return;b.disabled=true;out.innerHTML=`<div class="fb mid">Claude corrige…</div>`;try{r=(await claudeGrade([{...o,answer:ans}]))[0]}catch(er){out.innerHTML=`<div class="fb ko">${claudeErr(er)}</div>`;b.disabled=false;return}b.disabled=false}
+   rec(o.tag,r.tot>=o.p*.6);save();out.innerHTML=`<div class="fb ${r.tot>=o.p*.8?"ok":r.tot>=o.p*.5?"mid":"ko"}"><b class="mono">${fmt(r.tot,2)}/${o.p}</b>${r.com?" · "+esc(r.com):""}${r.fix?`<br><b>À ajouter :</b> ${esc(r.fix)}`:""}<details style="background:transparent;margin-top:6px"><summary>Réponse modèle</summary>${o.model}</details></div>`}}
+ else if(trMode==="calc"){info.textContent="Choisis un niveau ; un nouvel exercice est généré à chaque fois.";body.innerHTML=`<div class="card" id="trcalc"></div>`;makeDilLab(Object.assign($("#trcalc"),{id:"trcalc"}))}
+ else{info.textContent="Un cas tiré au hasard.";body.innerHTML=`<div class="card" id="trread"></div><button class="btn" id="trNext">Autre cas</button>`;const go=()=>renderTphaCase($("#trread"),pick(TPHA_CASES));go();$("#trNext").onclick=go}}
+function runQcm(el,list){let i=0,good=0;
+ function q(){if(i>=list.length){el.innerHTML=`<div class="card"><div class="score">${good}/${list.length}</div><p>QCM terminé.</p><button class="btn primary" id="qAgain">Recommencer</button></div>`;$("#qAgain").onclick=()=>runQcm(el,shuffle(list));return}
+  const x=list[i];el.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">${TAGS[x.tag]}</span><span class="mono small muted">${i+1}/${list.length} · ${good} juste${good>1?"s":""}</span></div><div class="bar" style="margin:8px 0"><i style="width:${i/list.length*100}%"></i></div><div class="qt">${x.q} <span class="src ${x.src}">${x.src==="doc"?"Document":"Complément"}</span></div><div class="opts">${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="qq" value="${j}"> <span>${o}</span></label>`).join("")}</div><div class="row"><button class="btn primary" id="qOk">Valider</button></div><div id="qFb"></div></div>`;
+  $("#qOk").onclick=()=>{const c=$('input[name="qq"]:checked',el);if(!c)return;const j=+c.value,ok=j===x.a;if(ok)good++;
+   const st=S.qcm[x.id]||(S.qcm[x.id]={ok:0,ko:0});ok?st.ok++:st.ko++;rec(x.tag,ok);save();
+   $$(".opt",el).forEach((l,k)=>{l.classList.toggle("ok",k===x.a);l.classList.toggle("ko",k===j&&!ok);$("input",l).disabled=true});
+   $("#qFb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"Juste.":"Faux."}</b> ${x.ex}</div><div class="row" style="margin-top:8px"><button class="btn" id="qNx">Question suivante</button></div>`;$("#qOk").remove();$("#qNx").onclick=()=>{i++;q()}}}
+ q()}
+drawTrModes();renderTr();
+
+/* ===================== EXAMEN BLANC ===================== */
+let EX=null,exTimer=null;
+function genCoat(){const st=pick([0.5,1,2]),tg=pick([2,4,5,10]),n=pick([24,48,96]),v=pick([50,100]);const vt=n*v/1000,vs=tg*vt/(st*1000)*1000;return{st,tg,n,v,a:{vt,vs,vb:vt-vs/1000,ng:tg*v}}}
+function examSetup(){clearInterval(exTimer);const last=S.exams.slice(-3).reverse();
+ $("#exBody").innerHTML=`<div class="card"><p>Simulation de la séance : <b>5 épreuves</b>, chacune sur 4 points, correction à la fin seulement.</p>
+ <div class="tbl"><table><tr><th>Épreuve</th><th>Contenu</th><th>Barème</th></tr>
+ <tr><td>1 · Connaissances</td><td>8 QCM syphilis, TPHA, ELISA</td><td>8 × 0,5</td></tr>
+ <tr><td>2 · Calculs</td><td>Cascade avec prédilution et conversion</td><td>4 × part de cases justes</td></tr>
+ <tr><td>3 · Interprétation</td><td>2 plaques TPHA (qualitatif piège + titrage)</td><td>2 × (1 résultat + 1 titre/conclusion)</td></tr>
+ <tr><td>4 · Manipulation</td><td>Ordre des étapes de l'ELISA + calcul du tapissage</td><td>2 (ordre) + 4 × 0,5 (calcul)</td></tr>
+ <tr><td>5 · Compte rendu</td><td>2 questions à rédiger</td><td>2 × 2</td></tr></table></div>
+ <div class="row"><label class="field" for="exDur" style="max-width:200px">Durée<select id="exDur"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">60 min</option></select></label><button class="btn primary" id="exGo" style="align-self:flex-end">Commencer l'examen</button></div>
+ <p class="small muted" style="margin:8px 0 0">Calculatrice autorisée, pas de retour aux modules pendant l'épreuve (sur l'honneur).</p></div>
+ ${last.length?`<h3>Mes derniers examens</h3>${last.map(e=>`<div class="statrow"><span>${new Date(e.d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</span><div class="bar"><i style="width:${e.score/20*100}%"></i></div><span class="mono">${fmt(e.score,2)}</span></div>`).join("")}`:""}`;
+ $("#exGo").onclick=()=>startExam(+$("#exDur").value)}
+function startExam(min){
+ const tags=["syph","tests","tphaP","tphaL","tphaT","tphaTit","elisaP","tap","satlav","revel","dilC"];
+ const q1=shuffle(tags).slice(0,8).map(t=>pick(QCM.filter(q=>q.tag===t)));
+ EX={end:Date.now()+min*60000,q1,dil:genDil(4),tq:pick(TPHA_CASES.filter(k=>["q3","q4","q5"].includes(k.id))),tt:pick(TPHA_CASES.filter(k=>k.kind==="quant")),coat:genCoat(),open:shuffle(OPEN).slice(0,2)};
+ const c=EX.coat;
+ $("#exBody").innerHTML=`<div class="exnav"><div class="row" id="exJump">${[1,2,3,4,5].map(n=>`<button class="btn sm" data-go="e${n}">É${n}</button>`).join("")}</div><div class="row"><span class="timer" id="exT">--:--</span><button class="btn primary" id="exEnd">Rendre la copie</button></div></div><div id="exConf"></div>
+ <div class="card" id="e1"><h4 style="margin-top:0">Épreuve 1 · Connaissances (4 pts)</h4>${EX.q1.map((x,i)=>`<div style="margin-top:12px"><div class="qt">${i+1}. ${x.q}</div><div class="opts">${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="e1-${i}" value="${j}"> <span>${o}</span></label>`).join("")}</div></div>`).join("")}</div>
+ <div class="card" id="e2"><h4 style="margin-top:0">Épreuve 2 · Calculs (4 pts)</h4><div id="e2lab"></div></div>
+ <div class="card" id="e3"><h4 style="margin-top:0">Épreuve 3 · Interprétation TPHA (4 pts)</h4><div id="e3a"></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div id="e3b"></div></div>
+ <div class="card" id="e4"><h4 style="margin-top:0">Épreuve 4 · Manipulation : ELISA indirect et tapissage (4 pts)</h4><p class="qt">a) Remets les étapes dans l'ordre (2 pts).</p><div id="e4o"></div>
+  <p class="qt" style="margin-top:14px">b) Antigène stock à <b>${fmt(c.st)} mg/mL</b>. Tu dois tapisser <b>${c.n} puits</b> à <b>${c.v} µL</b> avec une solution à <b>${c.tg} µg/mL</b>, sans marge (2 pts).</p>
+  <div class="fields"><label class="field" for="e4vt">Volume total (mL)<input class="num" type="text" inputmode="decimal" id="e4vt"></label><label class="field" for="e4vs">Volume d'antigène stock (µL)<input class="num" type="text" inputmode="decimal" id="e4vs"></label><label class="field" for="e4vb">Volume de tampon (mL)<input class="num" type="text" inputmode="decimal" id="e4vb"></label><label class="field" for="e4ng">Antigène par puits (ng)<input class="num" type="text" inputmode="decimal" id="e4ng"></label></div></div>
+ <div class="card" id="e5"><h4 style="margin-top:0">Épreuve 5 · Compte rendu (4 pts)</h4>${EX.open.map((o,i)=>`<div style="margin-top:10px"><div class="qt">${i+1}. ${o.q} <span class="tag a">${o.p} pts</span></div><textarea id="e5-${i}"></textarea></div>`).join("")}</div>
+ <div class="row"><button class="btn primary" id="exEnd2">Rendre la copie</button></div>`;
+ $("#exJump").onclick=e=>{const b=e.target.closest("button");if(b)$("#"+b.dataset.go).scrollIntoView({behavior:"smooth"})};
+ EX.lab=makeDilLab(Object.assign($("#e2lab"),{id:"e2lab"}),{levels:[4],exam:true,fixed:EX.dil});
+ [["#e3a",EX.tq],["#e3b",EX.tt]].forEach(([s,k])=>{$(s).innerHTML=`<div class="qt">${k.kind==="quant"?"Titrage":"Lecture qualitative"} · ${k.ctx}</div>${plateHTML(k)}${tphaForm(k,"ex"+k.id)}`});
+ EX.order=makeOrder($("#e4o"),ELISA_ORDER,{exam:true});
+ const end=()=>{$("#exConf").innerHTML=`<div class="warn" style="margin-bottom:10px">Rendre ta copie maintenant ? <button class="btn sm primary" id="exY">Oui, rendre</button> <button class="btn sm" id="exN">Continuer</button></div>`;$("#exY").onclick=finishExam;$("#exN").onclick=()=>$("#exConf").innerHTML="";window.scrollTo(0,0)};
+ $("#exEnd").onclick=end;$("#exEnd2").onclick=end;
+ const tick=()=>{const s=Math.max(0,Math.round((EX.end-Date.now())/1000));const t=$("#exT");if(!t)return clearInterval(exTimer);t.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;t.classList.toggle("low",s<300);if(s<=0){clearInterval(exTimer);finishExam()}};
+ tick();exTimer=setInterval(tick,1000);window.scrollTo(0,0)}
+function finishExam(){clearInterval(exTimer);const R={e:[0,0,0,0,0],items:[],tagOk:{},tagKo:{}};const T=(t,ok)=>{(ok?R.tagOk:R.tagKo)[t]=((ok?R.tagOk:R.tagKo)[t]||0)+1;rec(t,ok)};
+ /* E1 */const e1=EX.q1.map((x,i)=>{const c=$(`input[name="e1-${i}"]:checked`);const j=c?+c.value:-1,ok=j===x.a;if(ok)R.e[0]+=.5;T(x.tag,ok);const st=S.qcm[x.id]||(S.qcm[x.id]={ok:0,ko:0});ok?st.ok++:st.ko++;return{x,j,ok}});
+ /* E2 */const g2=EX.lab.grade(true);R.e[1]=Math.round(g2.frac*4*4)/4;const sol2=EX.lab.solution();
+ /* E3 */const e3=[EX.tq,EX.tt].map(k=>{const a=tphaRead(k,"ex"+k.id,document);const s=tphaScore(k,a);let p=0;if(k.kind==="qual")p=s.okR?2:0;else p=(s.okR?1:0)+(s.okR&&s.okT?1:0);R.e[2]+=p;T(tphaTag(k),p===2);return{k,a,p}});
+ /* E4 */const o=EX.order.score();EX.order.draw(o.res);const po=Math.round(o.frac*2*4)/4;T("elisaP",o.frac===1);const c=EX.coat;const f4=[["e4vt",c.a.vt,"Volume total = "+c.n+" × "+c.v+" µL = "+fmt(c.a.vt)+" mL"],["e4vs",c.a.vs,"V₁ = "+c.tg+" × "+fmt(c.a.vt)+" / "+fint(c.st*1000)+" = "+fmt(c.a.vs/1000)+" mL = "+fmt(c.a.vs)+" µL (1 mg/mL = 1000 µg/mL)"],["e4vb",c.a.vb,"Tampon = "+fmt(c.a.vt)+" − "+fmt(c.a.vs/1000)+" = "+fmt(c.a.vb)+" mL"],["e4ng",c.a.ng,"m = "+c.tg+" µg/mL × "+c.v+" µL = "+fmt(c.a.ng)+" ng"]];
+  let pc=0;f4.forEach(([id,a])=>{const inp=$("#"+id);const v=pnum(inp.value);const ok=near(v,a);if(ok)pc+=.5;inp.style.borderColor=ok?"var(--good)":"var(--bad)";T(id==="e4vs"?"conv":"tap",ok);if(!ok&&id==="e4vs"&&(near(v*1000,a)||near(v/1000,a)))err("conv")});R.e[3]=po+pc;
+ /* E5 */const e5=EX.open.map((op,i)=>{const ans=$(`#e5-${i}`).value.trim();const g=kwGrade(ans,op.crit);T(op.tag,g.tot>=op.p*.6);return{op,ans,g}});R.e[4]=e5.reduce((a,b)=>a+b.g.tot,0);
+ const score=()=>Math.round(R.e.reduce((a,b)=>a+b,0)*100)/100;
+ const rec0={d:Date.now(),score:score(),e:R.e.slice(),ko:R.tagKo};S.exams.push(rec0);save();
+ const view=$("#exBody");
+ function analysis(){const all=Object.entries(S.tags).map(([t,v])=>({t,n:v.ok+v.ko,r:v.ok/((v.ok+v.ko)||1)}));
+  const lac=all.filter(x=>x.n>=1&&x.r<.6).sort((a,b)=>a.r-b.r),mai=all.filter(x=>x.n>=2&&x.r>=.8);
+  const rep=[...Object.entries(S.errs).filter(([,n])=>n>=2).map(([k,n])=>({cumul:"Facteur de dilution non cumulé en cascade (r × n au lieu de rⁿ)",conv:"Oubli du facteur 1000 entre mg/mL et µg/mL",vol:"Volume de diluant égal au volume transféré quelle que soit la raison"}[k]+` · ${n} fois`)),...QCM.filter(q=>(S.qcm[q.id]||{}).ko>=2).map(q=>`QCM « ${q.q.replace(/<[^>]+>/g,"")} » raté ${S.qcm[q.id].ko} fois`)];
+  const prio=lac.slice(0,3);
+  return`<div class="grid g2" style="margin-top:12px"><div class="panel"><h4 style="margin-top:0;color:var(--bad)">Mes lacunes</h4>${lac.length?`<ul>${lac.map(x=>`<li>${TAGS[x.t]} <span class="mono small muted">${Math.round(x.r*100)} %</span></li>`).join("")}</ul>`:'<p class="small muted">Aucune lacune nette.</p>'}</div>
+  <div class="panel"><h4 style="margin-top:0;color:var(--good)">Ce que je maîtrise</h4>${mai.length?`<ul>${mai.map(x=>`<li>${TAGS[x.t]} <span class="mono small muted">${Math.round(x.r*100)} %</span></li>`).join("")}</ul>`:'<p class="small muted">Pas encore assez de réponses pour l\'affirmer.</p>'}</div>
+  <div class="panel"><h4 style="margin-top:0;color:var(--stop)">Les erreurs que je répète</h4>${rep.length?`<ul>${rep.map(r=>`<li>${r}</li>`).join("")}</ul>`:'<p class="small muted">Aucune erreur répétée pour l\'instant.</p>'}</div>
+  <div class="panel"><h4 style="margin-top:0;color:var(--acc)">À réviser en priorité</h4>${prio.length?`<ol>${prio.map(x=>`<li>${TAGS[x.t]} → <a href="#${TAG_MOD[x.t]}">module ${TABS.find(t=>t[0]===TAG_MOD[x.t])[1]}</a></li>`).join("")}</ol><a class="btn sm primary" href="#entrainement" id="goWeak">Retravailler ces points</a>`:'<p class="small muted">Refais un examen blanc pour confirmer.</p>'}</div></div>`}
+ function draw(){const tot=score();rec0.score=tot;rec0.e=R.e.slice();save();
+  view.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="eyebrow">Note de l'examen blanc</div><span class="score">${fmt(tot,2)}</span> <span class="mono">/20</span></div><div class="row"><button class="btn claude needs-claude" id="e5cl">Faire corriger l'épreuve 5 par Claude</button><button class="btn" id="exAgain">Nouvel examen</button></div></div>
+  ${["Connaissances","Calculs","Interprétation","Manipulation","Compte rendu"].map((n,i)=>`<div class="statrow"><span>Épreuve ${i+1} · ${n}</span><div class="bar"><i style="width:${R.e[i]/4*100}%"></i></div><span class="mono">${fmt(R.e[i],2)}/4</span></div>`).join("")}<p class="small muted" style="margin:8px 0 0">${tot>=16?"Excellent niveau : tu es prêt.":tot>=12?"Bon niveau : corrige les points ci-dessous et refais un examen.":"Niveau insuffisant pour l'instant : suis les priorités ci-dessous, puis recommence."}</p></div>
+  ${analysis()}
+  <h3>Correction détaillée</h3>
+  <details><summary>Épreuve 1 · ${fmt(R.e[0],2)}/4</summary><div class="ans"><ol>${e1.map(({x,j,ok})=>`<li><b>${ok?"✓":"✗"}</b> ${x.q} → <b>${x.o[x.a]}</b>${!ok&&j>=0?` (tu as répondu : ${x.o[j]})`:j<0?" (sans réponse)":""}. <span class="small muted">${x.ex}</span></li>`).join("")}</ol></div></details>
+  <details><summary>Épreuve 2 · ${fmt(R.e[1],2)}/4</summary><div class="ans">${sol2}</div></details>
+  <details><summary>Épreuve 3 · ${fmt(R.e[2],2)}/4</summary><div class="ans">${e3.map(({k,a,p})=>`<p><b>${k.ctx}</b> · ${p}/2<br>Ta réponse : ${a.r?RES_LBL[a.r]:"aucune"}${k.kind==="quant"&&a.t?`, titre 1/${a.t}`:""}. Attendu : ${RES_LBL[k.res]}${k.kind==="quant"&&k.res==="pos"?`, titre ${k.tit===10240?"≥ ":""}1/${k.tit}`:""}.<br><span class="small">${k.ex}</span></p>`).join("")}</div></details>
+  <details><summary>Épreuve 4 · ${fmt(R.e[3],2)}/4</summary><div class="ans"><p>Ordre : ${po}/2 (${o.good}/${ELISA_ORDER.length} bien placées). Attendu : ${ELISA_ORDER.map((t,i)=>`${i+1}. ${t}`).join(" · ")}</p><p>Calcul : ${pc}/2</p><ul>${f4.map(f=>`<li>${f[2]}</li>`).join("")}</ul></div></details>
+  <details><summary>Épreuve 5 · ${fmt(R.e[4],2)}/4 <span class="small muted">${e5[0].cl?"(Claude)":"(mots-clés)"}</span></summary><div class="ans">${e5.map(({op,ans,g})=>`<p><b>${op.q}</b> · ${fmt(g.tot,2)}/${op.p}${g.com?`<br>${esc(g.com)}`:""}${g.fix?`<br><b>À ajouter :</b> ${esc(g.fix)}`:""}<br><span class="small muted">Ta réponse : ${esc(ans)||"(vide)"}</span><br><span class="small">Modèle : ${op.model}</span></p>`).join("")}</div></details>`;
+  $("#exAgain").onclick=examSetup;const gw=$("#goWeak");if(gw)gw.onclick=()=>{trMode="weak";drawTrModes();renderTr()};
+  const cl=$("#e5cl");if(cl&&!e5[0].cl)cl.onclick=async()=>{if(!SAMPLE)return;cl.disabled=true;cl.textContent="Claude corrige…";
+   try{const r=await claudeGrade(e5.map(x=>({...x.op,answer:x.ans})));r.forEach((g,i)=>{e5[i].g=g;e5[i].cl=1});R.e[4]=e5.reduce((a,b)=>a+b.g.tot,0);draw()}catch(er){cl.textContent=claudeErr(er)||"Annulé";}};
+  if(e5[0].cl&&cl)cl.remove()}
+ draw();window.scrollTo(0,0)}
+examSetup();
+
+/* ===================== DÉMARRAGE ===================== */
+route();updateProgress();
+</script>
+
+<a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body></html>
