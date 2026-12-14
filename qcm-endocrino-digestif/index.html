@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM et examen blanc – Endocrinien, Anatomie et Physiologie digestives</title>
+<meta name="claude:search" content="Application de révision en français : QCM à réponses multiples par chapitre et examen blanc chronométré de 50 questions avec note sur 20. Couvre le système endocrinien, l'anatomie digestive et la physiologie digestive. Corrections détaillées, suivi des erreurs. Style quiz de révision médicale.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2330;--mut:#667085;--ac:#0f766e;--ac2:#e6f4f2;--ok:#15803d;--okb:#e7f6ec;--bad:#b42318;--badb:#fdecea;--miss:#b45309;--missb:#fff4e0;--bd:#d9dee6}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212c;--tx:#e8edf3;--mut:#9aa6b6;--ac:#2dd4bf;--ac2:#12332f;--ok:#4ade80;--okb:#12301f;--bad:#f87171;--badb:#3a1818;--miss:#fbbf24;--missb:#38290d;--bd:#2c3746}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:18px;margin:18px 0 8px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+.chap{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:6px 0}
+.chap small{color:var(--mut)}
+.big{display:block;width:100%;text-align:left;padding:16px;border-radius:14px;border:2px solid var(--ac);background:var(--ac2);margin:8px 0}
+.big b{font-size:17px}.big span{display:block;color:var(--mut);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-bottom:6px}
+.bar{height:6px;background:var(--bd);border-radius:4px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac)}
+.tag{display:inline-block;font-size:12px;background:var(--ac2);color:var(--ac);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.q{font-size:17px;font-weight:600;margin:4px 0 4px}
+.hint{font-size:13px;color:var(--mut);margin-bottom:10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:11px 12px;margin:7px 0;align-items:flex-start}
+.opt .l{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--bd);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt.sel{border-color:var(--ac);background:var(--ac2)}.opt.sel .l{background:var(--ac);color:#fff;border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}.opt.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.miss{border-color:var(--miss);background:var(--missb)}.opt.miss .l{background:var(--miss);color:#fff;border-color:var(--miss)}
+.fb{border-radius:12px;padding:12px;margin-top:10px;font-size:15px}
+.fb.good{background:var(--okb);border:1px solid var(--ok)}.fb.nope{background:var(--badb);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.nav{position:sticky;bottom:0;background:var(--bg);padding:10px 0;display:flex;gap:8px}
+.nav .btn{flex:1}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:8px 0}
+.grid button{aspect-ratio:1;border:1px solid var(--bd);background:var(--card);border-radius:7px;font-size:12px;padding:0}
+.grid button.done{background:var(--ac2);border-color:var(--ac)}.grid button.cur{outline:2px solid var(--ac)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--tx)}.timer.low{color:var(--bad)}
+.score{font-size:46px;font-weight:800;text-align:center;margin:4px 0}
+.cb{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0}.cb .t{flex:0 0 46%}.cb .b{flex:1;height:8px;background:var(--bd);border-radius:5px;overflow:hidden}.cb .b i{display:block;height:100%;background:var(--ac)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px;z-index:9}
+.modal .card{max-width:380px;width:100%}
+.rev{border-left:4px solid var(--bad);padding-left:10px;margin:14px 0}
+.rev.g{border-color:var(--ok)}
+.foot{color:var(--mut);font-size:12.5px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const CH={
+gen:"Généralités, hypothalamus et hypophyse",
+thy:"Thyroïde et calcitonine",
+sur:"Surrénales",
+gon:"Axe gonadotrope (ovaires, utérus, testicules)",
+dig1:"Anatomie digestive : bouche, déglutition, œsophage",
+dig2:"Anatomie digestive : estomac",
+dig3:"Anatomie digestive : intestin, foie, pancréas",
+pg1:"Physiologie digestive : régulation, bouche, salive",
+pg2:"Physiologie digestive : estomac et sécrétion gastrique",
+pg3:"Physiologie digestive : pancréas, bile, grêle, absorption, côlon"
+};
+const D=[];
+function Q(ch,q,o,a,e){D.push({ch:ch,q:q,o:o,a:a.split(''),e:e});}
+
+/* ===== ENDOCRINIEN : généralités, hypothalamus, hypophyse ===== */
+Q('gen',"Quelles affirmations sur les hormones sont exactes ?",["Ce sont des messagers chimiques produits par des glandes","Elles sont transportées par le sang jusqu'à l'organe cible","Elles sont sécrétées en grande quantité","Leur action s'effectue à distance","Elles agissent sur toutes les cellules sans distinction"],"ABD","Les hormones sont sécrétées en PETITES quantités et n'agissent que sur les cellules cibles, c'est-à-dire celles qui portent un récepteur spécifique (une protéine sur laquelle l'hormone se fixe).");
+Q('gen',"À propos des types de glandes :",["Les glandes exocrines déversent leurs sécrétions (enzymes) dans des canaux","Les glandes endocrines déversent leurs hormones directement dans le sang","Les glandes mixtes associent les deux fonctions","Les glandes exocrines déversent leurs sécrétions directement dans le sang"],"ABC","Exocrine = vers l'extérieur du sang, par un canal (ex. tube digestif). Endocrine = directement dans le sang. Mixte (ou amphicrine) = les deux, comme le pancréas.");
+Q('gen',"Les hormones stéroïdes :",["Sont synthétisées à partir du cholestérol","Sont liposolubles (solubles dans les graisses)","Diffusent directement à travers la membrane plasmique","Sont hydrosolubles","Ont pour exemple le cortisol"],"ABCE","Les stéroïdes sont liposolubles, donc traversent la membrane plasmique (membrane de la cellule). Exemple du cours : le cortisol.");
+Q('gen',"Les hormones non stéroïdes (selon le cours) :",["Sont synthétisées à partir de protéines, peptides et acides aminés","Sont hydrosolubles (solubles dans l'eau)","Franchissent facilement la membrane plasmique","Ont pour exemples l'adrénaline et les hormones thyroïdiennes"],"ABD","Hydrosolubles = incapables de franchir la membrane plasmique : elles agissent via des récepteurs.");
+Q('gen',"Pourquoi une hormone n'agit-elle que sur certaines cellules ?",["Elle n'atteint que ces cellules","Seules ces cellules possèdent des récepteurs spécifiques pour elle","Seules ces cellules sont vascularisées","Seules ces cellules ont un noyau"],"B","Les hormones atteignent toutes les cellules par le sang, mais n'agissent que sur les cellules cibles qui ont le récepteur adapté.");
+Q('gen',"Une hormone peut produire au moins les effets suivants :",["Modifier la perméabilité de la membrane plasmique","Stimuler la synthèse d'enzymes et d'autres protéines","Activer ou désactiver des enzymes","Stimuler la division cellulaire","Détruire définitivement ses propres récepteurs"],"ABCD","Les 5 effets du cours : perméabilité membranaire, synthèse d'enzymes/protéines, activation-désactivation d'enzymes, sécrétion de substances, division cellulaire.");
+Q('gen',"L'hypothalamus :",["Est une structure du système nerveux central à la base du cerveau","Est situé sous le thalamus et le 3e ventricule","Est contenu dans la selle turcique","Est le « chef d'orchestre » du système endocrinien","Commande la sécrétion de toutes les glandes endocrines"],"ABDE","La selle turcique (cavité osseuse) contient l'HYPOPHYSE, pas l'hypothalamus.");
+Q('gen',"L'hypothalamus est impliqué dans :",["La température corporelle","La faim et la soif","Les cycles du sommeil","Le comportement sexuel et les émotions","La sécrétion de la bile"],"ABCD","La bile est sécrétée par le foie. L'hypothalamus régule température, faim, soif, sommeil, cycle menstruel, comportement sexuel, émotions.");
+Q('gen',"Quelles hormones sont libérées par la neurohypophyse (post-hypophyse) ?",["ADH (hormone antidiurétique)","Ocytocine","Hormone de croissance (GH)","TSH","Prolactine"],"AB","GH, TSH, PRL, ACTH, FSH et LH viennent de l'adénohypophyse (antéhypophyse).");
+Q('gen',"L'ADH (vasopressine) :",["Porte aussi le nom de vasopressine","Conserve l'eau dans le corps","Augmente la quantité d'urine produite","Aide à contrôler la pression artérielle","Est sécrétée par l'adénohypophyse"],"ABD","Antidiurétique = qui diminue la diurèse (quantité d'urine) : l'ADH réduit l'urine produite par les reins.");
+Q('gen',"L'ocytocine :",["Stimule les contractions utérines durant l'accouchement","Stimule la production de testostérone","Stimule la contraction des muscles de lactation pendant l'allaitement","Diminue la glycémie"],"AC","L'ocytocine agit sur l'utérus (accouchement) et la glande mammaire (éjection du lait).");
+Q('gen',"Laquelle de ces hormones n'est PAS sécrétée par l'adénohypophyse ?",["GH","ACTH","Ocytocine","Prolactine","LH"],"C","L'ocytocine est une hormone de la neurohypophyse.");
+Q('gen',"À propos de l'hypophyse :",["Elle a la taille d'un petit pois","Elle est contenue dans la selle turcique","Elle est reliée à l'hypothalamus par l'infundibulum (tige pituitaire)","La selle turcique laisse beaucoup d'espace en cas d'augmentation de volume","L'adénohypophyse représente environ 80 % de son poids"],"ABCE","La selle turcique protège l'hypophyse mais laisse PEU d'espace si elle grossit.");
+Q('gen',"La sécrétion hormonale hypophysaire :",["Est parfaitement continue","Présente des pics toutes les 1 à 3 heures pour la plupart des hormones","Alterne périodes d'activité et d'inactivité","N'a lieu que la nuit"],"BC","Sécrétion pulsatile (par pics) et non continue.");
+Q('gen',"L'ACTH (corticotropine) stimule :",["La sécrétion de cortisol par les surrénales","La sécrétion de lait","La production d'hormones thyroïdiennes","L'ovulation"],"A","ACTH = hormone adrénocorticotrope : elle agit sur le cortex (partie périphérique) des surrénales.");
+Q('gen',"Associations exactes hormone → action :",["Prolactine → stimule la sécrétion de lait","TSH (thyréostimuline) → stimule la thyroïde","GH → stimule la formation de muscle et diminue le tissu adipeux","FSH → stimule la sécrétion de lait","LH → stimule la croissance des os longs seule"],"ABC","FSH et LH sont les gonadotrophines : elles agissent sur les gonades (testicules, ovaires).");
+Q('gen',"Hormone mélanotrope et endorphines :",["La mélanotrope donne une coloration foncée à la peau","Les endorphines inhibent les sensations douloureuses","Les enképhalines augmentent la douleur","Les endorphines contribuent au contrôle du système immunitaire"],"ABD","Enképhalines et endorphines inhibent la douleur (effet analgésique).");
+
+/* ===== THYROÏDE ===== */
+Q('thy',"Anatomie de la thyroïde :",["Deux lobes latéraux reliés par un isthme","Poids d'environ 30 g chez l'adulte","Couleur rouge brun, consistance assez molle","L'isthme est plaqué contre les 2e et 3e anneaux trachéaux","Les lobes descendent jusqu'au 10e anneau trachéal"],"ABCD","Les lobes vont du cartilage thyroïde jusqu'au 6e anneau trachéal.");
+Q('thy',"Rapports de la thyroïde :",["Elle monte et descend avec la déglutition (trachée)","L'œsophage est en arrière de la trachée : une tumeur peut le comprimer","Les nerfs récurrents (moteurs des cordes vocales) longent l'angle trachée-œsophage","Une compression des récurrents peut paralyser les cordes vocales","Les parathyroïdes sont accolées à la face antérieure"],"ABCD","Les parathyroïdes sont accolées à la partie POSTÉRIEURE des lobes thyroïdiens.");
+Q('thy',"Histologie de la thyroïde :",["Elle est formée de follicules","Les thyréocytes représentent 99,9 % des cellules et produisent la thyroglobuline","La thyroglobuline est stockée dans le colloïde","Les cellules C (parafolliculaires) produisent la thyrocalcitonine","Les cellules C produisent la T4"],"ABCD","Thyréocyte = cellule folliculaire. Le colloïde est la substance qui remplit la cavité du follicule.");
+Q('thy',"La T4 (thyroxine) :",["Est la tétra-iodothyronine","Est sécrétée en grande quantité","N'est pas immédiatement active","Est l'hormone directement la plus active sur les tissus"],"ABC","T4 = forme de transport/réserve ; elle doit être convertie en T3 pour être active.");
+Q('thy',"La T3 (triiodothyronine) :",["Est l'hormone active sur les tissus","Est environ 10 fois plus active que la T4","Est formée dans les tissus cibles à partir de la T4 grâce à des enzymes","Est sécrétée uniquement par l'hypophyse"],"ABC","Les tissus convertissent la T4 en T3 par des enzymes (désiodases).");
+Q('thy',"Effets des hormones thyroïdiennes :",["Augmentent le catabolisme du glucose","Augmentent la lipolyse","Augmentent le catabolisme azoté (protéines)","Augmentent le rythme cardiaque","Diminuent la production de chaleur"],"ABCD","Catabolisme = dégradation. Lipolyse = destruction des graisses. Elles augmentent la production de chaleur (métabolisme de base).");
+Q('thy',"Les hormones thyroïdiennes contrôlent :",["Le métabolisme de base et la production de chaleur","La croissance et le développement nerveux, osseux, musculaire","Le temps de transit digestif","Le fonctionnement normal des organes génitaux","La sécrétion de bile"],"ABCD","La bile dépend du foie. Les hormones thyroïdiennes ciblent presque toutes les cellules.");
+Q('thy',"Régulation de la fonction thyroïdienne :",["La TRH hypothalamique stimule la TSH","La TSH hypophysaire stimule la thyroïde","Une hausse de T3/T4 freine la TSH (rétro-inhibition)","Une baisse de T3/T4 freine la TSH","La TRH est sécrétée par la thyroïde"],"ABC","Rétro-inhibition (feed-back négatif) : l'hormone finale freine l'axe qui l'a stimulée.");
+Q('thy',"Le taux de T3/T4 plasmatique baisse. Que se passe-t-il ?",["La TSH augmente","La TSH diminue","La TRH diminue","Rien ne change"],"A","Moins de frein sur l'hypophyse → TSH ↑ → thyroïde stimulée.");
+Q('thy',"L'axe thyréotrope est davantage stimulé en cas de :",["Croissance","Grossesse","Froid prolongé","Repos prolongé au chaud"],"ABC","Ce sont des situations de besoin d'énergie.");
+Q('thy',"La calcitonine :",["Est produite par les cellules parafolliculaires","Est libérée quand la calcémie (Ca²⁺ plasmatique) augmente","A un effet hypocalcémiant","Augmente la résorption osseuse","Est antagoniste de la PTH"],"ABCE","Hypocalcémiant = qui baisse le calcium sanguin. Elle inhibe les ostéoclastes (cellules qui détruisent l'os) : résorption ↓.");
+Q('thy',"Effets de la calcitonine :",["↑ du dépôt de sels de calcium et de phosphate dans l'os","Inhibition des ostéoclastes","↓ de la réabsorption rénale du Ca²⁺ (TCD)","Activation des ostéoclastes"],"ABC","Elle agit surtout pendant l'enfance ; chez l'adulte, c'est un faible agent hypocalcémiant.");
+Q('thy',"Cas : une patiente a un goitre (augmentation de volume de la thyroïde) volumineux et une voix rauque. Quelle explication anatomique ?",["Compression des nerfs récurrents → atteinte des cordes vocales","Compression de l'hypophyse","Excès de calcitonine","Atteinte de l'épiglotte"],"A","Les nerfs récurrents longent la thyroïde et commandent les cordes vocales.");
+
+/* ===== SURRÉNALES ===== */
+Q('sur',"Anatomie des surrénales :",["Elles sont au nombre de 2, au-dessus des reins","Elles coiffent le pôle supérieur du rein","Elles pèsent environ 8 g","La corticosurrénale est au centre, la médullosurrénale à la périphérie","Elles ont une forme triangulaire"],"ABCE","C'est l'inverse : cortico = périphérie (cortex), médullo = centre (médulla).");
+Q('sur',"Zones et sécrétions :",["Couche glomérulée → minéralocorticoïdes","Couche fasciculée → glucocorticoïdes","Couche réticulée → androgènes","Médullosurrénale → catécholamines","Couche glomérulée → androgènes"],"ABCD","Moyen mnémotechnique (de l'extérieur vers l'intérieur) : GFR = Glomérulée (sel), Fasciculée (sucre), Réticulée (sexe).");
+Q('sur',"La médullosurrénale sécrète :",["Dopamine","Adrénaline","Noradrénaline","Cortisol","Aldostérone"],"ABC","Dopamine, adrénaline et noradrénaline sont des catécholamines.");
+Q('sur',"L'aldostérone :",["Représente 95 % des minéralocorticoïdes","Augmente la réabsorption de Na⁺ (tubule distal et collecteur)","Augmente la sécrétion urinaire de K⁺","Entraîne indirectement une rétention d'eau","Augmente l'excrétion urinaire de sodium"],"ABCD","Réabsorption = retour dans le sang. L'eau suit le sodium.");
+Q('sur',"Régulation de l'aldostérone :",["↑ K⁺ plasmatique → ↑ aldostérone","↓ Na⁺ plasmatique → ↑ aldostérone","↑ Na⁺ plasmatique → ↓ aldostérone","En stress intense, l'ACTH entraîne une légère ↑ d'aldostérone","↑ K⁺ plasmatique → ↓ aldostérone"],"ABCD","Stress → CRF (hypothalamus) → ACTH (hypophyse) → légère ↑ d'aldostérone.");
+Q('sur',"Le cortisol :",["Est le principal glucocorticoïde","↑ la néoglucogenèse (fabrication de glucose à partir de non-sucres) → ↑ glycémie","↑ l'utilisation des acides gras du tissu adipeux","↑ le catabolisme des protéines","↓ la glycémie"],"ABCD","Il aide à résister aux stress (hémorragie, infection, traumatisme).");
+Q('sur',"Régulation du cortisol :",["Baisse de cortisol → l'hypothalamus sécrète du CRF","Le CRF stimule l'ACTH hypophysaire, qui stimule la corticosurrénale","Une hausse de cortisol freine l'hypothalamus et l'hypophyse (rétro-inhibition)","L'ACTH stimule cortisol, androgènes et aldostérone","Le CRF est sécrété par l'hypophyse"],"ABCD","CRF = corticolibérine, sécrétée par l'hypothalamus.");
+Q('sur',"Rythme du cortisol :",["Maximal peu après le lever","Minimal le soir à l'endormissement","Maximal à minuit","Constant sur 24 h"],"AB","Il varie selon alimentation et activité physique.");
+Q('sur',"Taux très élevés de glucocorticoïdes :",["↓ la formation des os","↓ la réaction inflammatoire","↓ l'activité du système immunitaire","↑ la formation osseuse"],"ABC","Anti-inflammatoire et immunosuppresseur (qui diminue l'immunité).");
+Q('sur',"Androgènes surrénaliens :",["Principal : la DHEA (déhydroépiandrostérone)","Leur libération dépend de l'ACTH","Ils sont transformés en testostérone et œstrogènes en périphérie","Ils sont produits en très grande quantité","Ils participent à la puberté (poils pubiens et axillaires) et à la libido de la femme adulte"],"ABCE","Les quantités produites sont très faibles.");
+Q('sur',"Catécholamines :",["Sécrétées par les cellules chromaffines","L'adrénaline représente environ 80 % des catécholamines","Provoquent des réactions brèves","Les récepteurs alpha entraînent une vasoconstriction","Entraînent hypotension et hypoglycémie"],"ABCD","Effets majeurs : hypertension et hyperglycémie. Contrairement aux corticoïdes, leur réponse est brève.");
+Q('sur',"En cas de stress (SNA sympathique) :",["↑ de la glycémie","↑ de la fréquence cardiaque","Vasoconstriction sauf cerveau, cœur et muscles squelettiques","Le sang est dérivé vers cerveau, cœur et muscles","↓ de la fréquence cardiaque"],"ABCD","SNA = système nerveux autonome.");
+Q('sur',"Cas : un patient suit un traitement corticoïde à forte dose pendant des mois. Quels risques ?",["↓ de la formation osseuse","↓ de l'immunité","↑ de la glycémie","↓ de la glycémie"],"ABC","Excès de glucocorticoïdes : os fragilisés, infections plus faciles, glycémie élevée.");
+
+/* ===== GONADES ===== */
+Q('gon',"L'utérus :",["Est un organe creux, impair, médian, dans le petit bassin","Comprend corps, isthme et col","A une paroi formée de l'endomètre, du myomètre et de la séreuse","Le myomètre est la muqueuse","L'endomètre varie en épaisseur au cours du cycle"],"ABCE","Endomètre = muqueuse ; myomètre = muscle lisse (couche intermédiaire).");
+Q('gon',"Utérus, grossesse et cycle :",["Il passe d'environ 8 cm à parfois plus de 35 cm à terme","Après l'accouchement, il retrouve ses dimensions en environ deux mois","Le cycle a une durée médiane de 28 jours","L'endomètre est conservé en l'absence de fécondation"],"ABC","Sans fécondation, l'endomètre est éliminé : ce sont les menstruations.");
+Q('gon',"Les ovaires :",["Sont les gonades féminines","Sont au nombre de deux, en forme de grosse amande","Sont situés de part et d'autre de l'utérus près des trompes de Fallope","Contiennent environ 400 000 follicules","Sont au nombre de quatre"],"ABCD","Gonade = organe de reproduction qui produit les gamètes et des hormones.");
+Q('gon',"La GnRH :",["Est une hormone hypothalamique","Est un polypeptide","Est sécrétée de façon pulsatile (environ 1 pic/90 min)","Est sécrétée par l'hypophyse","Stimule la sécrétion de FSH et LH"],"ABCE","GnRH = gonadolibérine (gonadotropin releasing hormone).");
+Q('gon',"La phase folliculaire :",["Débute le 1er jour des menstruations","Se termine à l'ovulation","Dure en moyenne 14 jours","La FSH permet la croissance des follicules","Est sous le contrôle exclusif de la LH"],"ABCD","Follicule = structure ovarienne contenant l'ovocyte.");
+Q('gon',"La phase lutéale :",["Le pic de LH déclenche l'ovulation","Le follicule se transforme en corps jaune","Le corps jaune produit progestérone et œstrogènes","La LH stimule la production d'hormones gonadiques","La FSH déclenche l'ovulation"],"ABCD","Lutéale vient de « lutéus » = jaune (corps jaune).");
+Q('gon',"Rétrocontrôle chez la femme :",["Les œstrogènes freinent surtout la FSH","La progestérone freine surtout la LH","En fin de phase folliculaire, le pic d'œstrogènes stimule l'axe et provoque le pic de LH","La GnRH stimule LH et FSH","Les œstrogènes n'exercent aucun rétrocontrôle"],"ABCD","Rétrocontrôle négatif habituel, mais le pic d'œstrogènes de fin de phase folliculaire stimule l'axe (effet positif).");
+Q('gon',"Puberté chez la fille :",["Avant la puberté, les gonadotrophines sont absentes","À la puberté, FSH et LH augmentent","Les œstrogènes assurent la maturation des organes génitaux et les caractères sexuels secondaires","Progestérone + œstrogènes favorisent le développement des seins et les modifications cycliques de la muqueuse utérine"],"ABCD","Les 4 propositions reprennent le cours.");
+Q('gon',"Testicules, anatomie :",["Ils sont situés à l'intérieur de l'abdomen","Ils sont dans le scrotum ; le gauche est plus haut que le droit","L'épididyme conserve et transporte les spermatozoïdes et finit leur maturation","Le canal déférent les conduit jusqu'à la prostate puis au canal éjaculateur","Les vésicules séminales produisent le liquide qui forme le sperme avec les spermatozoïdes"],"BCDE","Les testicules sont à l'EXTÉRIEUR du corps, dans les bourses (scrotum).");
+Q('gon',"Histologie du testicule :",["Les cellules de Leydig (tissu interstitiel) sécrètent la testostérone","Les cellules de Sertoli sont des cellules de soutien","Les gonocytes sont responsables de la spermatogenèse","Les tubes séminifères élaborent et évacuent les spermatozoïdes","Les cellules de Leydig sont dans les tubes séminifères"],"ABCD","Spermatogenèse = fabrication des spermatozoïdes. Leydig = entre les tubes (interstitiel).");
+Q('gon',"Axe gonadotrope masculin :",["FSH → cellules de Sertoli → spermatogenèse","LH → cellules de Leydig → testostérone","Rétrocontrôle négatif par inhibines et œstrogène (issu de la testostérone)","La fonction endocrine dépend de la FSH","La fonction de reproduction dépend de la LH"],"ABC","Fonction de reproduction = FSH ; fonction endocrine = LH.");
+Q('gon',"La testostérone :",["Agit sur les cellules de Sertoli et favorise la spermatogenèse","Permet la différenciation et la croissance des organes reproducteurs","Est responsable des caractères sexuels secondaires","Exerce un rétrocontrôle négatif sur l'hypothalamus et l'hypophyse","Exerce un rétrocontrôle positif sur l'hypophyse"],"ABCD","Rétrocontrôle négatif : elle freine GnRH, FSH et LH.");
+
+/* ===== DIGESTIF 1 ===== */
+Q('dig1',"Ordre correct du tube digestif, de haut en bas :",["Bouche, pharynx, œsophage, estomac, intestin grêle, gros intestin","Bouche, œsophage, pharynx, estomac, gros intestin, intestin grêle","Pharynx, bouche, estomac, œsophage, intestin grêle, gros intestin"],"A","Le tube digestif va de la bouche à l'anus.");
+Q('dig1',"Intestins :",["L'intestin grêle comprend duodénum, jéjunum et iléon","L'appendice est appendu au cæcum","Le côlon comprend ascendant, transverse, descendant et sigmoïde","Le rectum se termine par l'anus","Le duodénum fait partie du gros intestin"],"ABCD","Le gros intestin = cæcum, côlon, rectum.");
+Q('dig1',"Glandes annexes du tube digestif :",["Glandes salivaires","Foie","Vésicule biliaire (stocke la bile)","Pancréas","Rate"],"ABCD","La rate n'est pas une glande annexe digestive.");
+Q('dig1',"Nutriments :",["Un nutriment est assimilable par l'organisme et utilisé par les cellules","Les nutriments essentiels doivent être apportés par l'alimentation","L'organisme ne peut pas les synthétiser (absence des gènes des enzymes nécessaires)","Les semi-essentiels peuvent être synthétisés à partir de précurseurs alimentaires, mais insuffisamment","Tous les nutriments sont synthétisés par l'organisme"],"ABCD","Ex. d'essentiels : acides aminés essentiels, acides gras essentiels, minéraux, oligo-éléments, certaines vitamines.");
+Q('dig1',"Processus digestifs :",["Ingestion","Propulsion (péristaltisme)","Absorption","Défécation","Filtration glomérulaire"],"ABCD","Péristaltisme = ondes de contraction du muscle lisse qui font avancer le contenu.");
+Q('dig1',"Les 4 couches du tube digestif :",["Muqueuse : sécrète le mucus lubrifiant et protège contre les enzymes","Sous-muqueuse : nerfs, vaisseaux, fibres élastiques et de collagène","Musculeuse : muscle lisse, péristaltisme","Séreuse : tissu conjonctif lâche","La musculeuse est la couche la plus interne"],"ABCD","De l'intérieur vers l'extérieur : muqueuse, sous-muqueuse, musculeuse, séreuse.");
+Q('dig1',"La langue :",["Mesure environ 10 cm","Sa racine est fixe","Son corps est mobile (2/3 antérieurs buccaux, 1/3 postérieur pharyngien)","Participe à la mastication, la phonation, la déglutition et le goût","Le V lingual est formé par les papilles filiformes"],"ABCD","Le V lingual est formé par les papilles caliciformes.");
+Q('dig1',"Papilles gustatives :",["Les caliciformes (12) forment le V lingual","Les fongiformes sont sur la pointe et les 2/3 antérieurs","Les filiformes sont les plus nombreuses","Les saveurs de base : sucré, salé, amer, acide","Les filiformes sont au nombre de 12"],"ABCD","Papille caliciforme = en forme de calice (coupe).");
+Q('dig1',"Composition de la salive :",["Eau (97 à 99,5 %)","Amylase salivaire","Lysozyme (protéine antiseptique)","IgA (anticorps)","Pepsine"],"ABCD","La pepsine est une enzyme gastrique.");
+Q('dig1',"Rôles de la salive :",["Nettoyer la bouche","Dissoudre les constituants des aliments (goût)","Lubrifier les aliments","Digérer les protéines","Débuter la digestion de l'amidon"],"ABCE","L'amylase salivaire commence la digestion de l'amidon (sucre complexe).");
+Q('dig1',"Les dents :",["Incisives : 8, pour mordre","Canines : 4, pour couper","Prémolaires : 12","Molaires : 12, pour broyer"],"ABD","Incisives 8 + canines 4 + prémolaires 8 + molaires 12 = 32.");
+Q('dig1',"La déglutition :",["Mécanisme réflexe de transit bouche → estomac","Temps buccal : volontaire","Temps pharyngien : volontaire","Temps œsophagien : péristaltisme","Temps cardial : arrivée du bol dans l'estomac"],"ABDE","Le temps pharyngien est RÉFLEXE.");
+Q('dig1',"Phase pharyngée :",["La langue ferme la cavité buccale","Le palais mou couvre les cavités nasales","Le larynx s'élève et l'épiglotte s'abaisse","La trachée est protégée du passage des aliments","Le sphincter inférieur de l'œsophage reste fermé"],"ABCD","Épiglotte = clapet qui couvre la trachée pour éviter les fausses routes.");
+Q('dig1',"L'œsophage :",["Relie le pharynx à l'estomac","A 3 portions : cervicale, thoracique, abdominale","Le sphincter supérieur est à 15 cm des arcades dentaires","Au repos, les sphincters sont fermés (évitent le reflux)","Le sphincter inférieur est en haut"],"ABCD","Reflux = remontée du contenu gastrique.");
+Q('dig1',"Phase œsophagienne :",["Le sphincter supérieur s'ouvre","Le sphincter inférieur se relâche et s'ouvre","Le bol progresse par des contractions péristaltiques","Le sphincter supérieur reste fermé"],"ABC","Le bol alimentaire est la masse d'aliments mâchés et mélangés à la salive.");
+
+/* ===== DIGESTIF 2 : estomac ===== */
+Q('dig2',"L'estomac :",["A la forme d'un J majuscule","Contient 0,5 L à vide et jusqu'à 4 L","Est situé entre l'œsophage et le duodénum","Est en rapport avec le foie (droite), la rate (gauche) et le pancréas (arrière)","Est situé sous le mésocôlon"],"ABCD","Il est situé AU-DESSUS du mésocôlon (étage sus-mésocolique).");
+Q('dig2',"Anatomie gastrique :",["Le cardia est la jonction avec l'œsophage","La petite courbure est à gauche","La grande courbure est à gauche","Parties : fundus, corps, antre pylorique","L'angle de His empêche le reflux acide vers l'œsophage"],"ACDE","Petite courbure à DROITE, grande courbure à gauche.");
+Q('dig2',"Digestion mécanique de l'estomac :",["Les ondes péristaltiques vont du fundus vers le pylore","Le brassage forme le chyme","Le pylore ne laisse passer que liquides et petites particules","La rétropulsion renvoie les grosses particules pour les broyer à nouveau","Les ondes péristaltiques vont du pylore vers le fundus"],"ABCD","Chyme = bouillie homogène issue du broyage des aliments.");
+Q('dig2',"Cellules de la muqueuse gastrique :",["Pariétales → HCl et facteur intrinsèque","Principales → pepsinogène et lipase","Cellules G → gastrine","Cellules à mucus → HCl"],"ABC","Le mucus protège contre l'autodigestion.");
+Q('dig2',"L'acide chlorhydrique (HCl) :",["Active le pepsinogène en pepsine","Dénature les protéines","Tue les bactéries","Est sécrété par les cellules principales"],"ABC","Dénaturer = modifier la structure d'une protéine pour la rendre plus digestible.");
+Q('dig2',"Le facteur intrinsèque (FI) :",["Est une glycoprotéine","Se lie à la vitamine B12","Permet son absorption dans l'intestin grêle (iléon)","Est produit par le foie"],"ABC","Sans FI, carence en B12 (anémie).");
+Q('dig2',"La pepsine :",["Dégrade les protéines","Catalyse sa propre formation","Est la forme active du pepsinogène","Dégrade les lipides"],"ABC","Pepsinogène = forme inactive, pour éviter d'attaquer les cellules qui le fabriquent.");
+Q('dig2',"Hormones et médiateurs gastriques :",["Gastrine : stimule le HCl","Histamine : stimule le HCl","Somatostatine : inhibe la sécrétion gastrique","Sérotonine : stimule la contraction gastrique","Gastrine : inhibe le HCl"],"ABCD","Somatostatine : inhibe aussi l'absorption intestinale et les sécrétions pancréatiques.");
+Q('dig2',"Substances absorbées au niveau de l'estomac (rares) :",["Caféine","Alcool","AINS (anti-inflammatoires non stéroïdiens)","Glucose","Acides aminés"],"ABC","L'estomac est surtout un organe de digestion.");
+Q('dig2',"Comment l'estomac se protège de l'autodigestion ?",["Mucus protecteur sécrété par la muqueuse","Cellules à mucus superficielles et du collet","Bicarbonates pancréatiques","Absence totale d'acide"],"AB","Les 3 parties de l'estomac sécrètent du mucus protecteur.");
+Q('dig2',"Cas : après gastrectomie totale (ablation de l'estomac), un patient présente une carence en vitamine B12. Pourquoi ?",["Disparition des cellules pariétales donc du facteur intrinsèque","Disparition des cellules G donc de la gastrine seulement","Excès de bile","Absence d'amylase salivaire"],"A","Sans FI, la B12 n'est plus absorbée dans l'iléon.");
+
+/* ===== DIGESTIF 3 : intestin, foie, pancréas ===== */
+Q('dig3',"Le duodénum :",["Est le segment le plus long de l'intestin grêle","Mesure environ 25 cm","Est la seule portion fixe de l'intestin grêle","Comprend 4 portions D1 à D4","A un rapport étroit avec le pancréas"],"BCDE","Le jéjunum est beaucoup plus long (2 à 8 m selon le cours).");
+Q('dig3',"La 2e portion du duodénum (D2) :",["Est verticale","Contient les papilles duodénales majeure et mineure","Reçoit le cholédoque et le Wirsung, qui forment l'ampoule de Vater","Le sphincter d'Oddi régule l'ouverture de la papille","Est la partie ascendante qui donne le jéjunum"],"ABCD","L'ascendante est D4 (angle de Treitz = jonction duodéno-jéjunale).");
+Q('dig3',"Papille mineure :",["Est située au-dessus de la majeure","Reçoit le canal de Santorini","C'est le canal pancréatique secondaire (accessoire)","Reçoit le cholédoque"],"ABC","Cholédoque (bile) + Wirsung (canal pancréatique principal) → papille majeure.");
+Q('dig3',"L'angle de Treitz :",["Est l'angle duodéno-jéjunal","Marque la jonction D4 / jéjunum","Est la jonction iléon / cæcum","Est situé dans l'estomac"],"AB","La jonction iléo-colique (valve iléo-colique) est celle de l'iléon et du cæcum.");
+Q('dig3',"Le foie :",["Pèse 1,1 à 1,6 kg","Est situé uniquement dans l'hypochondre gauche","A 2 lobes séparés par le ligament falciforme","Est recouvert de la capsule de Glisson","Est subdivisé en 8 segments"],"ACDE","Il est dans l'hypochondre DROIT et atteint le gauche.");
+Q('dig3',"Fonctions du foie :",["Néoglucogenèse et glycogénolyse","Stockage des vitamines liposolubles (A, D, K, E)","Synthèse de l'albumine et des facteurs de coagulation","Synthèse de la bile","Sécrétion d'insuline"],"ABCD","L'insuline vient du pancréas endocrine.");
+Q('dig3',"Vésicule biliaire et bile :",["La vésicule stocke la bile","Elle se contracte quand des aliments arrivent dans le duodénum","La bile est produite à environ 700 mL/j","La bile émulsifie les lipides","La bile contient des lipases"],"ABCD","Émulsifier = fragmenter en fines gouttelettes. Les lipases sont pancréatiques.");
+Q('dig3',"Composition de la bile :",["97 % d'eau","Sels biliaires","Bilirubine (couleur marron des selles)","Cholestérol en excès","Amylase"],"ABCD","L'amylase est salivaire et pancréatique.");
+Q('dig3',"Rôle des sels biliaires :",["Émulsifier les lipides pour les rendre accessibles aux lipases","Digérer les protéines","Neutraliser l'acidité du chyme","Permettre l'absorption de la B12"],"A","Les bicarbonates du suc pancréatique neutralisent l'acidité.");
+Q('dig3',"Le pancréas :",["Est une glande amphicrine (exocrine + endocrine)","Mesure environ 20 cm","Comprend une tête (dans le duodénum), un corps et une queue (contre la rate)","Wirsung = canal principal ; Santorini = accessoire","Est situé en avant de l'estomac"],"ABCD","Il est en arrière de l'estomac.");
+Q('dig3',"Suc pancréatique :",["Bicarbonates : neutralisent l'acidité","Trypsine, chymotrypsine, carboxypeptidase : hydrolysent les protéines","Alpha-amylase : hydrolyse l'amidon","Lipases : hydrolysent les lipides","Pepsine : hydrolyse les protéines"],"ABCD","Hydrolyser = couper par action de l'eau. La pepsine est gastrique.");
+Q('dig3',"Digestion des grands nutriments :",["Glucides : amylase salivaire puis amylases pancréatiques","Protéines : pepsine puis enzymes protéolytiques du pancréas","Lipides : sels biliaires puis lipases pancréatiques","Protéines : débutent dans la bouche","Glucides : débutent dans l'estomac"],"ABC","Protéines : estomac d'abord. Glucides : bouche d'abord.");
+Q('dig3',"Jéjunum et iléon :",["Le jéjunum commence après l'angle de Treitz","L'iléon se termine à la valve iléo-colique (jonction avec le cæcum)","Villosités et microvillosités augmentent la surface d'échange","L'absorption est surtout jéjunale","Le jéjunum commence après la valve iléo-colique"],"ABCD","Villosité = repli de la muqueuse. Microvillosité = repli de la membrane de la cellule.");
+Q('dig3',"Absorption dans l'intestin grêle :",["Monosaccharides (glucose, fructose…)","Acides aminés","Acides gras, monoglycérides, glycérol","Vitamine B12 liée au FI, dans l'iléon","Vitamine B12 dans l'estomac"],"ABCD","Monosaccharide = sucre simple.");
+Q('dig3',"Gros intestin :",["Comprend cæcum, côlons, rectum","Absorbe l'eau","Absorbe les vitamines produites par le microbiote","Assure la progression des selles jusqu'à l'anus","Assure l'essentiel de la digestion des lipides"],"ABCD","Microbiote = ensemble des bactéries intestinales.");
+Q('dig3',"Cas : obstruction complète du canal cholédoque. Quelles conséquences attendues ?",["Selles décolorées (pas de bilirubine dans l'intestin)","Mauvaise digestion des lipides (pas de sels biliaires)","Augmentation de la digestion des protéines","Hypersécrétion de gastrine"],"AB","La bile n'atteint plus le duodénum : moins de bilirubine donc selles claires, et pas d'émulsion des graisses.");
+
+/* ===== PHYSIOLOGIE DIGESTIVE (Pr Tabite) ===== */
+Q('pg1',"À propos de la digestion et de l'appareil digestif :",["La digestion est une fonction séquentielle","Les aliments sont transformés en nutriments directement assimilables au niveau intestinal","Les organes annexes sont traversés par les aliments","Le tube digestif est aussi appelé tractus gastro-intestinal"],"ABD","Les organes annexes (glandes salivaires, foie, vésicule, pancréas) ne sont jamais traversés : ils déversent leurs sécrétions dans le tube par des canaux.");
+Q('pg1',"Organes annexes de l'appareil digestif :",["Sont traversés par les aliments","Déversent leurs sécrétions dans le tube digestif par des canaux","Comprennent glandes salivaires, foie, vésicule biliaire et pancréas","Comprennent l'estomac"],"BC","L'estomac fait partie du tube digestif, pas des annexes.");
+Q('pg1',"Aspects de la digestion :",["La mastication et la défécation sont des phénomènes mécaniques","La digestion chimique est surtout enzymatique","Elle commence avec la salive, continue dans l'estomac et se fait surtout dans l'intestin grêle","Elle commence dans l'estomac"],"ABC","Plus les morceaux sont petits (mécanique), plus les enzymes ont de surface d'attaque (chimique).");
+Q('pg1',"Vocabulaire : bol, chyme, chyle :",["Bol : aliments mâchés mêlés à la salive","Chyme : bouillie acide qui sort de l'estomac vers le duodénum","Chyle : lymphe riche en lipides des vaisseaux chylifères","Chyle : contenu de l'estomac"],"ABC","Chylifère = vaisseau lymphatique central de la villosité intestinale.");
+Q('pg1',"Autres rôles du tube digestif :",["Rôle de défense par des éléments lymphoïdes (amygdales, appendice)","Rôle endocrinien par des cellules endocrines disséminées dans la paroi","La gastrine, la sécrétine et la CCK en font partie","Le foie est l'organe lymphoïde du tube"],"ABC","Système endocrinien gastro-intestinal : cellules dispersées dans la paroi.");
+Q('pg1',"Lequel de ces éléments n'est PAS un stimulus luminal déclenchant les réflexes gastro-intestinaux ?",["Distension de la paroi","Osmolarité du chyme","Acidité du chyme","Concentration en produits de digestion","Température ambiante de la pièce"],"E","Les 4 stimuli du cours : distension, osmolarité, acidité, produits de digestion. L'osmolarité = concentration totale en solutés.");
+Q('pg1',"Récepteurs de la paroi digestive :",["Distension → mécanorécepteurs","Osmolarité → osmorécepteurs","Acidité et produits de digestion → chémorécepteurs","Acidité → mécanorécepteurs"],"ABC","Ces récepteurs déclenchent des réflexes sur des effecteurs : muscles et glandes.");
+Q('pg1',"Les plexus du système nerveux entérique :",["Le plexus d'Auerbach (myentérique) est entre les musculaires circulaire et longitudinale","Le plexus de Meissner est dans la sous-muqueuse","Auerbach contrôle la motricité","Meissner contrôle la motricité et les sécrétions intestinales","Auerbach est situé dans la sous-muqueuse"],"ABCD","Plexus = ensemble de neurones dans la paroi. Auerbach = entre les 2 couches musculaires.");
+Q('pg1',"Réflexes courts et longs :",["Réflexe court : récepteur → plexus → effecteur","Réflexe long : passe par le SNC et le système végétatif","Un réflexe long peut partir de la vue, de l'odeur ou de l'idée de la nourriture","Un réflexe court passe par le SNC"],"ABC","Court = intrinsèque (reste dans la paroi). Long = extrinsèque.");
+Q('pg1',"Innervation extrinsèque du tube digestif :",["Parasympathique : nerf pneumogastrique (nerf vague, X)","Sympathique : nerfs splanchniques","Le vague stimule la motricité et les sécrétions","Le sympathique inhibe la motricité","L'innervation est unilatérale"],"ABCD","L'innervation est double ET bilatérale.");
+Q('pg1',"Hormones digestives :",["Sécrétées par des cellules endocrines dispersées dans l'épithélium gastrique et intestinal","Exemples : gastrine, sécrétine, CCK, GIP, VIP, incrétines","Ont des effets trophiques sur les muqueuses gastrique et intestinale","Sont toutes produites par le foie"],"ABC","Trophique = qui favorise la croissance d'un tissu.");
+Q('pg1',"Dents d'un maxillaire (adulte) :",["4 incisives","2 canines","4 prémolaires","6 molaires","8 molaires"],"ABCD","Total 16 par maxillaire, soit 32.");
+Q('pg1',"Glandes salivaires et contrôle :",["3 paires : parotides, sous-maxillaires, sublinguales","Le centre salivaire est sous l'influence de l'hypothalamus","La sécrétion est permanente","Elle est abolie pendant le sommeil","Elle est augmentée pendant les repas"],"ABCE","Elle est très réduite pendant le sommeil, pas abolie.");
+Q('pg1',"Innervation des glandes salivaires (selon le cours) :",["Double innervation végétative","Le parasympathique cholinergique stimule la sécrétion","L'orthosympathique inhibe la sécrétion","L'orthosympathique donne une salive abondante et fluide"],"ABC","Le cours du Pr Tabite donne une action inhibitrice du sympathique.");
+Q('pg1',"Composition de la salive :",["pH d'environ 6 au repos","pH de 7 à 8 lorsque la salivation est stimulée","Hypotonique","Amylase : amidon et glycogène → maltose","Isotonique au plasma"],"ABCD","Hypotonique = moins concentrée que le plasma. L'amylase donne du maltose, pas du glucose.");
+Q('pg1',"Rôles de la salive :",["Lubrification du bol (mucus)","Digestion de l'amidon (amylase)","Rinçage de la bouche : limite les bactéries","Prévention de la carie par saturation en calcium","Digestion des protéines"],"ABCD","Pas de digestion des protéines dans la bouche.");
+Q('pg1',"La déglutition :",["Temps buccal : volontaire","Temps pharyngien : réflexe (voile du palais ferme la cavité nasale, épiglotte ferme la trachée)","Temps œsophagien : réflexe, péristaltisme","Temps pharyngien : volontaire"],"ABC","Péristaltisme = contraction en amont, relâchement en aval.");
+
+Q('pg2',"Cellules des glandes gastriques :",["Principales : pepsinogène","Bordantes (pariétales) : HCl et facteur intrinsèque","À mucus : mucus et sécrétion alcaline","Cellules G : gastrine","Principales : HCl"],"ABCD","Les cellules bordantes sont les plus grandes et les plus nombreuses.");
+Q('pg2',"Zones de l'estomac selon les cellules :",["Péricardiale : uniquement des cellules à mucus","Fundique : les trois types de cellules","Antropylorique : mucus et cellules G","Antropylorique : cellules bordantes en grand nombre"],"ABC","La plus forte densité de cellules G est dans l'antre.");
+Q('pg2',"Innervation gastrique :",["Le vague (X) stimule sécrétion et motricité","Le nerf splanchnique réduit sécrétion et motilité","Le sympathique stimule la motricité","Le vague s'appelle aussi pneumogastrique"],"ABD","Splanchnique = sympathique.");
+Q('pg2',"Le suc gastrique :",["Volume de 2 à 3 L par 24 h","La pepsine est la seule enzyme protéolytique gastrique","Le mucus forme un gel alcalin riche en HCO₃⁻","Le facteur intrinsèque est une mucoprotéine qui se lie à la B12","La lipase linguale est inactivée dans l'estomac"],"ABCD","La lipase linguale est stable à pH 2 et libère des acides gras dans l'estomac.");
+Q('pg2',"La pepsine :",["Est une endopeptidase","Scinde les protides en peptides","Est active à pH très acide","Est sécrétée inactive (pepsinogène), activée par l'HCl","Libère des acides aminés libres"],"ABCD","Endopeptidase = coupe à l'intérieur des chaînes. La forme inactive évite l'autodigestion.");
+Q('pg2',"Rôles de l'acidité gastrique :",["Dissout la cellulose autour de l'amidon cru","Active le pepsinogène en pepsine","Pouvoir antiseptique","Stimule la libération de sécrétine","Neutralise la bile"],"ABCD","La sécrétine est produite par la muqueuse duodénale.");
+Q('pg2',"Facteur intrinsèque et anémie de Biermer :",["Sans facteur intrinsèque, la B12 n'est pas absorbée","Cela entraîne l'anémie de Biermer","La B12 est nécessaire à la multiplication des globules rouges","L'absorption de la B12 se fait à l'iléon","La B12 est absorbée dans l'estomac"],"ABCD","Anémie = baisse du nombre de globules rouges.");
+Q('pg2',"Phase céphalique de la sécrétion gastrique :",["Réflexe conditionné (vue, odeur, goût, pensée)","Passe par la voie vagale","Latence de 3 à 6 min","Représente 10 % de la sécrétion totale","Est de nature hormonale (gastrine)"],"ABCD","Elle commence avant l'arrivée des aliments dans l'estomac.");
+Q('pg2',"Répartition de la sécrétion gastrique : phase céphalique / gastrique / duodénale :",["10 % / 70 % / 20 %","20 % / 60 % / 20 %","70 % / 10 % / 20 %","30 % / 50 % / 20 %"],"A","La phase gastrique est la plus importante.");
+Q('pg2',"Phase gastrique :",["Humorale, par la gastrine","Latence de 30 à 45 min","Maximum à 2–3 h","N'exige pas le pneumogastrique","Est abolie par la section des vagues"],"ABCD","La phase gastrique persiste après vagotomie (section des vagues).");
+Q('pg2',"Hypoglycémie et sécrétion gastrique :",["Déclenche la sécrétion gastrique","Est abolie par la section des vagues","Passe par les glucorécepteurs de l'hypothalamus puis les centres vagaux","Agit directement sur les cellules pariétales"],"ABC","Hypoglycémie = baisse du glucose sanguin (jeûne ou insuline).");
+Q('pg2',"La gastrine :",["Est un peptide de 17 acides aminés","Est sécrétée par les cellules G antropyloriques","Stimule surtout la sécrétion d'HCl","Stimule la sécrétion enzymatique du pancréas","Stimule très nettement la pepsine"],"ABCD","Effet sur la pepsine : moins net que sur l'HCl.");
+Q('pg2',"Stimulent la sécrétion acide gastrique :",["Hypercalcémie","Alcool","Café et thé","Histamine","CCK"],"ABCD","La CCK fait partie des entérogastrones qui inhibent.");
+Q('pg2',"Freins de la sécrétion gastrique :",["Feed-back négatif : l'acidité inhibe les cellules G","Graisses et solutions hypertoniques dans le duodénum → entérogastrones","Entérogastrones : GIP, VIP, CCK","Sécrétine et somatostatine inhibent aussi","L'alcalinité freine la gastrine"],"ABCD","L'alcalinité STIMULE la gastrine.");
+Q('pg2',"Après section des nerfs vagues :",["La phase céphalique est abolie","La phase gastrique persiste","L'hypoglycémie n'induit plus de sécrétion","Toute sécrétion gastrique disparaît"],"ABC","La gastrine humorale continue d'agir.");
+
+Q('pg3',"Organisation du pancréas :",["Cellules acineuses : partie enzymatique","Cellules ductales : eau et bicarbonates","Îlots de Langerhans : insuline et glucagon","Wirsung = canal principal ; Santorini = accessoire","Les îlots sécrètent le suc pancréatique"],"ABCD","Les îlots de Langerhans sont la partie endocrine.");
+Q('pg3',"Enzymes du suc pancréatique :",["α-amylase : amidon → maltose","Lipase avec cofacteur colipase","La procolipase est activée par la trypsine","Les protéases sont sécrétées inactives (sauf la collagénase)","La colipase est sécrétée sous forme active"],"ABCD","La colipase est sécrétée inactive (procolipase).");
+Q('pg3',"L'entérokinase :",["Est une glycoprotéine","Est sécrétée par la muqueuse duodénale","Active le trypsinogène en trypsine","Active les procarboxypolypeptidases","Est sécrétée par le pancréas"],"ABCD","Zymogène = forme inactive d'une enzyme.");
+Q('pg3',"Pourquoi les protéases pancréatiques sont-elles sécrétées inactives ?",["Pour que le pancréas ne se digère pas lui-même","Elles ne s'activent que dans le duodénum, grâce à l'entérokinase","Pour être absorbées plus facilement","Parce que la bile les inactive"],"AB","Protection du pancréas contre l'autodigestion.");
+Q('pg3',"Spécificité des protéases pancréatiques :",["Trypsine : coupe après lysine, arginine, ornithine","Chymotrypsine : acides aminés aromatiques ou tryptophane","Carboxypolypeptidase A : tous les AA terminaux sauf Lys/Arg","Carboxypolypeptidase B : uniquement Lys/Arg terminale","La trypsine est une exopeptidase"],"ABCD","La trypsine est une endopeptidase, pH optimal 7.");
+Q('pg3',"Endopeptidases et exopeptidases :",["Trypsine et chymotrypsine sont des endopeptidases","Les carboxypolypeptidases sont des exopeptidases","L'élastase agit sur les AA neutres","La pepsine est une exopeptidase"],"ABC","Exopeptidase = grignote la chaîne à partir de l'extrémité.");
+Q('pg3',"Contrôle nerveux du pancréas :",["Passe par le pneumogastrique","Aboli par bivagotomie ou atropine","La stimulation du vague donne un suc très riche en enzymes","Le suc obtenu est surtout riche en bicarbonates"],"ABC","Atropine = bloqueur cholinergique.");
+Q('pg3',"Hormones du pancréas exocrine :",["Sécrétine (cellules S, 27 AA) : eau et bicarbonates, stimulée par H⁺","CCK-PZ : augmente le contenu en enzymes, pas le volume","VIP : eau et bicarbonates","Gastrine : stimule les enzymes","CCK : augmente fortement le volume du suc"],"ABCD","La sécrétine agit sur les cellules ductales.");
+Q('pg3',"Phases de la sécrétion pancréatique :",["Céphalique : mobilise les enzymes","Gastrique : dure tant que le pH intragastrique > 3","Intestinale : la plus importante","Gastrique : forte influence sur les électrolytes"],"ABC","La phase gastrique influence peu les électrolytes.");
+Q('pg3',"La bile :",["Est sécrétée par la vésicule biliaire","Est sécrétée par les hépatocytes","Ne contient pas d'enzyme","Contient 90 à 95 % d'eau","Est alcaline (bicarbonates)"],"BCDE","La vésicule stocke et concentre la bile, elle ne la fabrique pas.");
+Q('pg3',"Composés organiques de la bile :",["Bilirubine (dégradation de l'hémoglobine), sécrétée conjuguée","Sels biliaires (formés à partir du cholestérol)","Cholestérol : en excès, risque de lithiase","Phospholipides","Lipase"],"ABCD","Lithiase biliaire = calculs. Micelles = agrégats qui solubilisent les lipides.");
+Q('pg3',"Cycle entéro-hépatique :",["Réabsorption des sels biliaires dans l'intestin","Retour par la veine porte jusqu'au foie","Au moins 2 cycles par 24 h","Resécrétion dans la bile"],"ABCD","Entéro = intestin ; hépatique = foie.");
+Q('pg3',"Rôle de la bile dans la digestion :",["Détergent : formation de micelles","Augmente la surface de contact pour la lipase pancréatique","Favorise l'absorption des graisses","Digère les graisses grâce à ses enzymes"],"ABC","La bile n'a pas d'enzyme.");
+Q('pg3',"Cholérétiques et cholagogues :",["Sécrétine : cholérétique la plus active","Sels biliaires : cholérétiques","CCK : cholagogue","Gastrine : cholagogue","Un cholagogue augmente le débit de bile du foie"],"ABCD","Cholérétique = ↑ débit hépatique ; cholagogue = ↑ arrivée de bile dans l'intestin.");
+Q('pg3',"Effets de la CCK sur les voies biliaires :",["Contraction de la vésicule","Relâchement du sphincter d'Oddi","Chasse biliaire","Fermeture du sphincter d'Oddi"],"ABC","La bile peut alors passer dans le duodénum.");
+Q('pg3',"Le suc intestinal :",["Est isotonique au plasma","Est riche en électrolytes","Contient du mucus","Contient peu ou pas d'enzymes, sauf l'entérokinase","Est riche en amylase"],"ABCD","Mucus duodénal : protège de l'acide.");
+Q('pg3',"Voies d'absorption :",["Voie sanguine : eau, sels, vitamines, oses, acides aminés, glycérol, AG courts","Voie lymphatique : majorité des lipides (chylomicrons)","Les chylifères sont les vaisseaux lymphatiques des villosités","La voie sanguine passe par la veine porte puis le foie","Les AG à chaîne longue passent par la veine porte"],"ABCD","Les AG longs passent par la lymphe.");
+Q('pg3',"Absorption de l'eau :",["Passive","Suit l'osmose créée par les solutés absorbés","Négligeable dans l'estomac","Assurée par une pompe à eau"],"ABC","Soluté = substance dissoute.");
+Q('pg3',"Absorption des glucides (modèle de Crane) :",["Cotransport Na⁺–glucose","Glucose et galactose : transport actif secondaire lié au Na⁺","Fructose : diffusion facilitée","Le Na⁺ augmente la perméabilité de la membrane au glucose","Le fructose utilise le cotransport Na⁺"],"ABCD","Actif secondaire = utilise un gradient de Na⁺ entretenu par une pompe.");
+Q('pg3',"Absorption des protides :",["Les acides aminés utilisent un transporteur commun lié au Na⁺","Dipeptides et tripeptides : cotransport avec H⁺","Ils sont hydrolysés en acides aminés dans l'entérocyte","Les acides aminés quittent la cellule par diffusion vers le capillaire"],"ABCD","Entérocyte = cellule de l'épithélium intestinal.");
+Q('pg3',"Absorption des lipides :",["Le glycérol entre directement dans la cellule","Les AG passent par des micelles de sels biliaires","Les triglycérides sont resynthétisés dans l'entérocyte","Les chylomicrons passent dans les chylifères","Les AG à chaîne courte passent par la lymphe"],"ABCD","Les AG à chaîne courte diffusent vers le capillaire sanguin.");
+Q('pg3',"Le gros intestin :",["Sécrétion alcaline, sans enzymes digestives","Mucus augmenté par irritation","Réabsorbe l'eau et les électrolytes","La flore fermente la cellulose","Le parasympathique inhibe sa motricité"],"ABCD","Le parasympathique augmente l'activité, le sympathique l'inhibe.");
+Q('pg3',"Produits de la flore colique :",["Vitamine K","Vitamines B","Méthane","Hydrogène","Vitamine C"],"ABCD","Gaz : CO₂, H₂, CH₄, H₂S.");
+
+/* ===== APP ===== */
+const app=document.getElementById('app');
+let S={};
+const L='ABCDE';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function getW(){try{return JSON.parse(localStorage.getItem('qcm_wrong')||'[]');}catch(e){return [];}}
+function setW(a){try{localStorage.setItem('qcm_wrong',JSON.stringify(a));}catch(e){}}
+function mark(k,ok){var w=getW();var i=w.indexOf(k);if(ok&&i>=0)w.splice(i,1);if(!ok&&i<0)w.push(k);setW(w);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function isOk(k){var s=(S.ans[k]||[]).slice().sort().join('');return s===D[k].a.slice().sort().join('');}
+function idxOf(ch){var r=[];D.forEach(function(d,i){if(d.ch===ch)r.push(i);});return r;}
+
+function home(){
+  clearInterval(S.tid);S={};
+  var w=getW().length;
+  var h='<h1>QCM et examen blanc</h1><p class="sub">Système endocrinien (Pr Noussair), Anatomie digestive (Dr Regragui) et Physiologie digestive (Pr Tabite). '+D.length+' questions, une ou plusieurs bonnes réponses.</p>';
+  h+='<button class="big" onclick="startExam()"><b>Examen blanc</b><span>50 questions mélangées sur les 4 cours, 75 minutes, note sur 20, correction à la fin</span></button>';
+  h+='<button class="big" onclick="startPractice(null)" style="background:var(--card)"><b>Entraînement : tout le programme</b><span>Correction immédiate après chaque question</span></button>';
+  if(w)h+='<button class="big" onclick="startPractice(getW())" style="background:var(--card);border-color:var(--bad)"><b>Refaire mes erreurs ('+w+')</b><span>Questions ratées lors de tes sessions précédentes</span></button>';
+  h+='<h2>Entraînement par chapitre</h2>';
+  Object.keys(CH).forEach(function(c){h+='<button class="chap" onclick="startPractice(\''+c+'\')"><span>'+esc(CH[c])+'</span><small>'+idxOf(c).length+' Q</small></button>';});
+  h+='<p class="foot">Les questions suivent le contenu des cours fournis. Dans le PDF d\'anatomie digestive, certaines pages étaient des images illisibles : seul le contenu lisible est couvert. Là où le cours simplifie, les réponses suivent le cours.</p>';
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+function startPractice(sel){
+  var list=sel===null?shuffle(D.map(function(_,i){return i;})):(typeof sel==='string'?shuffle(idxOf(sel)):shuffle(sel));
+  S={mode:'p',list:list,i:0,ans:{},chk:{},ok:0};
+  renderQ();
+}
+function startExam(){
+  var plan={gen:5,thy:5,sur:5,gon:5,dig1:4,dig2:3,dig3:3,pg1:6,pg2:6,pg3:8},list=[];
+  Object.keys(plan).forEach(function(c){list=list.concat(shuffle(idxOf(c)).slice(0,plan[c]));});
+  S={mode:'e',list:shuffle(list),i:0,ans:{},chk:{},rem:4500};
+  S.tid=setInterval(function(){S.rem--;var t=document.getElementById('tm');if(t){t.textContent=fmt(S.rem);t.className='timer'+(S.rem<300?' low':'');}if(S.rem<=0){finish();}},1000);
+  renderQ();
+}
+function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+
+function optsHTML(k,reveal){
+  var d=D[k],sel=S.ans[k]||[],h='';
+  d.o.forEach(function(t,j){
+    var l=L[j],c='opt';
+    if(reveal){var c1=d.a.indexOf(l)>=0,s1=sel.indexOf(l)>=0;if(c1&&s1)c+=' ok';else if(!c1&&s1)c+=' bad';else if(c1)c+=' miss';}
+    else if(sel.indexOf(l)>=0)c+=' sel';
+    h+='<button class="'+c+'"'+(reveal?' disabled':' onclick="tog(\''+l+'\')"')+'><span class="l">'+l+'</span><span>'+esc(t)+'</span></button>';
+  });
+  return h;
+}
+function fbHTML(k){
+  var d=D[k],ok=isOk(k);
+  return '<div class="fb '+(ok?'good':'nope')+'"><b>'+(ok?'Correct':'Incorrect')+' · bonne(s) réponse(s) : '+d.a.join(', ')+'</b>'+esc(d.e)+'</div>';
+}
+function renderQ(){
+  var k=S.list[S.i],d=D[k],n=S.list.length,reveal=S.mode==='p'&&S.chk[k];
+  var h='<div class="top"><button class="btn sec" style="padding:6px 12px" onclick="quit()">Quitter</button><span>Question '+(S.i+1)+' / '+n+'</span>'+(S.mode==='e'?'<span class="timer'+(S.rem<300?' low':'')+'" id="tm">'+fmt(S.rem)+'</span>':'<span>Bonnes : '+S.ok+'</span>')+'</div>';
+  h+='<div class="bar"><i style="width:'+((S.i+1)/n*100)+'%"></i></div><div class="card"><span class="tag">'+esc(CH[d.ch])+'</span><div class="q">'+esc(d.q)+'</div>';
+  h+='<div class="hint">Une ou plusieurs réponses possibles</div><div id="opts">'+optsHTML(k,reveal)+'</div>';
+  if(reveal)h+=fbHTML(k);
+  h+='</div>';
+  if(S.mode==='e'){
+    h+='<div class="grid">';for(var i=0;i<n;i++){var kk=S.list[i];h+='<button class="'+((S.ans[kk]&&S.ans[kk].length)?'done ':'')+(i===S.i?'cur':'')+'" onclick="go('+i+')">'+(i+1)+'</button>';}h+='</div>';
+    h+='<div class="nav"><button class="btn sec" onclick="go('+(S.i-1)+')"'+(S.i===0?' disabled':'')+'>Précédente</button>'+(S.i<n-1?'<button class="btn" onclick="go('+(S.i+1)+')">Suivante</button>':'<button class="btn" onclick="askFinish()">Terminer</button>')+'</div>';
+    if(S.i<n-1)h+='<div class="row"><button class="btn sec" onclick="askFinish()">Terminer l\'examen</button></div>';
+  }else{
+    h+='<div class="nav">'+(reveal?'<button class="btn" onclick="next()">'+(S.i<n-1?'Suivante':'Voir le résultat')+'</button>':'<button class="btn" id="vb" onclick="valid()"'+((S.ans[k]&&S.ans[k].length)?'':' disabled')+'>Valider</button>')+'</div>';
+  }
+  app.innerHTML=h;
+}
+function tog(l){
+  var k=S.list[S.i],a=S.ans[k]||[],i=a.indexOf(l);
+  if(i>=0)a.splice(i,1);else a.push(l);
+  S.ans[k]=a;
+  document.getElementById('opts').innerHTML=optsHTML(k,false);
+  var b=document.getElementById('vb');if(b)b.disabled=!a.length;
+  if(S.mode==='e'){var g=document.querySelectorAll('.grid button')[S.i];if(g)g.className=(a.length?'done ':'')+'cur';}
+}
+function valid(){var k=S.list[S.i];S.chk[k]=true;var ok=isOk(k);if(ok)S.ok++;mark(k,ok);renderQ();}
+function next(){if(S.i<S.list.length-1){S.i++;renderQ();window.scrollTo(0,0);}else results();}
+function go(i){if(i<0||i>=S.list.length)return;S.i=i;renderQ();window.scrollTo(0,0);}
+function quit(){if(S.mode==='e'){askQuit();}else home();}
+function modal(msg,yes,no,fy){var m=document.createElement('div');m.className='modal';m.id='md';m.innerHTML='<div class="card"><p>'+msg+'</p><div class="row"><button class="btn sec" onclick="document.getElementById(\'md\').remove()">'+no+'</button><button class="btn" id="my">'+yes+'</button></div></div>';document.body.appendChild(m);document.getElementById('my').onclick=function(){m.remove();fy();};}
+function askQuit(){modal("Quitter l'examen ? Ta progression sera perdue.","Quitter","Continuer",home);}
+function askFinish(){var un=S.list.filter(function(k){return !(S.ans[k]&&S.ans[k].length);}).length;modal(un?un+" question(s) sans réponse. Terminer l'examen ?":"Terminer l'examen et voir la correction ?","Terminer","Retour",finish);}
+function finish(){clearInterval(S.tid);S.list.forEach(function(k){mark(k,isOk(k));});results();}
+
+function results(){
+  clearInterval(S.tid);
+  var n=S.list.length,ok=0,by={};
+  S.list.forEach(function(k){var c=D[k].ch;by[c]=by[c]||[0,0];by[c][1]++;if(isOk(k)){ok++;by[c][0]++;}});
+  var sc=Math.round(ok/n*200)/10,e=S.mode==='e';
+  var h='<h1>'+(e?'Résultat de l\'examen blanc':'Résultat de la session')+'</h1><div class="card"><div class="score">'+sc+' / 20</div><p style="text-align:center;margin:0">'+ok+' bonne(s) réponse(s) sur '+n+(sc>=17.5?' · objectif 17,5 atteint':'')+'</p></div>';
+  h+='<h2>Par chapitre</h2><div class="card">';
+  Object.keys(by).forEach(function(c){var p=Math.round(by[c][0]/by[c][1]*100);h+='<div class="cb"><span class="t">'+esc(CH[c])+'</span><span class="b"><i style="width:'+p+'%"></i></span><span>'+by[c][0]+'/'+by[c][1]+'</span></div>';});
+  h+='</div><div class="row"><button class="btn" onclick="home()">Accueil</button>'+(ok<n?'<button class="btn sec" onclick="retryWrong()">Refaire mes erreurs</button>':'')+'</div><h2>Correction détaillée</h2>';
+  S.list.forEach(function(k,i){var d=D[k],g=isOk(k);h+='<div class="rev'+(g?' g':'')+'"><div class="q">'+(i+1)+'. '+esc(d.q)+'</div>'+optsHTML(k,true)+fbHTML(k)+'</div>';});
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function retryWrong(){var w=S.list.filter(function(k){return !isOk(k);});startPractice(w);}
+home();
+</script>
+<a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body>
+</html>

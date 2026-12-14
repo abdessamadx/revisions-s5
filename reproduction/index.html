@@ -1336,7 +1336,7 @@ let ST = freshST();
 try { const raw = localStorage.getItem(KEY); if (raw) ST = Object.assign(ST, JSON.parse(raw)); } catch(e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e) {} }
 /* Date officielle de l'examen d'APH (calendrier de la faculté) */
-if (ST.examOfficial !== "2026-12-30") { ST.examDate = "2026-12-30"; ST.examOfficial = "2026-12-30"; save(); }
+if (ST.examOfficial !== "2027-01-05") { ST.examDate = "2027-01-05"; ST.examOfficial = "2027-01-05"; save(); }
 function recordQ(id, ok){ const r = ST.q[id] || {n:0, ok:0, last:0}; r.n++; if(ok) r.ok++; r.last = ok?1:0; ST.q[id]=r; save(); }
 function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.append(t); setTimeout(()=>t.remove(),1800); }
 
