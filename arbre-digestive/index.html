@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:light-dark(#ffffff,#16191d);--grid:light-dark(#dfe7ef,#232a31);--ink:light-dark(#1d2330,#e6e8ec);--mut:light-dark(#5d6573,#9aa3b0);--red:light-dark(#c8243b,#ff7a8c);--hl:light-dark(#fff07a,#5c5414);--card:light-dark(#ffffffcc,#1d2228cc)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:17px/1.5 Kalam,"Comic Sans MS",cursive;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
 h1,h2,.hand{font-family:Caveat,cursive}
@@ -33,13 +33,18 @@ h1{font-size:clamp(40px,7vw,58px);line-height:1;margin:0;color:light-dark(#1f4fb
 <header>
 <h1>Physiologie digestive</h1>
 <p class="sub">Arbre de révision : du tronc aux feuilles. Tape sur une branche pour la déplier.</p>
-<div class="key"><span class="pg">⚠ piège du cours</span><span><b style="background:linear-gradient(transparent 55%,var(--hl) 55%)">surligné</b> = à retenir</span></div>
+<div class="key"><span class="pg">⚠ piège du cours</span><span><b style="background:linear-gradient(transparent 55%,var(--hl) 55%)">surligné</b> = à retenir</span><span class="cx">➕ complément = hors cours, pour comprendre</span><span>✓ = branche maîtrisée</span></div>
+<p class="prog" id="prog"></p>
 </header>
 <div class="bar">
+<input id="q" type="search" placeholder="Chercher (ex. CCK, pH, Oddi)…" aria-label="Chercher dans l'arbre">
 <button id="bOpen">Tout déplier</button>
 <button id="bClose">Tout replier</button>
 <button id="bRecall" aria-pressed="false">Mode rappel (cacher les feuilles)</button>
+<button id="bRand">🎲 Branche au hasard</button>
+<button id="bTheme" aria-label="Changer de thème">🌙</button>
 </div>
+<nav class="nav" id="nav" aria-label="Aller à une branche"></nav>
 
 <style>
 main{max-width:1100px;margin:0 auto;padding:8px 16px 40px}
@@ -70,13 +75,30 @@ table{border-collapse:collapse;margin:6px 0;font-size:15px;background:var(--card
 th,td{border:1.5px solid var(--c);padding:5px 8px;vertical-align:top;text-align:start}
 th{font-family:Caveat,cursive;font-size:20px}
 .foot{color:var(--mut);font-size:14px;max-width:1100px;margin:0 auto;padding:0 16px 30px}
+.bar input{flex:1 1 220px;min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:14px 10px 15px 12px;background:var(--card);color:var(--ink);font:inherit}
+.bar input:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+.prog{margin:8px 0 0;font-weight:700}
+.prog i{display:inline-block;vertical-align:middle;width:160px;max-width:40vw;height:12px;border:2px solid var(--ink);border-radius:6px;margin-inline-start:8px;background:linear-gradient(90deg,#3c9a3c var(--p,0%),transparent var(--p,0%))}
+.nav{max-width:1100px;margin:0 auto;padding:4px 16px 0;display:flex;flex-wrap:wrap;gap:6px}
+.nav button{border:2px solid var(--c);color:var(--c);background:var(--card);border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer;font-size:15px}
+.nav button.done{background:var(--c);color:#fff}
+.dn{margin-inline-start:10px;font:700 14px/1 Kalam,cursive;border:2px solid var(--c);color:var(--c);background:transparent;border-radius:999px;padding:5px 10px;min-height:32px;cursor:pointer;vertical-align:6px}
+.dn[aria-pressed=true]{background:var(--c);color:#fff}
+#tree>li{scroll-margin-top:90px}
+.cx{color:var(--mut);font-style:italic}
+.lf.hit{background:#ffb84d55;outline:2px solid #ffb84d;border-radius:4px}
+body.searching #tree li:not(.keep){display:none}
+.empty{color:var(--mut);display:none}
+body.searching.none .empty{display:block}
+@media print{.bar,.nav,.dn{display:none}body{background:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700}}
 </style>
 <main>
 <div class="root">🫁 Physiologie digestive</div>
 <ul id="tree"></ul>
+<p class="empty">Aucun résultat : essaie un autre mot.</p>
 </main>
-<p class="foot">Contenu : tes artifacts « Révision Physiologie Digestive » (Pr. Tabite R.), « Fiche complète (séances 1 et 2) » et « Banque de questions d'examen ». Style inspiré des résumés manuscrits.</p>
+<p class="foot">Contenu vérifié avec ton polycopié et le cours (15 déc. 2026), aligné sur « Révision Physiologie Digestive ». Les feuilles « ➕ complément » ne sont pas dans le cours : utiles pour comprendre, pas indispensables à l'examen. Ta progression est enregistrée sur cet appareil.</p>
 
 <script>
 {
@@ -95,16 +117,16 @@ const T=[
  ["4 stimuli luminaux",["*Distension* → mécanorécepteurs","*Osmolarité* → osmorécepteurs","*Acidité* et *produits de digestion* → chémorécepteurs","Effecteurs : muscles (contraction) et glandes (sécrétion)"]],
  ["Système nerveux entérique",["*Plexus myentérique (Auerbach)* : entre musculaire circulaire et longitudinale → motricité","*Plexus sous-muqueux (Meissner)* : sous-muqueuse → motricité + sécrétions","Paroi : épithélium/chorion → sous-muqueuse → musc. circulaire → musc. longitudinale → séreuse","Musculeuse : la circulaire *rétrécit*, la longitudinale *raccourcit* → ensemble = péristaltisme","Astuce : le plexus entre les muscles commande les muscles ; celui sous la muqueuse commande la muqueuse (sécrétion, absorption, flux sanguin local)","Meissner relaie les chémorécepteurs antraux vers la cellule G (phase gastrique)"]],
  ["Réflexes",["*Court* : récepteur → plexus → effecteur (reste dans la paroi)","*Long* : récepteur → afférents → SNC → végétatif → plexus → effecteur ; peut partir de la vue, l'odeur, l'idée"]],
- ["Innervation extrinsèque (bilatérale)",["*Parasympathique* : nerf vague (X), ACh → stimule motricité + sécrétions","*Sympathique* : nerfs splanchniques, noradrénaline → inhibe"]],
+ ["Innervation extrinsèque (bilatérale)",["*Parasympathique* : nerf vague (X), ACh → stimule motricité + sécrétions","*Sympathique* : nerfs splanchniques, noradrénaline → inhibe","Effets du *vague* : estomac (phase céphalique, gastrine), pancréas (suc riche en enzymes), bile, suc intestinal, motricité ; bloqués par l'*atropine*","!La salive est parasympathique, mais par le VII et le IX : *pas par le vague*"]],
  ["Hormones",["Cellules endocrines *dispersées* dans l'épithélium (estomac, grêle)","Gastrine, sécrétine, CCK, GIP, VIP, incrétines ; effets *trophiques* sur les muqueuses"]],
  ["3 phases",["*Céphalique* (tête) : nerveuse, nerf vague","*Gastrique* : gastrine + réflexes locaux","*Intestinale* : sécrétine, CCK","Plus le stimulus est précoce, plus la commande est nerveuse"]],
- ["Pièges",["!Nerf vague = pneumogastrique = paire X","!Auerbach n'est pas dans la sous-muqueuse"]]
+ ["Pièges",["!Nerf vague = pneumogastrique = paire X","!Auerbach n'est pas dans la sous-muqueuse","!Ton cours nomme les cellules S, H, G, D. « I » (CCK) et « K » (GIP) sont un complément : à l'examen, dis « cellules de la muqueuse duodénale »"]]
 ],"#0d8a82"],
 ["Bouche : salive & déglutition",[
  ["Mastication",["Mouvements *volontaires* → dilacération","32 dents ; par maxillaire : 4 incisives (coupent), 2 canines (déchirent), 4 prémolaires + 6 molaires (broient)"]],
  ["Glandes salivaires",[
   ["Glandes majeures (3 paires)",["*Parotides*, *sous-mandibulaires*, *sublinguales*","Débit *très augmenté pendant le repas*","Apportent l'*amylase* (parotide surtout) et la *mucine*"]],
-  ["Glandes accessoires (petites)",["*Labiales*, *jugales*, *palatines*, *linguales*","Sécrétion *continue*, surtout *muqueuse*, sans enzymes","Rôle : *humidifier et protéger* la bouche en permanence"]],
+  ["Glandes accessoires (petites)",["*Labiales*, *jugales*, *palatines*, *linguales*","Sécrétion *continue*, surtout *muqueuse*, sans enzymes (notes de la prof)","~Exception hors notes : de petites glandes de la langue (von Ebner) sécrètent la lipase linguale","Rôle : *humidifier et protéger* la bouche en permanence"]],
   ["Parotide",["Sécrétion *séreuse* · claire, fluide","*Amylase salivaire* → digestion de l'amidon"]],
   ["Sous-mandibulaire",["Sécrétion *mixte* · moyennement visqueuse","*Amylase et mucine* → lubrification et digestion"]],
   ["Sublinguale",["Sécrétion *muqueuse* · épaisse, visqueuse","*Mucine* → protection et lubrification"]],
@@ -112,11 +134,11 @@ const T=[
   "Sécrétion *continue* : ↓ pendant le sommeil, ↑ pendant les repas",
   "Mnémo : de la plus grosse à la plus petite glande, la salive s'épaissit (séreuse → mixte → muqueuse)"
  ]],
- ["Innervation",["*Parasympathique* (cholinergique) : *stimule* → salive abondante et fluide","*Orthosympathique = sympathique* (adrénergique) : *stimule aussi* → salive *peu abondante, épaisse, riche en mucine*, vasoconstriction (bouche « sèche » et pâteuse du trac)","Nerfs parasympathiques : VII (facial) et IX (glossopharyngien)","!Pas d'antagonisme : parasympathique ET sympathique stimulent tous les deux la salive (exception : ailleurs dans le tube, le sympathique freine)"]],
- ["Composition",["Incolore, visqueuse ; *pH 6 au repos, 7–8 stimulée*","Eau + Na⁺, K⁺, Cl⁻, HCO₃⁻ ; *hypotonique*","*Amylase* : amidon/glycogène → *maltose*","Lipase linguale, protéines plasmatiques, IgA, mucus (mucine)","Défense : lysozyme, lactoferrine, IgA","pH monte avec le débit : à fort débit, le canal n'a pas le temps de réabsorber le bicarbonate"]],
- ["Rôles",["Lubrification (mucus)","Digestion de l'amidon (amylase)","Humidification → macération","Rinçage : limite les bactéries, prévient la carie (calcium)","Tamponner les acides ; parler, avaler"]],
- ["Déglutition",["*Buccal* : volontaire, la langue pousse le bol","*Pharyngien* : réflexe ; voile du palais ferme le nez, épiglotte ferme la trachée","*Œsophagien* : réflexe, onde péristaltique jusqu'au cardia"]],
- ["Pathologies œsophagiennes",["*Dysphagie* : difficulté à avaler","*Achalasie* : le cardia ne se relâche pas → bol bloqué","*RGO* : cardia trop relâché → l'acide remonte"]],
+ ["Innervation",["*Parasympathique* (cholinergique) : *stimule* → salive abondante et fluide","*Orthosympathique* (adrénergique) : *action inhibitrice* → bouche sèche du trac","~Nerfs parasympathiques : VII (facial) et IX (glossopharyngien)","!Selon ton cours (polycopié) : l'orthosympathique INHIBE la salive. Ne réponds pas « salive épaisse » (version de certains manuels)"]],
+ ["Composition",["Incolore, visqueuse ; *pH 6 au repos, 7–8 stimulée*","Eau + Na⁺, K⁺, Cl⁻, HCO₃⁻ ; *hypotonique*","*Amylase* : amidon/glycogène → *maltose*","Lipase linguale, protéines plasmatiques, IgA, mucus (mucine)","~Défense : lysozyme, lactoferrine (l'IgA, elle, est dans le cours)","pH monte avec le débit : à fort débit, le canal n'a pas le temps de réabsorber le bicarbonate"]],
+ ["Rôles",["Lubrification (mucus)","Digestion de l'amidon (amylase)","Humidification → macération","Rinçage : limite les bactéries, prévient la carie (calcium)","~Tamponner les acides ; aider à parler et à avaler"]],
+ ["Déglutition",["*Buccal* : volontaire, la langue pousse le bol","*Pharyngien* : réflexe ; voile du palais ferme le nez, épiglotte ferme la trachée","*Œsophagien* : réflexe, onde péristaltique jusqu'au cardia","~Le cours nomme seulement les 3 temps : ce détail sert à comprendre"]],
+ ["Pathologies œsophagiennes",["~*Dysphagie* : difficulté à avaler","~*Achalasie* : le cardia ne se relâche pas → bol bloqué","~*RGO* : cardia trop relâché → l'acide remonte"]],
  ["Pièges",["!L'amylase donne du maltose, pas du glucose","!Salive hypotonique (le suc intestinal est isotonique)","!Le temps pharyngien n'est pas volontaire"]]
 ],"#2f6fdf"],
 ["Estomac : anatomie & glandes",[
@@ -131,6 +153,7 @@ const T=[
  ["Composition",["*2–3 L/24 h* ; H⁺, Na⁺, Cl⁻, HCO₃⁻, K⁺, Ca²⁺","*HCl* (pariétales) : composant essentiel","*Pepsine* : seule protéase gastrique, endopeptidase, protides → *peptides*","*Mucus* : gel alcalin riche en HCO₃⁻","*Facteur intrinsèque* + B12 → absorption à l'iléon","Enzymes salivaires : amylase (si pH pas trop bas), lipase linguale (stable à pH 2)"]],
  ["pH",["Suc seul : jusqu'à *pH 1*","Contenu gastrique : moins acide (≈ 2–5)"]],
  ["Rôles de l'acidité",["Dissout la cellulose autour de l'amidon cru","Pepsinogène → pepsine","Antiseptique","Stimule la *sécrétine*"]],
+ ["Autoprotection : pourquoi l'estomac ne se digère pas",["Pepsine sécrétée *inactive* (pepsinogène), activée seulement dans la lumière par l'HCl","*Mucus alcalin riche en HCO₃⁻* : couche protectrice sur l'épithélium","*Renouvellement* permanent des cellules (gastrine trophique)","Même logique au pancréas : *zymogènes* activés seulement dans le duodénum (entérokinase)","Phrase d'examen : « enzyme sécrétée inactive, activée là où elle doit agir, muqueuse protégée et renouvelée »"]],
  ["Anémie de Biermer",["Pas de facteur intrinsèque → pas d'absorption de B12 → ↓ globules rouges"]],
  ["Pièges",["!Écrire « Biermer »","!Le mucus est alcalin","!Pepsine → peptides, pas AA libres"]]
 ],"#c8243b"],
@@ -139,7 +162,7 @@ const T=[
  ["Phase gastrique (humorale)",["Aliments dans l'estomac (protéines + distension antrale)","*Gastrine* ; latence *30–45 min*, max 2–3 h ; *70 %*","Persiste après vagotomie (preuve : fistule, transfusion de sang chez le chien)"]],
  ["Phase duodénale",["Gastrine duodénale ; mêmes caractères ; *20 %*"]],
  ["Gastrine",["*17 AA*, cellules G antropyloriques","Surtout ↑ *HCl* ; pepsine (moins net) ; enzymes pancréatiques","Stimulée par : protéines/AA, distension, vague, *alcalinité*, Ca²⁺, alcool, café, thé ; histamine ↑ acide","Vague : action cholinergique directe sur la cellule pariétale + sensibilise la muqueuse","Rôle trophique : stimule le renouvellement (assuré par les cellules profondes des cryptes)"]],
- ["Freins",["*Feed-back acide* : H⁺ inhibe les cellules G","*Entérogastrones* (graisses, solutions hypertoniques au duodénum) : GIP, VIP, CCK","Sécrétine, somatostatine (cellules D)","*GIP* (K) : ↓ HCl et motilité gastrique, ↑ insuline","*VIP* (H) : relâche le muscle lisse, vasodilatation, ↑ sécrétions intestinales, ↓ estomac","*CCK* (I) : ↓ vidange gastrique, satiété","Logique : tant que le duodénum n'a pas fini, il freine l'estomac → un repas gras vide l'estomac *plus lentement*"]],
+ ["Freins",["*Feed-back acide* : H⁺ inhibe les cellules G","*Entérogastrones* (graisses, solutions hypertoniques au duodénum) : GIP, VIP, CCK","Sécrétine, somatostatine (cellules D)","*GIP* : ↓ HCl, ralentit la vidange, ↑ insuline (cellules β)","*VIP* (cellules H) : relâche le muscle lisse, vasodilatation, ↑ sécrétions intestinales, ↓ acide","*CCK* : ↑ enzymes pancréatiques, contracte la vésicule, ↓ vidange gastrique, satiété","Logique : tant que le duodénum n'a pas fini, il freine l'estomac → un repas gras vide l'estomac *plus lentement*"]],
  ["Pièges",["!La phase gastrique n'est pas abolie par vagotomie","!L'alcalinité stimule la gastrine, l'acidité la freine","!La gastrine n'est pas une entérogastrone"]]
 ],"#7b4fc9"],
 ["Pancréas exocrine",[
@@ -148,7 +171,7 @@ const T=[
  ["Activation",["*Entérokinase* (muqueuse duodénale) : trypsinogène → *trypsine*, procarboxypolypeptidases → actives","Trypsine → colipase (et chymotrypsine)","Formes inactives : le pancréas ne se digère pas","*Colipase* : ancre la lipase à l'interface eau-graisse malgré les sels biliaires"]],
  ["Spécificité des protéases",["*Trypsine* : endo, pH 7, Lys/Arg/Orn","*Chymotrypsine* : endo, AA aromatiques/Trp","*Carboxy A* : exo, tout sauf Lys/Arg","*Carboxy B* : exo, seulement Lys/Arg","*Élastase* : AA neutres","Endo coupent au milieu (fragments) ; exo finissent AA par AA → il faut les deux"]],
  ["Contrôle nerveux",["Vague ; aboli par bivagotomie ou atropine","Stimulation du vague → suc *très riche en enzymes*"]],
- ["Contrôle hormonal (prépondérant)",["*Sécrétine* (cellules S, 27 AA, stimulus H⁺) → eau + HCO₃⁻","*CCK-PZ* (cellules I ; peptides, AA, AG) → enzymes, pas le volume ; contracte la vésicule","Gastrine → enzymes ; *VIP* (cellules H) → eau + HCO₃⁻","Mnémo : sécrétine/VIP → *ductales* (volume) ; CCK/gastrine/vague → *acineuses* (richesse en enzymes)"]],
+ ["Contrôle hormonal (prépondérant)",["*Sécrétine* (cellules S, 27 AA, stimulus H⁺) → eau + HCO₃⁻","*CCK-PZ* (muqueuse duodénale ; peptides, AA, AG) → enzymes, pas le volume ; contracte la vésicule","Gastrine → enzymes ; *VIP* (cellules H) → eau + HCO₃⁻","Mnémo : sécrétine/VIP → *ductales* (volume) ; CCK/gastrine/vague → *acineuses* (richesse en enzymes)"]],
  ["3 phases",["Céphalique : mobilise les enzymes *déjà stockées* dans les acineuses","Gastrique (pH > 3) : peu d'effet sur les électrolytes","*Intestinale : la plus importante*"]],
  ["Action",["HCO₃⁻ : remonte le pH intestinal","Hydrolyse poussée → petites molécules","Insuffisance → malabsorption → dénutrition"]],
  ["Pièges",["!L'entérokinase vient du duodénum","!La CCK n'augmente pas le volume","!Insuline et glucagon ne sont pas dans le suc"]]
@@ -163,7 +186,7 @@ const T=[
  ["Pièges",["!La bile ne contient aucune enzyme","!Cholérétique ≠ cholagogue","!La CCK relâche Oddi"]]
 ],"#93a22a"],
 ["Grêle & suc intestinal",[
- ["Segments",["*Duodénum* (≈ 20 cm) : bile + suc pancréatique, mucus, entérokinase, cellules S, I, K","*Jéjunum* (≈ 2,5 m) : plis, villosités, microvillosités nombreux → absorption majeure","*Iléon* : villosités plus espacées ; B12 + réabsorption des sels biliaires"]],
+ ["Segments",["*Duodénum* : bile + suc pancréatique, mucus, entérokinase, cellules endocrines (S, H…)","*Jéjunum* : plis, villosités, microvillosités nombreux → absorption majeure","*Iléon* : villosités plus espacées ; B12 + réabsorption des sels biliaires","~Longueurs : duodénum ≈ 20 cm, jéjunum ≈ 2,5 m"]],
  ["Suc intestinal",["Mucus duodénal protecteur (pH 6)","Stimulé par contact du chyme, cholinergique, *VIP*","*Isotonique*, électrolytes, mucus, peu d'enzymes sauf *entérokinase*"]],
  ["Absorption",["Transfert lumière → sang ou lymphe","Sans digestion : eau, glucose, sels, vitamines, médicaments","Surface *> 250 m²* (villosités, microvillosités)"]],
  ["Deux voies",["*Sanguine* (porte → foie) : eau, sels, vitamines, oses, AA, glycérol, *AG courts*","*Lymphatique* (chylifères → chyle) : majorité des lipides (chylomicrons) → v. sous-clavière gauche"]],
@@ -187,10 +210,12 @@ const T=[
 ["Chiffres clés",[
  ["Bouche",["32 dents ; 3 paires de glandes","Salive : pH 6 repos / 7–8 stimulée","Déglutition : 3 temps"]],
  ["Estomac",["Suc : pH jusqu'à 1 ; contenu : 2–5","2–3 L / 24 h","3 zones glandulaires","Céphalique : latence 3–6 min, max 20–30 min, 3–4 h, *10 %*","Gastrique : latence 30–45 min, max 2–3 h, 4–6 h, *70 %*","Duodénale : *20 %*","Gastrine : 17 AA"]],
- ["Pancréas, bile, grêle",["Sécrétine : 27 AA","Trypsine : pH optimal 7","Duodénum ≈ 20 cm ; jéjunum ≈ 2,5 m","Surface du grêle > 250 m²","Bile : 90–95 % d'eau ; ≥ 2 cycles entéro-hépatiques / 24 h"]],
+ ["Pancréas, bile, grêle",["Sécrétine : 27 AA","Trypsine : pH optimal 7","~Duodénum ≈ 20 cm ; jéjunum ≈ 2,5 m","Surface du grêle > 250 m²","Bile : 90–95 % d'eau ; ≥ 2 cycles entéro-hépatiques / 24 h"]],
+ ["pH le long du tube",["Suc gastrique (jusqu'à 1) < contenu gastrique (2–5) < duodénum (≈ 6) < salive stimulée (7–8)","Enzymes pancréatiques : pH ≈ 7 grâce aux HCO₃⁻ (sécrétine)"]],
  ["Pièges",["!Retiens l'ordre des phases (céphalique la plus faible, gastrique la plus forte) plutôt que 3 chiffres isolés"]]
 ],"#0b5d63"],
 ["Raisonnement (cas d'examen)",[
+ "~Ces cas ne sont pas écrits dans le cours : ils appliquent le cours pour raisonner (style de questions de la prof)",
  ["IPP (blocage total de l'HCl)",["Pepsinogène non activé → peu de digestion protéique gastrique","Perte du pouvoir antiseptique → prolifération bactérienne dans le grêle","B12 : FI sécrété par un mécanisme distinct → pas directement touchée"]],
  ["Gastrinome (Zollinger-Ellison)",["Excès de gastrine → excès d'HCl → ulcères multiples","Duodénum trop acide → enzymes pancréatiques (pH 7) et sels biliaires inefficaces → malabsorption des graisses"]],
  ["Vagotomie",["Phase céphalique abolie","Phases gastrique et duodénale persistent (humorales)"]],
@@ -200,6 +225,11 @@ const T=[
  ["Calcul du cholédoque",["Pas de bile → pas d'émulsion → lipase peu efficace","Bile et suc pancréatique : complémentaires, non interchangeables"]],
  ["Excès de cholestérol biliaire",["Pas assez de micelles → précipitation → lithiase"]],
  ["Transfusion chez le chien",["Prouve une commande *humorale* (gastrine)","N'exclut pas une commande nerveuse ailleurs (phase céphalique)"]],
+ ["Antrectomie",["Perte des cellules G → gastrine antrale → l'essentiel de la phase gastrique (70 %) et le rôle trophique","Persistent : cellules pariétales + FI (fundus, corps), phase céphalique, gastrine duodénale"]],
+ ["Atropine",["Comme une vagotomie (bloque l'ACh) + bouche sèche","Les commandes hormonales persistent (gastrine, sécrétine, CCK)"]],
+ ["Section de tous les nerfs extrinsèques",["Perdus : réflexes longs, phase céphalique, modulation sympathique","Persistent : réflexes courts (*Auerbach*, *Meissner*), motricité locale, hormones"]],
+ ["Cholécystectomie",["Plus de stockage ni de concentration, plus de chasse biliaire au repas gras","La sécrétion hépatique continue persiste ; protides et glucides non touchés"]],
+ ["Wirsung bouché ou ampoule de Vater bouchée",["*Wirsung* : seul le suc pancréatique manque ; la bile arrive","*Ampoule de Vater* : bile + suc bloqués → ictère, selles décolorées et très grasses"]],
  ["Repas gras : la cascade",["Graisses au duodénum → CCK + sécrétine","CCK : vésicule contractée + enzymes ; sécrétine : HCO₃⁻","CCK, GIP, VIP : freinent vidange et HCl"]]
 ],"#a1307a"],
 ["Hormones digestives",["TABLE"],"#6b7a99"]
@@ -207,8 +237,8 @@ const T=[
 const H=[
 ["Gastrine (17 AA)","G, antre (+ duodénum)","Protéines/AA, distension, vague, alcalinité, Ca²⁺, alcool, café, thé","↑ HCl (pepsine moins net), ↑ enzymes pancréatiques, cholagogue, trophique"],
 ["Sécrétine (27 AA)","S, duodénum (+ jéjunum)","H⁺ (HCl), graisses","↑ eau + HCO₃⁻ pancréatiques ; cholérétique la plus active ; inhibe la sécrétion gastrique"],
-["CCK-PZ","I, duodénum","Peptides, AA, acides gras","↑ enzymes (pas le volume) ; contracte la vésicule + relâche Oddi ; entérogastrone"],
-["GIP","K, duodénum","Graisses, glucose","Entérogastrone : ↓ HCl et motilité ; incrétine (↑ insuline)"],
+["CCK-PZ","Muqueuse duodénale (I : complément)","Peptides, AA, acides gras","↑ enzymes (pas le volume) ; contracte la vésicule + relâche Oddi ; entérogastrone (↓ vidange) ; satiété"],
+["GIP","Muqueuse duodénale (K : complément)","Graisses, glucose","Entérogastrone : ↓ HCl, ralentit la vidange ; ↑ insuline (cellules β)"],
 ["VIP","H, duodénum","—","↑ eau + HCO₃⁻ pancréatiques ; ↑ suc intestinal ; relâche le muscle lisse, vasodilatation ; entérogastrone"],
 ["Somatostatine","D","—","Inhibitrice générale (freine notamment la cellule G)"]];
 const cols=["Hormone","Cellule / lieu","Stimulus","Effets"];
@@ -221,12 +251,12 @@ const table=()=>`<li class="leaf" data-q="1"><div style="overflow-x:auto"><table
 function node(n,d,q){
  if(n==="TABLE")return table();
  if(typeof n==="string"){
-  const w=n.startsWith("!");
-  return `<li class="leaf" data-q="${q?1:0}"><span class="lf${w?" warn":""}">${w?"⚠ ":""}${fmt(w?n.slice(1):n)}</span></li>`;
+  const w=n.startsWith("!"), c=n.startsWith("~");
+  return `<li class="leaf" data-q="${q?1:0}"><span class="lf${w?" warn":""}${c?" cx":""}">${w?"⚠ ":""}${c?"➕ complément · ":""}${fmt(w||c?n.slice(1):n)}</span></li>`;
  }
  const qq=q||n[0].includes("★");
  const style=n[2]?` style="--c:${n[2]}"`:"";
- return `<li class="n${d}" data-q="${hasQ(n)||q?1:0}"${style}><details${d===1?"":" open"}><summary>${title(n[0])}</summary><ul>${n[1].map(c=>node(c,d+1,qq)).join("")}</ul></details></li>`;
+ return `<li class="n${d}" data-q="${hasQ(n)||q?1:0}"${style}${d===1?` data-t="${esc(n[0])}"`:""}><details${d===1?"":" open"}><summary>${title(n[0])}${d===1?`<button class="dn" aria-pressed="false" title="Marquer cette branche comme maîtrisée">✓ maîtrisé</button>`:""}</summary><ul>${n[1].map(c=>node(c,d+1,qq)).join("")}</ul></details></li>`;
 }
 const tree=document.getElementById("tree");
 tree.innerHTML=T.map(n=>node(n,1,false)).join("");
@@ -236,6 +266,46 @@ document.getElementById("bClose").onclick=()=>all().forEach(d=>d.open=false);
 const tog=(id,cls)=>{const b=document.getElementById(id);b.onclick=()=>{const on=document.body.classList.toggle(cls);b.setAttribute("aria-pressed",on);tree.querySelectorAll(".lf.show").forEach(e=>e.classList.remove("show"))}};
 tog("bRecall","recall");
 tree.addEventListener("click",e=>{const l=e.target.closest(".lf");if(l&&document.body.classList.contains("recall"))l.classList.toggle("show")});
+/* progression */
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const KEY="arbre-digestif-ok";let ok={};try{ok=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const n1=[...tree.children],prog=document.getElementById("prog"),nav=document.getElementById("nav");
+nav.innerHTML=n1.map(li=>`<button style="${li.getAttribute("style")||""}">${esc(li.dataset.t)}</button>`).join("");
+[...nav.children].forEach((b,i)=>b.onclick=()=>{n1[i].querySelector("details").open=true;n1[i].scrollIntoView({behavior:"smooth",block:"start"})});
+function paint(){let k=0;n1.forEach((li,i)=>{const on=!!ok[li.dataset.t];if(on)k++;li.querySelector(".dn").setAttribute("aria-pressed",on);nav.children[i].classList.toggle("done",on)});prog.innerHTML=`${k} / ${n1.length} branches maîtrisées <i style="--p:${Math.round(k/n1.length*100)}%"></i>`}
+n1.forEach(li=>li.querySelector(".dn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const t=li.dataset.t;if(ok[t])delete ok[t];else ok[t]=1;try{localStorage.setItem(KEY,JSON.stringify(ok))}catch(_){}paint()}));
+paint();
+/* recherche */
+const q=document.getElementById("q");
+q.addEventListener("input",()=>{
+ const v=norm(q.value.trim());
+ tree.querySelectorAll(".keep,.hit").forEach(e=>e.classList.remove("keep","hit"));
+ if(v.length<2){document.body.classList.remove("searching","none");return}
+ document.body.classList.add("searching");let n=0;
+ tree.querySelectorAll("li").forEach(li=>{
+  const leaf=li.classList.contains("leaf");
+  const own=leaf?li.textContent:((li.querySelector(":scope>details>summary")||{}).textContent||"").replace("✓ maîtrisé","");
+  if(!norm(own).includes(v))return;n++;
+  if(leaf)li.querySelectorAll(".lf").forEach(x=>x.classList.add("hit"));else li.querySelectorAll("li").forEach(x=>x.classList.add("keep"));
+  for(let p=li;p&&p!==tree;p=p.parentElement){if(p.tagName==="LI")p.classList.add("keep");if(p.tagName==="DETAILS")p.open=true}
+ });
+ document.body.classList.toggle("none",!n);
+});
+/* branche au hasard */
+document.getElementById("bRand").onclick=()=>{
+ q.value="";q.dispatchEvent(new Event("input"));
+ const ls=[...tree.querySelectorAll("li.n2")],li=ls[Math.floor(Math.random()*ls.length)];
+ all().forEach(d=>d.open=false);
+ for(let p=li;p&&p!==tree;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;
+ li.querySelectorAll("details").forEach(d=>d.open=true);
+ if(!document.body.classList.contains("recall"))document.getElementById("bRecall").click();
+ li.scrollIntoView({behavior:"smooth",block:"center"});
+};
+/* thème */
+const bT=document.getElementById("bTheme");
+const setT=t=>{document.documentElement.dataset.theme=t;bT.textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("arbre-theme-v2",t)}catch(e){}};
+let t0="light";try{t0=localStorage.getItem("arbre-theme-v2")||"light"}catch(e){}
+setT(t0);bT.onclick=()=>setT(document.documentElement.dataset.theme==="dark"?"light":"dark");
 }
 </script>
 <a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body>

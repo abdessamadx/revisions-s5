@@ -90,8 +90,8 @@ steps:["<b>Temps buccal (volontaire)</b> : la langue pousse le bol vers l'arriè
 <path d="M215 120 C320 130 380 160 470 160" ${SK("gland",10)}/>
 <path d="M470 120 Q560 100 640 130 Q650 200 560 210 Q480 205 470 160Z" ${F("mucosa")}/>${tm(560,168,"bouche",'class="s"')}
 <g data-o="1">${dots("M215 120 C320 130 380 160 470 160",1.6,"base",7,7)}${t(20,226,"Parasympathique (cholinergique) : salive ABONDANTE et fluide",'style="font-size:18px;fill:var(--good)"')}</g>
-<g data-o="2">${dots("M215 120 C320 130 380 160 470 160",3.6,"warn",2,12)}${tm(560,90,"peu de salive, épaisse",'class="h"')}${t(20,226,"Sympathique (adrénergique) : salive PEU abondante, ÉPAISSE (mucine)",'style="font-size:17px;fill:var(--warn)"')}</g>`,
-steps:["<b>Parasympathique</b> (cholinergique) : effet <b>stimulant</b> → salive abondante et fluide.","<b>Orthosympathique = sympathique</b> (adrénergique) : il <b>stimule aussi</b>, mais la salive est <b>peu abondante, épaisse, riche en mucine</b> (vasoconstriction) : d'où la bouche sèche et pâteuse du trac. <b>Pas d'antagonisme</b> : c'est l'exception dans le tube digestif."]},
+<g data-o="2"><ellipse cx="140" cy="110" rx="80" ry="54" style="fill:var(--surface);opacity:.55"/>${tm(560,90,"bouche sèche",'class="h"')}${t(20,226,"Orthosympathique (adrénergique) : INHIBE (cours) — trac",'style="font-size:18px;fill:var(--bad)"')}</g>`,
+steps:["<b>Parasympathique</b> (cholinergique) : effet <b>stimulant</b> → salive abondante et fluide.","<b>Orthosympathique</b> (adrénergique) : <b>action inhibitrice</b> selon ton cours → bouche sèche du trac. (Certains manuels parlent d'une salive épaisse : à l'examen, donne la réponse du cours.)"]},
 
 /* 6. ESTOMAC ANATOMIE */
 {h:"Étude descriptive",t:"Régions de l'estomac et brassage",vb:"0 0 460 400",svg:`

@@ -193,14 +193,14 @@ if(typeof TPD!=="undefined"){ const t=TPD.ex.cyto.find(x=>x.id==="tdcytp"); if(t
 
 /* ---------- Annales dans l'onglet Examen blanc ---------- */
 const SUJ=[{k:"25",t:"Contrôle 2024/2025",d:"12 QCM, complet (la partie rédigée sur le maïs est dans TD corrigés · Génétique quantitative)"},
- {k:"24",t:"Rattrapage 2023/2024",d:"8 QCM (pages 1-2 ; les pages 3-4 manquent)"},
+ {k:"24",t:"Rattrapage 2023/2024 (version A)",d:"8 QCM (pages 1-2 ; les pages 3-4 manquent)"},
  {k:"tx",t:"Sujet du texte fourni (QCM 1-9 et 10-17)",d:"17 QCM tirés du texte que tu m'as donné ; absents de tes photos, à vérifier"}];
 const base=VIEWS.examen;
 VIEWS.examen=(app)=>{ base(app); if(EX.state) return;
   const box=document.createElement("div"); box.className="panel stack"; box.style.marginTop="14px";
-  box.innerHTML=`<h3 style="margin:0">Annales : les vrais sujets de la FSBM</h3><p class="small" style="margin:0">Le sujet tel qu'il a été posé, dans l'ordre, chronométré (1 h 30), tout ou rien. Corrections proposées et justifiées proposition par proposition (pas de corrigé officiel du prof pour ces sujets).</p>${SUJ.map(s=>`<div class="row" style="justify-content:space-between;gap:10px"><span><b>${s.t}</b> <span class="small muted">· ${s.d}</span></span><button class="btn sm primary" data-suj="${s.k}">Passer ce sujet</button></div>`).join("")}`;
+  box.innerHTML=`<h3 style="margin:0">Annales : les vrais sujets de la FSBM</h3><p class="small" style="margin:0">Le sujet tel qu'il a été posé, dans l'ordre, chronométré (1 h 30), tout ou rien. Corrections proposées et justifiées proposition par proposition (pas de corrigé officiel du prof pour ces sujets).</p>${[...SUJ,...(window.ANSUJ||[])].map(s=>`<div class="row" style="justify-content:space-between;gap:10px"><span><b>${s.t}</b> <span class="small muted">· ${s.d}</span></span><button class="btn sm primary" data-suj="${s.k}">Passer ce sujet</button></div>`).join("")}`;
   (app.querySelector(".stack")||app).appendChild(box);
-  box.querySelectorAll("[data-suj]").forEach(b=>b.onclick=()=>{ const L=Q.filter(q=>q.ex===b.dataset.suj); EX.state={list:L.map(q=>({kind:"qcm",id:q.id,q})),ans:{},cur:0,end:Date.now()+90*60000,done:false}; tick(); route(); });
+  box.querySelectorAll("[data-suj]").forEach(b=>b.onclick=()=>{ const L=[...Q,...(window.ANX||[])].filter(q=>q.ex===b.dataset.suj); EX.state={list:L.map(q=>({kind:"qcm",id:q.id,q})),ans:{},cur:0,end:Date.now()+90*60000,done:false}; tick(); route(); });
 };
 })();
 

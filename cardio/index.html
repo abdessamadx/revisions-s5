@@ -2641,6 +2641,418 @@ PLAN.splice(11,0,{t:"Anciens examens",d:"Série de QCM des annales, questions di
   P("tp7").t="Question 7. Un patient sous bêtabloquants présente une fréquence cardiaque réduite et une contractilité diminuée. Expliquez, à l'aide des notions d'inotropisme et de chronotropisme, comment ces médicaments agissent sur le débit cardiaque.";
 })();
 
+/* ===================== V6 : schémas animés dans chaque chapitre ===================== */
+(function(){ const st=document.createElement("style"); st.textContent=".anim .hl{filter:drop-shadow(0 0 6px var(--valve))} .anim .cnode.hl rect{stroke-width:4;fill:var(--warn-soft)!important} .anim .cnode{transition:opacity .2s} .animsvg svg{max-height:430px} .animsec{border-top:1px solid var(--line);padding-block:14px}"; document.head.append(st); })();
+const SVGNS="http://www.w3.org/2000/svg";
+const ANIMS={};
+function animPlayer(box, cfg){
+  const red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  box.innerHTML = `<div class="anim panel stack" style="gap:10px">
+   <div class="row" style="justify-content:space-between"><b>${cfg.title}</b><span class="small muted">${cfg.sub||""}</span></div>
+   ${cfg.controls?`<div class="row actl">${cfg.controls}</div>`:""}
+   <div class="svgbox animsvg">${cfg.svg}</div>
+   <div class="acap"></div>
+   <div class="row"><button class="btn sm primary aplay"></button><button class="btn sm aslow">Vitesse normale</button><button class="btn sm ghost astep">Étape suivante →</button><span class="small muted mono aprog" style="margin-left:auto"></span></div></div>`;
+  const root=$(".anim",box), cap=$(".acap",box);
+  const ctx={root, svg:$("svg",root), el:k=>root.querySelector(`[data-k="${k}"]`), els:k=>[...root.querySelectorAll(`[data-k="${k}"]`)], dur:cfg.dur};
+  const upd=cfg.setup(ctx);
+  let t=0, last=performance.now(), run=!red, spd=1, ci=-1;
+  const caps=cfg.caps||[];
+  const setPlay=()=>{ $(".aplay",root).textContent=run?"⏸ Pause":"▶ Lecture"; };
+  const setSpd=()=>{ $(".aslow",root).textContent=spd===1?"Ralentir (× 0,5)":"Vitesse normale"; };
+  setPlay(); setSpd();
+  $(".aplay",root).onclick=()=>{ run=!run; setPlay(); };
+  $(".aslow",root).onclick=()=>{ spd=spd===1?0.5:1; setSpd(); };
+  $(".astep",root).onclick=()=>{ run=false; setPlay(); if(!caps.length){ t=(t+0.1)%1; return; } let j=caps.findIndex(c=>c[0]>t+1e-4); if(j<0) j=0; t=caps[j][0]+1e-4; };
+  function showCap(){
+    if(!caps.length) return; let j=0; caps.forEach((c,i)=>{ if(t>=c[0]) j=i; });
+    if(j!==ci){ ci=j; const c=caps[j]; cap.innerHTML=`<div class="flow" style="margin:0"><span class="mono small muted">${j+1}/${caps.length}</span> ${c[1]}</div>`;
+      root.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl")); (c[2]||[]).forEach(k=>ctx.els(k).forEach(e=>e.classList.add("hl"))); }
+  }
+  function frame(now){ if(!root.isConnected) return; const dt=Math.min(.1,(now-last)/1000); last=now; if(run) t=(t+dt*spd/ctx.dur)%1; upd(t); showCap(); $(".aprog",root).textContent=cfg.clock?cfg.clock(t):""; requestAnimationFrame(frame); }
+  ctx.reset=()=>{ ci=-1; };
+  requestAnimationFrame(frame);
+  return ctx;
+}
+const ez=u=>(1-Math.cos(Math.PI*Math.max(0,Math.min(1,u))))/2;
+const sgm=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+function dotsOn(ctx,key,n,color,r){ const g=ctx.el(key+"_dots"); const p=ctx.el(key); for(let i=0;i<n;i++){ const c=document.createElementNS(SVGNS,"circle"); c.setAttribute("r",r||5); c.setAttribute("style","fill:"+color+";stroke:var(--surface);stroke-width:1.2"); g.append(c);} const L=p.getTotalLength(); return (u)=>{ [...g.children].forEach((c,i)=>{ const pt=p.getPointAtLength((((u+i/n)%1)+1)%1*L); c.setAttribute("cx",pt.x); c.setAttribute("cy",pt.y); }); }; }
+function chainAnim(box, o){
+  /* o: {title, sub, w, h, nodes:[{k,x,y,w,t,s}], path:"M...", steps:[[k,text]], dur, toggles} */
+  const n=o.steps.length;
+  const svg=`<svg viewBox="0 0 ${o.w} ${o.h}" role="img" aria-label="${o.title}"><path data-k="wire" d="${o.path}" style="fill:none;stroke:var(--line);stroke-width:4;stroke-dasharray:6 6"/>
+   ${o.nodes.map(nd=>`<g data-k="${nd.k}" class="cnode"><rect x="${nd.x-nd.w/2}" y="${nd.y-24}" width="${nd.w}" height="48" rx="10" style="fill:var(--surface);stroke:${nd.c||"var(--rein)"};stroke-width:2"/><text x="${nd.x}" y="${nd.y-4}" text-anchor="middle" style="font-size:12.5px;font-weight:700">${nd.t}</text><text x="${nd.x}" y="${nd.y+13}" text-anchor="middle" style="font-size:10.5px;fill:var(--muted)">${nd.s||""}</text></g>`).join("")}
+   <circle data-k="spark" r="8" style="fill:var(--valve);stroke:var(--surface);stroke-width:2"/></svg>`;
+  animPlayer(box,{title:o.title,sub:o.sub,dur:o.dur||n*2.2,svg,controls:o.controls,
+    caps:o.steps.map((s,i)=>[i/n,s[1],[s[0]]]),
+    setup:(ctx)=>{ const p=ctx.el("wire"), L=p.getTotalLength(), sp=ctx.el("spark"); if(o.bind) o.bind(ctx); return t=>{ const pt=p.getPointAtLength(t*L); sp.setAttribute("cx",pt.x); sp.setAttribute("cy",pt.y); }; }});
+}
+
+/* 1. Double circulation */
+ANIMS.circ=[{title:"La double circulation en mouvement",sub:"Bleu = sang pauvre en O₂ · Rouge = sang riche en O₂",dur:8,
+ svg:`<svg viewBox="0 0 600 400" role="img" aria-label="Double circulation">
+  <rect data-k="poum" x="225" y="18" width="150" height="54" rx="14" style="fill:var(--vsoft);stroke:var(--vein);stroke-width:2"/><text x="300" y="42" text-anchor="middle" style="font-size:13px;font-weight:700">Poumons</text><text x="300" y="60" text-anchor="middle" style="font-size:10.5px">capillaires pulmonaires : + O₂ , − CO₂</text>
+  <rect data-k="org" x="210" y="322" width="180" height="58" rx="14" style="fill:var(--asoft);stroke:var(--art);stroke-width:2"/><text x="300" y="346" text-anchor="middle" style="font-size:13px;font-weight:700">Organes</text><text x="300" y="364" text-anchor="middle" style="font-size:10.5px">capillaires : O₂, nutriments ↔ CO₂, déchets</text>
+  <path data-k="ap" d="M218,230 C130,230 120,45 225,45" style="fill:none;stroke:var(--vein);stroke-width:10;stroke-linecap:round;opacity:.55"/><g data-k="ap_dots"></g>
+  <path data-k="vp" d="M375,45 C480,45 470,160 382,160" style="fill:none;stroke:var(--art);stroke-width:10;stroke-linecap:round;opacity:.55"/><g data-k="vp_dots"></g>
+  <path data-k="ao" d="M382,235 C500,235 500,350 390,350" style="fill:none;stroke:var(--art);stroke-width:12;stroke-linecap:round;opacity:.55"/><g data-k="ao_dots"></g>
+  <path data-k="vc" d="M210,350 C95,350 105,160 218,160" style="fill:none;stroke:var(--vein);stroke-width:12;stroke-linecap:round;opacity:.55"/><g data-k="vc_dots"></g>
+  <path data-k="d" d="M250,170 L250,225" style="fill:none;stroke:var(--vein);stroke-width:8;opacity:.4"/><g data-k="d_dots"></g>
+  <path data-k="g" d="M350,170 L350,225" style="fill:none;stroke:var(--art);stroke-width:8;opacity:.4"/><g data-k="g_dots"></g>
+  <g data-k="od"><rect x="218" y="132" width="64" height="44" rx="10" style="fill:var(--vsoft);stroke:var(--vein);stroke-width:2"/><text x="250" y="159" text-anchor="middle" style="font-size:13px;font-weight:700">OD</text></g>
+  <g data-k="vd"><rect x="218" y="208" width="64" height="54" rx="10" style="fill:var(--vsoft);stroke:var(--vein);stroke-width:2"/><text x="250" y="240" text-anchor="middle" style="font-size:13px;font-weight:700">VD</text></g>
+  <g data-k="og"><rect x="318" y="132" width="64" height="44" rx="10" style="fill:var(--asoft);stroke:var(--art);stroke-width:2"/><text x="350" y="159" text-anchor="middle" style="font-size:13px;font-weight:700">OG</text></g>
+  <g data-k="vg"><rect x="318" y="208" width="64" height="54" rx="10" style="fill:var(--asoft);stroke:var(--art);stroke-width:3"/><text x="350" y="240" text-anchor="middle" style="font-size:13px;font-weight:700">VG</text></g>
+  <text x="250" y="198" text-anchor="middle" style="font-size:9.5px;fill:var(--muted)">tricuspide</text><text x="350" y="198" text-anchor="middle" style="font-size:9.5px;fill:var(--muted)">mitrale</text>
+  <text x="96" y="120" style="font-size:11px;fill:var(--vein);font-weight:700">artère pulmonaire</text><text x="455" y="112" style="font-size:11px;fill:var(--art);font-weight:700">veines pulmonaires</text>
+  <text x="470" y="300" style="font-size:11px;fill:var(--art);font-weight:700">aorte</text><text x="40" y="290" style="font-size:11px;fill:var(--vein);font-weight:700">veines caves</text>
+  <text x="300" y="100" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--filtrat)">PETITE circulation · basse pression</text>
+  <text x="300" y="300" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--rein)">GRANDE circulation · haute pression</text></svg>`,
+ caps:[[0,"Le sang pauvre en O₂ revient du corps par les <b>veines caves</b> supérieure et inférieure dans l'<b>oreillette droite</b>.",["vc","od"]],
+  [.14,"Il passe la valve <b>tricuspide</b> vers le <b>ventricule droit</b>.",["d","vd"]],
+  [.26,"Le VD l'éjecte dans l'<b>artère pulmonaire</b> (exception : artère à sang pauvre en O₂) : début de la <b>petite circulation, à basse pression</b>.",["ap"]],
+  [.4,"Dans les <b>capillaires pulmonaires</b>, le sang s'enrichit en O₂ et élimine le CO₂.",["poum"]],
+  [.5,"Il revient par les <b>veines pulmonaires</b> (seules veines à sang oxygéné) dans l'<b>oreillette gauche</b>.",["vp","og"]],
+  [.62,"Il passe la valve <b>mitrale</b> vers le <b>ventricule gauche</b>.",["g","vg"]],
+  [.72,"Le VG l'éjecte dans l'<b>aorte</b> : <b>grande circulation, à haute pression</b>, qui irrigue tout l'organisme.",["ao"]],
+  [.86,"Dans les capillaires des organes : O₂ et nutriments vers les tissus, CO₂ et déchets vers le sang. Puis retour par les veines caves : la boucle recommence.",["org"]]],
+ setup:(ctx)=>{ const f=[["ap",5,"var(--vein)"],["vp",5,"var(--art)"],["ao",6,"var(--art)"],["vc",6,"var(--vein)"],["d",2,"var(--vein)"],["g",2,"var(--art)"]].map(([k,n,c])=>dotsOn(ctx,k,n,c)); return t=>f.forEach(fn=>fn(t*2)); }}];
+
+/* 2. Anatomie : valves et paroi */
+ANIMS.coeur=[{title:"Les 4 valves : des clapets qui obéissent à la pression",sub:"Ventricules : rouge = gauche, bleu = droit",dur:4,
+ svg:`<svg viewBox="0 0 600 330" role="img" aria-label="Valves cardiaques">
+  <g data-k="atr"><rect x="70" y="40" width="130" height="80" rx="14" style="fill:var(--vsoft);stroke:var(--vein);stroke-width:2"/><text x="135" y="84" text-anchor="middle" style="font-size:13px;font-weight:700">OD</text>
+  <rect x="330" y="40" width="130" height="80" rx="14" style="fill:var(--asoft);stroke:var(--art);stroke-width:2"/><text x="395" y="84" text-anchor="middle" style="font-size:13px;font-weight:700">OG</text></g>
+  <rect data-k="vdb" x="70" y="140" width="130" height="150" rx="16" style="fill:var(--vsoft);stroke:var(--vein);stroke-width:2"/>
+  <rect data-k="vgb" x="330" y="140" width="130" height="150" rx="16" style="fill:var(--asoft);stroke:var(--art);stroke-width:3"/>
+  <text x="135" y="270" text-anchor="middle" style="font-size:13px;font-weight:700">VD</text><text x="395" y="270" text-anchor="middle" style="font-size:13px;font-weight:700">VG</text>
+  <rect x="205" y="150" width="32" height="160" rx="8" style="fill:var(--vsoft);stroke:var(--vein)"/><text x="221" y="325" text-anchor="middle" style="font-size:10px">tronc pulm.</text>
+  <rect x="465" y="150" width="34" height="160" rx="8" style="fill:var(--asoft);stroke:var(--art)"/><text x="482" y="325" text-anchor="middle" style="font-size:10px">aorte</text>
+  <g data-k="avR"><line class="lf1" x1="80" y1="130" x2="133" y2="130" style="stroke:var(--valve);stroke-width:7;stroke-linecap:round"/><line class="lf2" x1="190" y1="130" x2="137" y2="130" style="stroke:var(--valve);stroke-width:7;stroke-linecap:round"/></g>
+  <g data-k="avL"><line class="lf1" x1="340" y1="130" x2="393" y2="130" style="stroke:var(--valve);stroke-width:7;stroke-linecap:round"/><line class="lf2" x1="450" y1="130" x2="397" y2="130" style="stroke:var(--valve);stroke-width:7;stroke-linecap:round"/></g>
+  <g data-k="sgR"><line class="lf1" x1="206" y1="170" x2="221" y2="170" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/><line class="lf2" x1="236" y1="170" x2="221" y2="170" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/></g>
+  <g data-k="sgL"><line class="lf1" x1="466" y1="170" x2="482" y2="170" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/><line class="lf2" x1="498" y1="170" x2="482" y2="170" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/></g>
+  <text x="135" y="152" text-anchor="middle" style="font-size:10px;fill:var(--muted)">tricuspide (3)</text><text x="395" y="152" text-anchor="middle" style="font-size:10px;fill:var(--muted)">mitrale (2)</text>
+  <text data-k="snd" x="300" y="200" text-anchor="middle" style="font-size:26px;font-weight:700;fill:var(--rein)"></text>
+  <text data-k="ph" x="300" y="24" text-anchor="middle" style="font-size:13px;font-weight:700"></text></svg>`,
+ caps:[[0,"<b>Diastole</b> : la pression des oreillettes dépasse celle des ventricules → les valves <b>auriculo-ventriculaires</b> (tricuspide, mitrale) s'<b>ouvrent</b>, les ventricules se remplissent. Les <b>sigmoïdes</b> sont fermées.",["avR","avL"]],
+  [.5,"<b>Début de systole</b> : les ventricules se contractent, le sang pousse en arrière → <b>fermeture des valves AV</b> = <b>B1 « TOUM »</b>.",["avR","avL"]],
+  [.6,"La pression ventriculaire dépasse celle des artères → les <b>sigmoïdes</b> (pulmonaire, aortique) s'<b>ouvrent</b> : éjection.",["sgR","sgL"]],
+  [.9,"Fin de systole : le sang tente de refluer → <b>fermeture des sigmoïdes</b> = <b>B2 « TA »</b>. Les valves n'ont pas de muscle : elles réagissent uniquement à la pression.",["sgR","sgL"]]],
+ setup:(ctx)=>{ const rot=(g,a1,a2)=>{ const [l1,l2]=[g.querySelector(".lf1"),g.querySelector(".lf2")]; l1.setAttribute("transform",`rotate(${a1} ${l1.getAttribute("x1")} ${l1.getAttribute("y1")})`); l2.setAttribute("transform",`rotate(${a2} ${l2.getAttribute("x1")} ${l2.getAttribute("y1")})`); };
+  return t=>{ const avOpen = t<0.48?1:0, sgOpen = (t>0.6&&t<0.88)?1:0;
+   const a=avOpen?ez(sgm(t,0,.08))*60:0, s=sgOpen?ez(sgm(t,.6,.66))*70:0;
+   rot(ctx.el("avR"),a,-a); rot(ctx.el("avL"),a,-a); rot(ctx.el("sgR"),-s,s); rot(ctx.el("sgL"),-s,s);
+   const sq = t>=0.5&&t<0.9 ? 1-0.25*Math.sin(Math.PI*sgm(t,.5,.9)) : 1;
+   ["vdb","vgb"].forEach(k=>{ const r=ctx.el(k); const h=150*sq; r.setAttribute("height",h); r.setAttribute("y",140+(150-h)); });
+   ctx.el("snd").textContent = (t>=.5&&t<.6)?"TOUM (B1)":(t>=.88&&t<.98)?"TA (B2)":"";
+   ctx.el("ph").textContent = t<.5?"Diastole : remplissage":"Systole ventriculaire"; }; }},
+ {title:"La paroi du cœur, de l'extérieur vers l'intérieur",sub:"Les couches apparaissent une à une",dur:9,
+ svg:`<svg viewBox="0 0 600 300" role="img" aria-label="Tuniques du cœur">
+  ${[["l1",150,"var(--line)","Péricarde pariétal (feuillet externe, souple)"],["l2",134,"var(--vsoft)","Cavité péricardique + liquide (réduit les frottements)"],["l3",124,"var(--warn-soft)","Épicarde = feuillet viscéral du péricarde"],["l4",112,"var(--myo)","Myocarde : la couche la plus épaisse (cardiomyocytes)"],["l5",62,"var(--filtrat-soft)","Endocarde : tapisse les cavités et les valves"]].map(([k,r,c],i)=>`<circle data-k="${k}" cx="170" cy="150" r="${r}" style="fill:${c};stroke:var(--ink);stroke-width:1"/>`).join("")}
+  <circle cx="170" cy="150" r="52" style="fill:var(--asoft)"/><text x="170" y="155" text-anchor="middle" style="font-size:12px">cavité</text>
+  ${[["l1",30,"Péricarde pariétal"],["l2",78,"Cavité péricardique (liquide)"],["l3",126,"Épicarde (péricarde viscéral)"],["l4",174,"Myocarde (le plus épais)"],["l5",222,"Endocarde (cavités, valves)"]].map(([k,y,t])=>`<g data-k="${k}t"><line x1="335" y1="${y+16}" x2="355" y2="${y+16}" style="stroke:var(--ink)"/><text x="362" y="${y+20}" style="font-size:12.5px;font-weight:700">${t}</text></g>`).join("")}</svg>`,
+ caps:[[0,"<b>Péricarde</b>, tunique externe de protection : membrane séreuse à deux feuillets. Le <b>feuillet pariétal</b> est lâche et souple.",["l1","l1t"]],
+  [.2,"Entre les deux feuillets : la <b>cavité péricardique</b> et son <b>liquide</b>, qui réduit les frottements, amortit les chocs et maintient le cœur dans le médiastin.",["l2","l2t"]],
+  [.4,"Le <b>feuillet viscéral = épicarde</b>, au contact direct du cœur.",["l3","l3t"]],
+  [.6,"<b>Myocarde</b> : couche la plus épaisse ; cardiomyocytes ; excitabilité, contractilité, conductibilité, automaticité.",["l4","l4t"]],
+  [.8,"<b>Endocarde</b> : fine membrane qui tapisse les cavités, en continuité avec les vaisseaux, recouvre les valves ; surface lisse qui réduit le risque de caillots.",["l5","l5t"]]],
+ setup:(ctx)=>t=>{ ["l1","l2","l3","l4","l5"].forEach((k,i)=>{ const on=t>=i*.2; ctx.el(k).style.opacity=on?1:.15; ctx.el(k+"t").style.opacity=on?1:.2; }); }}];
+
+/* 3. Vaisseaux */
+ANIMS.vaisseaux=[{title:"Artère, veine, capillaire : trois parois, trois rôles",dur:6,
+ svg:`<svg viewBox="0 0 600 300" role="img" aria-label="Vaisseaux">
+  <text x="100" y="22" text-anchor="middle" style="font-size:13px;font-weight:700">Artère élastique</text>
+  <circle data-k="aAdv" cx="100" cy="130" r="78" style="fill:var(--line)"/><circle data-k="aMed" cx="100" cy="130" r="68" style="fill:var(--myo)"/><circle data-k="aInt" cx="100" cy="130" r="42" style="fill:var(--warn-soft)"/><circle data-k="aLum" cx="100" cy="130" r="38" style="fill:var(--asoft)"/>
+  <text x="100" y="230" text-anchor="middle" style="font-size:10.5px">intima · <tspan style="font-weight:700">média épaisse</tspan> · adventice</text><text data-k="aTxt" x="100" y="250" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--rein)"></text>
+  <text x="300" y="22" text-anchor="middle" style="font-size:13px;font-weight:700">Veine + valvule</text>
+  <rect x="272" y="40" width="56" height="200" rx="10" style="fill:var(--vsoft);stroke:var(--vein);stroke-width:3"/>
+  <g data-k="vVal"><line class="lf1" x1="274" y1="140" x2="300" y2="140" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/><line class="lf2" x1="326" y1="140" x2="300" y2="140" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/></g>
+  <g data-k="vDots"></g><text data-k="vTxt" x="300" y="262" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--vein)"></text>
+  <text x="485" y="22" text-anchor="middle" style="font-size:13px;font-weight:700">Capillaire (5–10 µm)</text>
+  <rect x="400" y="115" width="170" height="30" rx="15" style="fill:var(--asoft);stroke:var(--art);stroke-width:1.5"/>
+  <text x="485" y="104" text-anchor="middle" style="font-size:10.5px">endothélium + lame basale</text>
+  <g data-k="cDots"></g><g data-k="cGas"></g>
+  <text x="485" y="200" text-anchor="middle" style="font-size:10.5px"><tspan style="fill:var(--art);font-weight:700">O₂</tspan> vers les tissus · <tspan style="fill:var(--vein);font-weight:700">CO₂</tspan> vers le sang</text>
+  <text x="485" y="220" text-anchor="middle" style="font-size:10.5px">diffusion selon le gradient</text></svg>`,
+ caps:[[0,"<b>Artère élastique (aorte)</b> : 3 tuniques, média riche en lames élastiques. Elle se <b>dilate en systole</b> (stocke du sang) et se <b>rétracte en diastole</b> : flux continu, variations de pression amorties.",["aMed"]],
+  [.34,"<b>Veine</b> : paroi plus mince, <b>valvules</b> anti-reflux. Le sang monte vers le cœur, la valvule s'ouvre ; s'il tente de redescendre, elle se ferme. Les veines contiennent ≈ 70 % du volume sanguin (réservoir).",["vVal"]],
+  [.67,"<b>Capillaire</b> : une seule couche (endothélium + lame basale), sans média ni adventice. Surface immense, sang lent : <b>lieu des échanges</b>.",["cDots"]]],
+ setup:(ctx)=>{ let vpos=0, vlast=performance.now(); const dg=ctx.el("vDots"); for(let i=0;i<6;i++){ const c=document.createElementNS(SVGNS,"circle"); c.setAttribute("r",6); c.setAttribute("cx",300); c.setAttribute("style","fill:var(--vein)"); dg.append(c);}
+  const cg=ctx.el("cDots"); for(let i=0;i<7;i++){ const c=document.createElementNS(SVGNS,"circle"); c.setAttribute("r",6); c.setAttribute("cy",130); c.setAttribute("style","fill:var(--art)"); cg.append(c);}
+  const gg=ctx.el("cGas"); for(let i=0;i<6;i++){ const c=document.createElementNS(SVGNS,"text"); c.textContent=i%2?"CO₂":"O₂"; c.setAttribute("style","font-size:10px;font-weight:700;fill:"+(i%2?"var(--vein)":"var(--art)")); gg.append(c);}
+  return t=>{ const beat=(t*4)%1, sys=beat<.35?Math.sin(Math.PI*beat/.35):0;
+   const k=1+0.08*sys; [["aAdv",78],["aMed",68],["aInt",42],["aLum",38]].forEach(([id,r])=>ctx.el(id).setAttribute("r",r*k));
+   ctx.el("aTxt").textContent=sys>0.05?"systole : l'aorte se dilate":"diastole : elle se rétracte";
+   const now=performance.now(), dt=Math.min(.1,(now-vlast)/1000); vlast=now; const vb=(t*3)%1, up=vb<.6; const open=up?ez(sgm(vb,0,.1))*70:0;
+   const v=ctx.el("vVal"); v.querySelector(".lf1").setAttribute("transform",`rotate(${-open} 274 140)`); v.querySelector(".lf2").setAttribute("transform",`rotate(${open} 326 140)`);
+   if(up) vpos=(vpos+dt*0.6)%1; else vpos=Math.max(0,vpos-dt*0.02);
+   [...dg.children].forEach((c,i)=>{ c.setAttribute("cy",232-((vpos+i/6)%1)*185); });
+   ctx.el("vTxt").textContent=up?"le sang monte : valvule ouverte":"reflux : valvule fermée";
+   [...cg.children].forEach((c,i)=>{ c.setAttribute("cx",405+((t*2+i/7)%1)*160); });
+   [...gg.children].forEach((c,i)=>{ const u=((t*3)+i/6)%1; const x=420+i*24; c.setAttribute("x",x); c.setAttribute("y", i%2? 185-u*50 : 150+u*35); c.style.opacity=1-Math.abs(u-.5)*1.6; });
+  }; }}];
+
+/* 4. Cycle cardiaque */
+ANIMS.cycle=[{title:"Le cycle cardiaque au ralenti (0,8 s réelles)",sub:"Ventricule gauche, oreillette gauche, aorte",dur:6.4,clock:t=>(t*0.8).toFixed(2).replace(".",",")+" s",
+ svg:`<svg viewBox="0 0 600 320" role="img" aria-label="Cycle cardiaque">
+  <rect data-k="og" x="40" y="30" width="150" height="70" rx="14" style="fill:var(--asoft);stroke:var(--art);stroke-width:2"/><text x="115" y="70" text-anchor="middle" style="font-size:13px;font-weight:700">OG</text>
+  <rect data-k="vg" x="40" y="120" width="150" height="160" rx="18" style="fill:var(--asoft);stroke:var(--art);stroke-width:3"/><text data-k="vgT" x="115" y="300" text-anchor="middle" style="font-size:12px;font-weight:700">VG</text>
+  <rect x="200" y="20" width="40" height="230" rx="10" style="fill:var(--asoft);stroke:var(--art)"/><text x="220" y="14" text-anchor="middle" style="font-size:11px">aorte</text>
+  <g data-k="mit"><line class="lf1" x1="50" y1="110" x2="113" y2="110" style="stroke:var(--valve);stroke-width:7;stroke-linecap:round"/><line class="lf2" x1="180" y1="110" x2="117" y2="110" style="stroke:var(--valve);stroke-width:7;stroke-linecap:round"/></g>
+  <g data-k="aoV"><line class="lf1" x1="201" y1="140" x2="219" y2="140" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/><line class="lf2" x1="239" y1="140" x2="221" y2="140" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/></g>
+  <text data-k="snd" x="115" y="205" text-anchor="middle" style="font-size:20px;font-weight:700;fill:var(--rein)"></text>
+  <g transform="translate(270,20)"><rect width="315" height="270" rx="10" style="fill:var(--sunk)"/>
+   <path data-k="cP" style="fill:none;stroke:var(--rein);stroke-width:2;stroke-dasharray:5 3"/><path data-k="cA" style="fill:none;stroke:var(--art);stroke-width:2.2"/><path data-k="cV" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+   <line data-k="cur" y1="6" y2="264" style="stroke:var(--valve);stroke-width:2"/>
+   <text x="8" y="18" style="font-size:10.5px;fill:var(--art)">Pression aorte</text><text x="8" y="32" style="font-size:10.5px;fill:var(--rein)">Pression VG (pointillés)</text><text x="8" y="262" style="font-size:10.5px">Volume du VG</text>
+   <text data-k="phT" x="157" y="150" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--muted)"></text></g></svg>`,
+ caps:PHASES.map(p=>[p.t0/0.8, `<b>${p.n}</b> — valves AV : ${p.av.toLowerCase()} · sigmoïdes : ${p.sig.toLowerCase()}. ${p.txt}`, p.k==="sa"?["og"]:p.k==="civ"||p.k==="riv"?["mit","aoV"]:p.k==="ej"?["aoV","vg"]:["mit","vg"]]),
+ setup:(ctx)=>{ const W=315,H=270, x=tt=>tt/0.8*W, yP=v=>140-v*0.95, yV=v=>255-(v-40)*0.9;
+  const path=(f,y)=>{let d="";for(let i=0;i<=160;i++){const tt=0.8*i/160;d+=(i?"L":"M")+x(tt).toFixed(1)+","+y(f(tt)).toFixed(1);}return d;};
+  ctx.el("cP").setAttribute("d",path(tt=>interp(K_LVP,tt),yP)); ctx.el("cA").setAttribute("d",path(tt=>interp(K_AOP,tt),yP)); ctx.el("cV").setAttribute("d",path(tt=>interp(K_LVV,tt),yV));
+  const rot=(g,a1,a2)=>{ const [l1,l2]=[g.querySelector(".lf1"),g.querySelector(".lf2")]; l1.setAttribute("transform",`rotate(${a1} ${l1.getAttribute("x1")} ${l1.getAttribute("y1")})`); l2.setAttribute("transform",`rotate(${a2} ${l2.getAttribute("x1")} ${l2.getAttribute("y1")})`); };
+  return t=>{ const tt=t*0.8; const ph=PHASES.find(p=>tt>=p.t0&&tt<p.t1)||PHASES[4];
+   const vol=interp(K_LVV,tt), h=160*(vol/130); const v=ctx.el("vg"); v.setAttribute("height",h); v.setAttribute("y",120+(160-h)*0.5); v.setAttribute("x",40+(160-h)*0.2); v.setAttribute("width",150-(160-h)*0.4);
+   const og=ctx.el("og"); const sa=ph.k==="sa"?Math.sin(Math.PI*sgm(tt,0,.1)):0; og.setAttribute("height",70-14*sa); og.setAttribute("y",30+7*sa);
+   const avO=(ph.k==="sa"||ph.k==="rem")?55:0, sgO=ph.k==="ej"?65:0; rot(ctx.el("mit"),avO,-avO); rot(ctx.el("aoV"),-sgO,sgO);
+   ctx.el("snd").textContent= ph.k==="civ"?"B1 « TOUM »":ph.k==="riv"?"B2 « TA »":"";
+   ctx.el("cur").setAttribute("x1",x(tt)); ctx.el("cur").setAttribute("x2",x(tt)); ctx.el("phT").textContent=ph.n;
+   ctx.el("vgT").textContent="VG · "+Math.round(vol)+" mL"; }; }}];
+
+/* 5. Tissu nodal et ECG */
+ANIMS.electro=[{title:"L'influx électrique et l'ECG qui se dessine en même temps",dur:6.4,clock:t=>(t*0.8).toFixed(2).replace(".",",")+" s",
+ svg:`<svg viewBox="0 0 600 320" role="img" aria-label="Conduction et ECG">
+  <path d="M40,70 Q40,40 75,40 L240,42 Q262,45 262,75 L262,150 Q262,250 170,285 Q140,295 120,280 Q50,230 40,150 Z" style="fill:var(--myo);stroke:var(--rein);stroke-width:2"/>
+  <path data-k="atr" d="M50,60 L140,60 L140,130 L50,130 Z M155,60 L250,60 L250,130 L155,130 Z" style="fill:var(--surface)"/>
+  <path data-k="ven" d="M55,140 L140,140 L148,265 Q100,240 55,140 Z M160,140 L250,140 Q248,240 165,268 Z" style="fill:var(--surface)"/>
+  <path data-k="pA" d="M62,58 Q90,90 148,130" style="fill:none;stroke:var(--rein);stroke-width:3;stroke-dasharray:4 4"/>
+  <path data-k="pB" d="M148,130 L150,165 Q135,200 120,240 Q90,200 70,150" style="fill:none;stroke:var(--rein);stroke-width:3.5"/>
+  <path data-k="pC" d="M150,165 Q170,205 180,245 Q230,210 240,150" style="fill:none;stroke:var(--rein);stroke-width:3.5"/>
+  <circle cx="62" cy="58" r="9" style="fill:var(--rein)"/><circle cx="148" cy="130" r="8" style="fill:var(--rein)"/>
+  <text x="74" y="50" style="font-size:10px">nœud sinusal</text><text x="94" y="155" style="font-size:10px">nœud AV</text><text x="156" y="168" style="font-size:10px">His</text><text x="186" y="236" style="font-size:10px">Purkinje</text>
+  <circle data-k="s1" r="7" style="fill:var(--valve);stroke:var(--surface);stroke-width:2"/><circle data-k="s2" r="7" style="fill:var(--valve);stroke:var(--surface);stroke-width:2"/>
+  <g transform="translate(285,60)"><rect width="300" height="180" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
+   <path data-k="ecg" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><circle data-k="pen" r="4" style="fill:var(--rein)"/>
+   <text data-k="lab" x="150" y="170" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--rein)"></text></g>
+  <text x="435" y="48" text-anchor="middle" style="font-size:12px;font-weight:700">ECG</text></svg>`,
+ caps:CSTEPS.map(s=>[s.t[0]/0.8, `<b>${s.n}</b> — ${s.txt}`, s.p.includes("sa")?["pA"]:s.p.includes("av")?["pA"]:["pB","pC"]]).concat([[0.5,"<b>Diastole</b> : ligne isoélectrique ; le nœud sinusal se redépolarise spontanément (phase 4) et prépare le battement suivant.",[]]]),
+ setup:(ctx)=>{ const W=300,x=tt=>10+tt/0.8*(W-20), y=v=>110-v*70; const pA=ctx.el("pA"),pB=ctx.el("pB"),pC=ctx.el("pC"); const LA=pA.getTotalLength(),LB=pB.getTotalLength(),LC=pC.getTotalLength();
+  return t=>{ const tt=t*0.8; let d=""; for(let i=0;i<=200;i++){ const u=0.8*i/200; if(u>tt) break; d+=(i?"L":"M")+x(u).toFixed(1)+","+y(ecgAt(u)).toFixed(1);} ctx.el("ecg").setAttribute("d",d); ctx.el("pen").setAttribute("cx",x(tt)); ctx.el("pen").setAttribute("cy",y(ecgAt(tt)));
+   ctx.el("atr").style.fill = tt>0.02&&tt<0.14?"var(--asoft)":"var(--surface)"; ctx.el("ven").style.fill = tt>0.12&&tt<0.4?"var(--asoft)":"var(--surface)";
+   let p1,p2; if(tt<0.09){ p1=p2=pA.getPointAtLength(sgm(tt,0,.09)*LA);} else if(tt<0.11){ p1=p2=pA.getPointAtLength(LA);} else { const u=sgm(tt,.11,.15); p1=pB.getPointAtLength(u*LB); p2=pC.getPointAtLength(u*LC);}
+   const vis=tt<0.16; [["s1",p1],["s2",p2]].forEach(([k,p])=>{ const c=ctx.el(k); c.setAttribute("cx",p.x); c.setAttribute("cy",p.y); c.style.opacity=vis?1:0; });
+   ctx.el("lab").textContent = tt<0.02?"":tt<0.09?"onde P":tt<0.105?"segment PR":tt<0.145?"QRS":tt<0.3?"segment ST":tt<0.4?"onde T":""; }; }}];
+
+/* 6. Potentiels d'action */
+function apAnim(kind){
+  const N=kind==="n", K=N?APN:APS, PH=N?PHN:PHS, T=0.45;
+  const ions = N? {0:[["Na⁺","in"]],1:[["K⁺","out"]],2:[["Ca²⁺","in"],["K⁺","out"]],3:[["K⁺","out"]],4:[]} : {4:[["Na⁺ (If)","in"],["Ca²⁺","in"]],0:[["Ca²⁺","in"]],3:[["K⁺","out"]]};
+  const order=Object.entries(PH).sort((a,b)=>a[1].t[0]-b[1].t[0]);
+  return {title:N?"Potentiel d'action d'une cellule contractile (ventricule)":"Potentiel d'action d'une cellule nodale (nœud sinusal)",sub:"La courbe se trace, les ions franchissent la membrane",dur:7,
+  svg:`<svg viewBox="0 0 600 300" role="img" aria-label="Potentiel d'action">
+   <rect x="20" y="10" width="360" height="230" rx="8" style="fill:var(--surface);stroke:var(--line)"/>
+   ${[20,0,-40,-90].map(v=>`<line x1="50" x2="372" y1="${130-v*1.15}" y2="${130-v*1.15}" style="stroke:var(--line);stroke-dasharray:2 3"/><text x="45" y="${133-v*1.15}" text-anchor="end" style="font-size:10px;fill:var(--muted)">${v}</text>`).join("")}
+   <path data-k="tr" style="fill:none;stroke:var(--rein);stroke-width:2.6"/><circle data-k="pen" r="4.5" style="fill:var(--rein)"/>
+   <text data-k="phn" x="200" y="262" text-anchor="middle" style="font-size:14px;font-weight:700"></text>
+   <rect x="410" y="20" width="170" height="220" rx="10" style="fill:var(--sunk)"/><text x="495" y="40" text-anchor="middle" style="font-size:11px;font-weight:700">Extérieur</text>
+   <rect x="410" y="118" width="170" height="24" style="fill:var(--warn-soft);stroke:var(--warn)"/><text x="495" y="134" text-anchor="middle" style="font-size:10px">membrane</text>
+   <text x="495" y="232" text-anchor="middle" style="font-size:11px;font-weight:700">Intérieur</text><g data-k="ions"></g></svg>`,
+  caps:order.map(([k,p])=>[p.t[0]/T, p.d, []]),
+  setup:(ctx)=>{ const x=u=>50+u/T*320, y=v=>130-v*1.15; const ig=ctx.el("ions");
+   return t=>{ const tt=t*T; let d=""; for(let i=0;i<=180;i++){ const u=T*i/180; if(u>tt) break; d+=(i?"L":"M")+x(u).toFixed(1)+","+y(interp(K,u)).toFixed(1);} ctx.el("tr").setAttribute("d",d); ctx.el("pen").setAttribute("cx",x(tt)); ctx.el("pen").setAttribute("cy",y(interp(K,tt)));
+    const cur=order.filter(([k,p])=>tt>=p.t[0]).pop(); const k=cur?cur[0]:order[0][0]; ctx.el("phn").textContent="Phase "+k;
+    const list=ions[k]||[]; const ph=PH[k]; const u=ph?sgm(tt,ph.t[0],ph.t[1]):0;
+    ig.innerHTML=list.map(([n,dir],i)=>{ const xx=450+i*80, yy= dir==="in"? 60+u*140 : 200-u*140; return `<text x="${xx}" y="${yy}" text-anchor="middle" style="font-size:15px;font-weight:700;fill:${dir==="in"?"var(--filtrat)":"var(--rein)"}">${n} ${dir==="in"?"↓":"↑"}</text>`; }).join("") || `<text x="495" y="95" text-anchor="middle" style="font-size:11px;fill:var(--muted)">repos stable (pompe Na⁺/K⁺)</text>`;
+   }; }};
+}
+ANIMS.pa=[apAnim("n"),apAnim("s"),
+ {title:"Couplage excitation-contraction",dur:9,
+ svg:`<svg viewBox="0 0 600 290" role="img" aria-label="Couplage excitation-contraction">
+  <rect x="20" y="20" width="560" height="250" rx="14" style="fill:var(--surface);stroke:var(--line)"/>
+  <rect x="20" y="20" width="560" height="22" style="fill:var(--warn-soft)"/><text x="300" y="36" text-anchor="middle" style="font-size:11px">membrane (sarcolemme)</text>
+  <rect data-k="tT" x="100" y="42" width="22" height="110" style="fill:var(--warn-soft);stroke:var(--warn)"/><text x="111" y="168" text-anchor="middle" style="font-size:10px">tubule T</text>
+  <rect data-k="cL" x="122" y="100" width="16" height="14" style="fill:var(--filtrat)"/><text x="160" y="96" style="font-size:10px">canal Ca²⁺ L</text>
+  <rect data-k="rs" x="140" y="110" width="150" height="40" rx="18" style="fill:var(--vsoft);stroke:var(--vein)"/><text x="215" y="134" text-anchor="middle" style="font-size:11px">réticulum sarcoplasmique</text>
+  <rect data-k="ry" x="140" y="114" width="12" height="32" style="fill:var(--rein)"/><text x="150" y="166" style="font-size:9.5px">ryanodine</text>
+  <rect x="330" y="190" width="230" height="12" style="fill:var(--art);opacity:.6"/><text x="445" y="186" text-anchor="middle" style="font-size:10px">actine (+ troponine C, tropomyosine)</text>
+  <rect data-k="my" x="370" y="215" width="190" height="12" style="fill:var(--ink);opacity:.7"/><text x="465" y="245" text-anchor="middle" style="font-size:10px">myosine</text>
+  <g data-k="heads"></g><g data-k="ca"></g>
+  <rect data-k="se" x="290" y="118" width="14" height="24" style="fill:var(--good)"/><text x="296" y="110" text-anchor="middle" style="font-size:9.5px">SERCA</text>
+  <text data-k="pa" x="40" y="62" style="font-size:12px;font-weight:700;fill:var(--rein)"></text></svg>`,
+ caps:[[0,"Le <b>PA</b> se propage le long de la membrane et pénètre dans la cellule par les <b>tubules T</b>.",["tT"]],
+  [.15,"Pendant le <b>plateau</b> (phase 2), du Ca²⁺ extracellulaire entre par les <b>canaux calciques de type L</b>.",["cL"]],
+  [.3,"Ce Ca²⁺ déclencheur active les <b>récepteurs à la ryanodine</b> : le réticulum sarcoplasmique libère beaucoup de Ca²⁺ = <b>CICR</b>.",["ry","rs"]],
+  [.45,"Le Ca²⁺ se fixe sur la <b>troponine C</b> → la tropomyosine se déplace → les sites de l'actine sont exposés → <b>ponts actine-myosine</b>, glissement : contraction.",["heads"]],
+  [.72,"<b>Relaxation</b> : la <b>SERCA</b> recapture le Ca²⁺ dans le RS (et l'échangeur Na⁺/Ca²⁺ l'expulse) → le Ca²⁺ quitte la troponine.",["se"]]],
+ setup:(ctx)=>{ const cg=ctx.el("ca"), hg=ctx.el("heads"); for(let i=0;i<12;i++){ const c=document.createElementNS(SVGNS,"circle"); c.setAttribute("r",4.5); c.setAttribute("style","fill:var(--filtrat)"); cg.append(c);} for(let i=0;i<6;i++){ const l=document.createElementNS(SVGNS,"line"); l.setAttribute("style","stroke:var(--ink);stroke-width:3;stroke-linecap:round"); hg.append(l);}
+  return t=>{ ctx.el("pa").textContent=t<.15?"PA →":""; ctx.el("tT").style.fill=t<.3?"var(--rein-soft)":"var(--warn-soft)";
+   [...cg.children].forEach((c,i)=>{ let X,Y,o=1;
+     if(i<3){ const u=sgm(t,.15,.3); X=130; Y=40+u*80+i*6; o=t>=.15&&t<.45?1:0; }
+     else { const u=sgm(t,.3,.45), w=sgm(t,.72,.9); const tx=360+((i-3)*22), ty=196; X=215+(tx-215)*u - (tx-297)*w*(u>=1?1:0); Y=130+(ty-130)*u-(ty-130)*w*(u>=1?1:0); o=t>=.3&&t<.92?1:0; }
+     c.setAttribute("cx",X); c.setAttribute("cy",Y); c.style.opacity=o; });
+   const on=t>=.45&&t<.75, sw=on?Math.sin((t-.45)*60):0, shift=on?sgm(t,.45,.7)*18:0; ctx.el("my").setAttribute("x",370-shift);
+   [...hg.children].forEach((l,i)=>{ const bx=385+i*30-shift; l.setAttribute("x1",bx); l.setAttribute("y1",215); l.setAttribute("x2",bx+(on?8+6*sw:-6)); l.setAttribute("y2",on?202:208); }); }; }}];
+
+/* 7. Hémodynamique */
+ANIMS.hemo=[{title:"Poiseuille : le rayon de l'artériole commande la résistance",sub:"Bouge le curseur : les globules ralentissent, la pression d'amont monte",dur:3,
+ controls:`<label class="field" style="flex:1;min-width:220px">Rayon de l'artériole : <span class="mono" data-k="rv">100 %</span><input type="range" data-k="rr" min="40" max="100" value="100"></label>`,
+ svg:`<svg viewBox="0 0 600 240" role="img" aria-label="Résistance artériolaire">
+  <circle data-k="hrt" cx="60" cy="120" r="38" style="fill:var(--rein);opacity:.85"/><text x="60" y="124" text-anchor="middle" style="font-size:11px;fill:#fff">cœur</text>
+  <rect x="98" y="95" width="170" height="50" rx="10" style="fill:var(--asoft);stroke:var(--art);stroke-width:2"/><text x="183" y="88" text-anchor="middle" style="font-size:11px">artère (pression d'amont)</text>
+  <rect data-k="arl" x="268" y="104" width="120" height="32" style="fill:var(--asoft);stroke:var(--art);stroke-width:3"/><text x="328" y="88" text-anchor="middle" style="font-size:11px;font-weight:700">artériole</text>
+  <rect x="388" y="98" width="170" height="44" rx="10" style="fill:var(--asoft);stroke:var(--art);stroke-width:1"/><text x="473" y="90" text-anchor="middle" style="font-size:11px">capillaires de l'organe</text>
+  <g data-k="dots"></g>
+  <rect x="98" y="170" width="170" height="14" rx="7" style="fill:var(--sunk)"/><rect data-k="pbar" x="98" y="170" width="60" height="14" rx="7" style="fill:var(--rein)"/>
+  <text data-k="ptxt" x="98" y="205" style="font-size:12px;font-weight:700"></text><text data-k="rtxt" x="98" y="228" style="font-size:12px;font-weight:700"></text><text data-k="qtxt" x="390" y="170" style="font-size:12px;font-weight:700"></text></svg>`,
+ caps:[[0,"<b>Q = ΔP / R</b> et, selon <b>Poiseuille</b>, <b>R ∝ 1/r⁴</b> : diviser le rayon par 2 multiplie la résistance par 16. C'est pourquoi les <b>artérioles</b> sont les vaisseaux de résistance (RPT).",["arl"]],
+  [.5,"<b>PA = DC × RPT</b> : une vasoconstriction artériolaire (sympathique, angiotensine II, ADH) ↑ la RPT → ↑ la PA, même si le DC ne change pas, et ↓ le débit vers l'organe en aval.",["pbar"]]],
+ setup:(ctx)=>{ let r=1; const inp=ctx.el("rr"); inp.oninput=()=>{ r=inp.value/100; ctx.el("rv").textContent=inp.value+" %"; };
+  const g=ctx.el("dots"); for(let i=0;i<16;i++){ const c=document.createElementNS(SVGNS,"circle"); c.setAttribute("r",5); c.setAttribute("style","fill:var(--art)"); g.append(c);} let ph=0, last=performance.now();
+  return t=>{ const now=performance.now(), dt=(now-last)/1000; last=now; const R=1/Math.pow(r,4), Q=1/Math.min(R,8)*0.9+0.1; ph=(ph+dt*0.25*Q)%1;
+   const h=32*r; const a=ctx.el("arl"); a.setAttribute("height",h); a.setAttribute("y",120-h/2);
+   [...g.children].forEach((c,i)=>{ const u=(ph+i/16)%1; const X=100+u*455; c.setAttribute("cx",X); c.setAttribute("cy",120+Math.sin(i*1.7)*(X>268&&X<388?h/2-6:14)); c.setAttribute("r",X>268&&X<388?Math.max(3,5*r):5); });
+   const pam=Math.min(220,Math.round(93*Math.min(R,2.4))); ctx.el("pbar").setAttribute("width",Math.min(170,60*Math.min(R,2.8)));
+   ctx.el("ptxt").textContent="PA d'amont ≈ "+(R>1.01?"↑ ":"")+pam+" mmHg (DC constant)"; ctx.el("rtxt").textContent="Résistance × "+(R).toFixed(R<10?1:0).replace(".",",");
+   ctx.el("qtxt").textContent= R>1.01?"débit vers l'organe ↓":"débit normal";
+   const hb=ctx.el("hrt"); const b=(t*1)%1; hb.setAttribute("r",38*(1+0.06*(b<.3?Math.sin(Math.PI*b/.3):0))); }; }},
+ {title:"Frank-Starling : plus le ventricule se remplit, plus il éjecte",sub:"Bouge le curseur du retour veineux",dur:3,
+ controls:`<label class="field" style="flex:1;min-width:220px">Retour veineux (précharge) : <span class="mono" data-k="pv">normal</span><input type="range" data-k="pr" min="70" max="160" value="120"></label>`,
+ svg:`<svg viewBox="0 0 600 290" role="img" aria-label="Frank-Starling">
+  <rect x="60" y="30" width="60" height="200" rx="8" style="fill:var(--vsoft);stroke:var(--vein)"/><text x="90" y="22" text-anchor="middle" style="font-size:11px">retour veineux</text><g data-k="rvd"></g>
+  <path data-k="vent" style="fill:var(--asoft);stroke:var(--art);stroke-width:3"/>
+  <g data-k="fib"></g>
+  <rect x="460" y="30" width="60" height="200" rx="8" style="fill:var(--asoft);stroke:var(--art)"/><text x="490" y="22" text-anchor="middle" style="font-size:11px">aorte</text><g data-k="ejd"></g>
+  <text data-k="t1" x="300" y="262" text-anchor="middle" style="font-size:13px;font-weight:700"></text><text data-k="t2" x="300" y="284" text-anchor="middle" style="font-size:12px;fill:var(--rein);font-weight:700"></text></svg>`,
+ caps:[[0,"<b>Diastole</b> : le retour veineux remplit le ventricule → <b>VTD</b> (précharge) ; les fibres myocardiques s'étirent.",["vent"]],
+  [.55,"<b>Systole</b> : loi de <b>Frank-Starling</b> — plus les fibres sont étirées en fin de diastole, plus la contraction est puissante (jusqu'à une limite) → ↑ VES → ↑ DC.",["vent"]]],
+ setup:(ctx)=>{ let vtd=120; const inp=ctx.el("pr"); inp.oninput=()=>{ vtd=+inp.value; ctx.el("pv").textContent=vtd<100?"faible (ex. hémorragie, debout)":vtd>135?"élevé (ex. effort)":"normal"; };
+  const rg=ctx.el("rvd"), eg=ctx.el("ejd"); for(let i=0;i<6;i++){ const a=document.createElementNS(SVGNS,"circle"); a.setAttribute("r",6); a.setAttribute("cx",90); a.setAttribute("style","fill:var(--vein)"); rg.append(a); const b=document.createElementNS(SVGNS,"circle"); b.setAttribute("r",6); b.setAttribute("cx",490); b.setAttribute("style","fill:var(--art)"); eg.append(b);}
+  const fg=ctx.el("fib"); for(let i=0;i<5;i++){ const l=document.createElementNS(SVGNS,"path"); l.setAttribute("style","fill:none;stroke:var(--rein);stroke-width:1.6;opacity:.7"); fg.append(l);}
+  return t=>{ const fe=0.62, ves=Math.round(vtd*fe*(vtd>150?0.95:1)); const vts=vtd-ves;
+   const fill=t<.55?ez(sgm(t,0,.5)):1-ez(sgm(t,.55,.85)); const vol=vts+(vtd-vts)*fill; const s=Math.sqrt(vol/120);
+   const cx=300, cy=115, rx=95*s, ry=80*s; ctx.el("vent").setAttribute("d",`M${cx-rx},${cy} a${rx},${ry} 0 1,0 ${2*rx},0 a${rx},${ry} 0 1,0 ${-2*rx},0`);
+   [...fg.children].forEach((l,i)=>{ const k=.35+i*.13; l.setAttribute("d",`M${cx-rx*k},${cy-ry*0.5} Q${cx},${cy-ry*(0.2+i*.12)} ${cx+rx*k},${cy-ry*0.5}`); });
+   const inflow=t<.55, out=t>=.55&&t<.85; [...rg.children].forEach((c,i)=>{ c.setAttribute("cy",220-((t*2+i/6)%1)*190); c.style.opacity=inflow?1:.25; }); [...eg.children].forEach((c,i)=>{ c.setAttribute("cy",220-((t*3+i/6)%1)*190); c.style.opacity=out?Math.min(1,ves/70):.15; });
+   ctx.el("t1").textContent=`VTD ${vtd} mL → VES ≈ ${ves} mL · DC (70 bpm) ≈ ${(ves*70/1000).toFixed(1).replace(".",",")} L/min`; ctx.el("t2").textContent=t<.55?"remplissage : étirement des fibres":"contraction : force proportionnelle à l'étirement"; }; }}];
+
+/* 8. Retour veineux et microcirculation */
+ANIMS.rv=[{title:"Pompe musculaire et pompe respiratoire",dur:5,
+ svg:`<svg viewBox="0 0 600 300" role="img" aria-label="Pompes du retour veineux">
+  <text x="150" y="20" text-anchor="middle" style="font-size:13px;font-weight:700">Jambe : pompe musculaire</text>
+  <rect x="130" y="30" width="40" height="250" rx="10" style="fill:var(--vsoft);stroke:var(--vein);stroke-width:3"/>
+  <ellipse data-k="m1" cx="95" cy="200" rx="32" ry="60" style="fill:var(--myo);stroke:var(--rein)"/><ellipse data-k="m2" cx="205" cy="200" rx="32" ry="60" style="fill:var(--myo);stroke:var(--rein)"/>
+  <g data-k="val1"><line class="lf1" x1="132" y1="120" x2="150" y2="120" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/><line class="lf2" x1="168" y1="120" x2="150" y2="120" style="stroke:var(--valve);stroke-width:6;stroke-linecap:round"/></g>
+  <g data-k="bd"></g><text data-k="mt" x="150" y="296" text-anchor="middle" style="font-size:11px;font-weight:700"></text>
+  <text x="440" y="20" text-anchor="middle" style="font-size:13px;font-weight:700">Thorax : pompe respiratoire</text>
+  <rect x="330" y="30" width="220" height="250" rx="16" style="fill:var(--surface);stroke:var(--line)"/>
+  <path data-k="dia" style="fill:none;stroke:var(--rein);stroke-width:5"/><text x="440" y="270" text-anchor="middle" style="font-size:10.5px">abdomen</text><text x="440" y="50" text-anchor="middle" style="font-size:10.5px">thorax (vers l'OD)</text>
+  <rect x="425" y="60" width="30" height="200" rx="8" style="fill:var(--vsoft);stroke:var(--vein)"/><g data-k="bd2"></g>
+  <text data-k="rt" x="440" y="296" text-anchor="middle" style="font-size:11px;font-weight:700"></text></svg>`,
+ caps:[[0,"<b>Pompe musculaire</b> : la contraction des muscles des membres inférieurs comprime les veines ; la <b>valvule</b> au-dessus s'ouvre et le sang monte vers le cœur.",["m1","m2"]],
+  [.5,"Quand les muscles se relâchent, le sang tend à redescendre : la <b>valvule se ferme</b> et empêche le reflux. Très efficace à la marche ; l'immobilisation favorise la stase veineuse.",["val1"]],
+  [.75,"<b>Pompe respiratoire</b> : à l'<b>inspiration</b>, le diaphragme s'abaisse → ↓ pression intrathoracique, ↑ pression abdominale → le sang passe des veines abdominales vers le thorax et l'<b>oreillette droite</b>.",["dia"]]],
+ setup:(ctx)=>{ const bd=ctx.el("bd"), bd2=ctx.el("bd2"); for(let i=0;i<7;i++){ const c=document.createElementNS(SVGNS,"circle"); c.setAttribute("r",6); c.setAttribute("cx",150); c.setAttribute("style","fill:var(--vein)"); bd.append(c); const d=document.createElementNS(SVGNS,"circle"); d.setAttribute("r",6); d.setAttribute("cx",440); d.setAttribute("style","fill:var(--vein)"); bd2.append(d);} let pos=0, pos2=0, last=performance.now();
+  return t=>{ const now=performance.now(), dt=Math.min(.1,(now-last)/1000); last=now; const mb=(t*2)%1, con=mb<.5; const sq=con?Math.sin(Math.PI*mb/.5):0;
+   ctx.el("m1").setAttribute("rx",32+10*sq); ctx.el("m2").setAttribute("rx",32+10*sq); ctx.el("m1").setAttribute("cx",95+8*sq); ctx.el("m2").setAttribute("cx",205-8*sq);
+   const op=con?60*Math.min(1,sq*3):0; ctx.el("val1").querySelector(".lf1").setAttribute("transform",`rotate(${-op} 132 120)`); ctx.el("val1").querySelector(".lf2").setAttribute("transform",`rotate(${op} 168 120)`);
+   if(con) pos=(pos+dt*0.9*sq)%1; [...bd.children].forEach((c,i)=>c.setAttribute("cy",275-((pos+i/7)%1)*240));
+   ctx.el("mt").textContent=con?"muscles contractés : valvule ouverte, le sang monte":"muscles relâchés : valvule fermée, pas de reflux";
+   const br=(t*1.5)%1, insp=br<.5, dy=insp?Math.sin(Math.PI*br/.5)*40:0; ctx.el("dia").setAttribute("d",`M335,${170+dy} Q440,${110+dy} 545,${170+dy}`);
+   if(insp) pos2=(pos2+dt*0.8*(dy/40+.2))%1; [...bd2.children].forEach((c,i)=>c.setAttribute("cy",255-((pos2+i/7)%1)*190));
+   ctx.el("rt").textContent=insp?"inspiration : diaphragme abaissé, retour veineux ↑":"expiration"; }; }},
+ {title:"Les échanges capillaires : diffusion, filtration, réabsorption, lymphe",dur:8,
+ svg:`<svg viewBox="0 0 600 280" role="img" aria-label="Échanges capillaires">
+  <rect x="0" y="0" width="600" height="280" rx="10" style="fill:var(--sunk)"/><text x="300" y="22" text-anchor="middle" style="font-size:11.5px;fill:var(--muted)">liquide interstitiel (tissus)</text>
+  <path d="M20,140 L120,140" style="stroke:var(--art);stroke-width:26;stroke-linecap:round"/><text x="70" y="180" text-anchor="middle" style="font-size:11px">artériole</text>
+  <path d="M480,140 L580,140" style="stroke:var(--vein);stroke-width:26;stroke-linecap:round"/><text x="530" y="180" text-anchor="middle" style="font-size:11px">veinule</text>
+  <rect x="120" y="125" width="360" height="30" rx="15" style="fill:var(--asoft);stroke:var(--art)"/><text x="300" y="112" text-anchor="middle" style="font-size:11px">capillaire</text>
+  <g data-k="rbc"></g><g data-k="diff"></g>
+  <g data-k="filt"><path d="M170,125 L170,70" style="stroke:var(--filtrat);stroke-width:4" marker-end="url(#ar6)"/><path d="M210,125 L210,70" style="stroke:var(--filtrat);stroke-width:4" marker-end="url(#ar6)"/><text x="190" y="58" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--filtrat)">filtration (P hydrostatique)</text></g>
+  <g data-k="reab"><path d="M390,70 L390,123" style="stroke:var(--good);stroke-width:4" marker-end="url(#ar6)"/><path d="M430,70 L430,123" style="stroke:var(--good);stroke-width:4" marker-end="url(#ar6)"/><text x="410" y="58" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--good)">réabsorption (P oncotique : albumine)</text></g>
+  <g data-k="lym"><rect x="230" y="215" width="200" height="22" rx="11" style="fill:var(--warn-soft);stroke:var(--warn)"/><text x="330" y="230" text-anchor="middle" style="font-size:10.5px">vaisseau lymphatique</text><path d="M300,160 L300,212" style="stroke:var(--warn);stroke-width:4" marker-end="url(#ar6)"/><text x="345" y="198" style="font-size:10.5px;fill:var(--warn);font-weight:700">excès → lymphe</text></g>
+  <defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs></svg>`,
+ caps:[[0,"Les capillaires reçoivent le sang des <b>artérioles</b> ; la paroi est une seule couche endothéliale et le sang y circule <b>lentement</b>.",["rbc"]],
+  [.2,"<b>A. Diffusion</b> (mécanisme principal) : selon le <b>gradient de concentration</b>. O₂ et nutriments vers les tissus, CO₂ et déchets vers le sang ; O₂ et CO₂, liposolubles, traversent facilement l'endothélium.",["diff"]],
+  [.45,"<b>B. Filtration</b> : la <b>pression hydrostatique capillaire</b> pousse eau et petites molécules du plasma vers le liquide interstitiel.",["filt"]],
+  [.65,"<b>C. Réabsorption</b> : les protéines plasmatiques (<b>albumine</b>) créent la <b>pression oncotique</b>, qui retient l'eau dans le vaisseau (classiquement côté veineux).",["reab"]],
+  [.82,"<b>Modèle révisé de Starling</b> : beaucoup de capillaires font surtout une filtration nette ; l'excès est récupéré par le <b>système lymphatique</b>. Œdème si filtration > réabsorption + lymphe.",["lym"]]],
+ setup:(ctx)=>{ const rg=ctx.el("rbc"), dg=ctx.el("diff"); for(let i=0;i<9;i++){ const c=document.createElementNS(SVGNS,"circle"); c.setAttribute("r",6); c.setAttribute("cy",140); c.setAttribute("style","fill:var(--art)"); rg.append(c);} for(let i=0;i<8;i++){ const tx=document.createElementNS(SVGNS,"text"); tx.textContent=i%2?"CO₂":"O₂"; tx.setAttribute("style","font-size:10px;font-weight:700;fill:"+(i%2?"var(--vein)":"var(--art)")); dg.append(tx);}
+  return t=>{ [...rg.children].forEach((c,i)=>{ const u=((t*1.5)+i/9)%1; c.setAttribute("cx",125+u*350); c.style.fill=u<.6?"var(--art)":"var(--vein)"; });
+   const on=t>=.2&&t<.45; [...dg.children].forEach((c,i)=>{ const u=((t*4)+i/8)%1; c.setAttribute("x",240+i*22); c.setAttribute("y", i%2? 230-u*80 : 125-u*70); c.style.opacity=on?(1-Math.abs(u-.5)*1.6):0; });
+   const show=(k,a)=>{ ctx.el(k).style.opacity=t>=a?1:.12; }; show("filt",.45); show("reab",.65); show("lym",.82); }; }}];
+
+/* 9. Contrôle */
+ANIMS.controle=[
+ {title:"Baroréflexe : la PA baisse (lever brusque, hémorragie)",dur:14, svgNodes:true},
+ {title:"Baroréflexe : la PA monte",dur:12, svgNodes:true},
+ {title:"SRAA : la cascade de la régulation à long terme",dur:14, svgNodes:true}];
+const CHAINS={
+ controle:[
+ {w:600,h:330,path:"M80,60 L300,60 L520,60 L520,165 L300,165 L80,165 L80,270 L300,270 L520,270",
+  nodes:[{k:"n1",x:80,y:60,w:130,t:"PA ↓",s:"stimulus"},{k:"n2",x:300,y:60,w:170,t:"Barorécepteurs",s:"sinus carotidien, crosse aortique"},{k:"n3",x:520,y:60,w:140,t:"Hering, Cyon",s:"voies afférentes : ↓ influx"},{k:"n4",x:520,y:165,w:140,t:"Bulbe rachidien",s:"centre intégrateur"},{k:"n5",x:300,y:165,w:190,t:"Sympathique ↑ · vague ↓",s:"noradrénaline (β1) · adrénaline"},{k:"n6",x:80,y:165,w:130,t:"Cœur",s:"FC ↑ · contractilité ↑",c:"var(--good)"},{k:"n7",x:80,y:270,w:130,t:"Vaisseaux",s:"vasoconstriction",c:"var(--good)"},{k:"n8",x:300,y:270,w:170,t:"DC ↑ et RPT ↑",s:"PA = DC × RPT"},{k:"n9",x:520,y:270,w:140,t:"PA normalisée",s:"en quelques secondes",c:"var(--good)"}],
+  steps:[["n1","La PA baisse : en passant debout, le sang s'accumule dans les jambes (↓ retour veineux) ; ou lors d'une hémorragie."],["n2","Les <b>barorécepteurs</b> (sinus carotidien, crosse aortique), moins étirés, détectent la baisse."],["n3","Les nerfs de <b>Hering</b> (sinus carotidien) et de <b>Cyon</b> (crosse aortique) transmettent moins d'influx."],["n4","Le <b>bulbe rachidien</b> active le centre cardio-accélérateur et freine le centre cardio-modérateur."],["n5","Activation <b>sympathique</b> (noradrénaline, β1 ; adrénaline de la médullosurrénale), baisse du tonus vagal."],["n6","Cœur : ↑ FC (chronotrope +), ↑ contractilité (inotrope +)."],["n7","Vaisseaux : vasoconstriction artériolaire (↑ RPT) et veinoconstriction (↑ retour veineux)."],["n8","DC ↑ et RPT ↑ : PA = DC × RPT remonte."],["n9","PA normalisée : régulation <b>à court terme</b>, nerveuse, en quelques secondes."]]},
+ {w:600,h:330,path:"M80,60 L300,60 L520,60 L520,165 L300,165 L80,165 L80,270 L300,270",
+  nodes:[{k:"m1",x:80,y:60,w:130,t:"PA ↑",s:"stimulus"},{k:"m2",x:300,y:60,w:170,t:"Barorécepteurs",s:"plus étirés : déchargent plus"},{k:"m3",x:520,y:60,w:140,t:"Hering, Cyon",s:"↑ influx"},{k:"m4",x:520,y:165,w:140,t:"Bulbe rachidien",s:"cardio-modérateur"},{k:"m5",x:300,y:165,w:190,t:"Vague ↑ · sympathique ↓",s:"acétylcholine (M2)"},{k:"m6",x:80,y:165,w:130,t:"Cœur",s:"FC ↓ · conduction AV ↓",c:"var(--good)"},{k:"m7",x:80,y:270,w:130,t:"DC ↓",s:"vasodilatation"},{k:"m8",x:300,y:270,w:170,t:"PA normalisée",s:"rétrocontrôle",c:"var(--good)"}],
+  steps:[["m1","La PA monte au-dessus de la normale."],["m2","Les barorécepteurs, plus étirés, déchargent davantage."],["m3","↑ activité des nerfs de Hering et de Cyon vers le bulbe."],["m4","Le centre bulbaire cardio-modérateur est stimulé, le cardio-accélérateur inhibé."],["m5","↑ activité des nerfs vagues (acétylcholine, M2), ↓ activité sympathique."],["m6","Cœur : ↓ FC (chronotrope −), ↓ conduction au nœud AV (dromotrope −)."],["m7","↓ DC ; moins de vasoconstriction."],["m8","La PA redescend vers sa valeur normale."]]},
+ {w:600,h:330,path:"M80,60 L300,60 L520,60 L520,165 L300,165 L80,165 L80,270 L300,270 L520,270",
+  nodes:[{k:"r1",x:80,y:60,w:130,t:"PA ↓",s:"hypotension"},{k:"r2",x:300,y:60,w:170,t:"Rein : rénine",s:"libération de rénine"},{k:"r3",x:520,y:60,w:150,t:"Foie",s:"angiotensinogène → angio I"},{k:"r4",x:520,y:165,w:150,t:"Poumons : ECA",s:"angio I → angiotensine II"},{k:"r5",x:300,y:165,w:190,t:"Récepteurs AT1",s:"vasoconstriction (↑ RPT), ↑ NA"},{k:"r6",x:80,y:165,w:140,t:"Corticosurrénale",s:"aldostérone"},{k:"r7",x:80,y:270,w:140,t:"Rein",s:"réabsorption Na⁺ + eau"},{k:"r8",x:300,y:270,w:170,t:"Volémie ↑",s:"retour veineux, DC ↑"},{k:"r9",x:520,y:270,w:140,t:"PA ↑",s:"rénine freinée",c:"var(--good)"}],
+  steps:[["r1","La PA chute : quand la régulation nerveuse ne suffit pas, reins et hormones prennent le relais (heures à jours)."],["r2","Le rein libère la <b>rénine</b>."],["r3","La rénine transforme l'<b>angiotensinogène</b> (foie) en <b>angiotensine I</b>."],["r4","L'<b>enzyme de conversion</b> (ECA, poumons) forme l'<b>angiotensine II</b>."],["r5","Via les récepteurs <b>AT1</b> : puissante <b>vasoconstriction</b> (↑ RPT) et ↑ noradrénaline. (Les récepteurs AT2 font au contraire une vasodilatation.)"],["r6","L'angiotensine II stimule la <b>corticosurrénale</b> : sécrétion d'<b>aldostérone</b>."],["r7","Le rein réabsorbe davantage de <b>sodium et d'eau</b> (rétention hydrosodée)."],["r8","↑ volémie → ↑ retour veineux → ↑ précharge → ↑ DC."],["r9","↑ PA ; la PA restaurée freine la sécrétion de rénine (rétrocontrôle négatif)."]]}]
+};
+ANIMS.controle=CHAINS.controle.map((c,i)=>({chain:c,title:ANIMS.controle[i].title,dur:ANIMS.controle[i].dur}));
+ANIMS.controle.push({title:"ADH et peptides natriurétiques : deux réponses opposées",dur:10,
+ svg:`<svg viewBox="0 0 600 300" role="img" aria-label="ADH et ANP">
+  <text x="150" y="24" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--rein)">Hypotension / hyperosmolarité</text>
+  <text x="450" y="24" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--filtrat)">Hypervolémie</text>
+  <line x1="300" y1="10" x2="300" y2="290" style="stroke:var(--line);stroke-dasharray:5 5"/>
+  ${[["a1",60,"Hypothalamus (osmorécepteurs) + OG"],["a2",120,"ADH libérée par l'hypophyse postérieure"],["a3",180,"↑ réabsorption d'eau + vasoconstriction"],["a4",240,"↑ volémie, ↑ RPT → ↑ PA"]].map(([k,y,t])=>`<g data-k="${k}"><rect x="30" y="${y-20}" width="240" height="40" rx="10" style="fill:var(--rein-soft);stroke:var(--rein)"/><text x="150" y="${y+4}" text-anchor="middle" style="font-size:11.5px">${t}</text></g>`).join("")}
+  ${[["b1",60,"Oreillettes (ANP), ventricules (BNP) étirés"],["b2",120,"Peptides natriurétiques"],["b3",180,"Vasodilatation, natriurèse, diurèse"],["b4",240,"↓ volémie → ↓ PA"]].map(([k,y,t])=>`<g data-k="${k}"><rect x="330" y="${y-20}" width="240" height="40" rx="10" style="fill:var(--filtrat-soft);stroke:var(--filtrat)"/><text x="450" y="${y+4}" text-anchor="middle" style="font-size:11px">${t}</text></g>`).join("")}</svg>`,
+ caps:[[0,"<b>ADH (vasopressine)</b> : sécrétée par l'hypophyse postérieure en réponse à l'<b>hypotension</b> ou à l'<b>hyperosmolarité</b> (osmorécepteurs).",["a1","a2"]],[.25,"Elle ↑ la réabsorption d'eau par le rein et provoque une <b>vasoconstriction</b> → élévation de la PA : elle corrige hypovolémie et hypotension.",["a3","a4"]],[.5,"<b>ANP / BNP</b> : sécrétés par les <b>oreillettes</b> et les <b>ventricules</b> étirés, en cas d'<b>hypervolémie</b>.",["b1","b2"]],[.75,"Ils induisent une vasodilatation et une élimination accrue de sodium et d'eau (et freinent le SRAA) → <b>diminution de la PA</b>.",["b3","b4"]]],
+ setup:(ctx)=>{ const ks=["a1","a2","a3","a4","b1","b2","b3","b4"]; return t=>{ ks.forEach((k,i)=>{ const th=i<4? i*0.0625 : 0.5+(i-4)*0.0625; ctx.el(k).style.opacity = (i<4? (t<0.5&&t>=th) : (t>=th)) ? 1 : (i<4&&t>=.5?.55:.15); }); }; }});
+
+/* 10. Coronaires */
+ANIMS.coro=[{title:"Débit coronaire : le cœur gauche se nourrit en diastole",sub:"Compare le repos, la tachycardie et l'effort",dur:3,
+ controls:`<div class="seg" data-k="mode"><button data-m="rep" aria-pressed="true">Repos (75 bpm)</button><button data-m="tac" aria-pressed="false">Tachycardie (150 bpm)</button><button data-m="eff" aria-pressed="false">Effort + adénosine</button></div>`,
+ svg:`<svg viewBox="0 0 600 290" role="img" aria-label="Débit coronaire">
+  <circle data-k="hrt" cx="95" cy="120" r="62" style="fill:var(--myo);stroke:var(--rein);stroke-width:3"/>
+  <path data-k="cor" d="M70,62 Q40,120 90,180" style="fill:none;stroke:var(--art);stroke-width:6;stroke-linecap:round"/><text x="95" y="124" text-anchor="middle" style="font-size:11px;font-weight:700">VG</text>
+  <text data-k="ph" x="95" y="215" text-anchor="middle" style="font-size:10.5px;font-weight:700"></text>
+  <g transform="translate(190,20)"><rect width="395" height="200" rx="8" style="fill:var(--sunk)"/><path data-k="fl" style="fill:var(--asoft);stroke:var(--art);stroke-width:2"/><line data-k="cur" y1="0" y2="200" style="stroke:var(--valve);stroke-width:2"/>
+   <text x="8" y="16" style="font-size:10.5px">débit coronaire gauche</text><g data-k="bands"></g></g>
+  <text data-k="t1" x="300" y="248" text-anchor="middle" style="font-size:12.5px;font-weight:700"></text><text data-k="t2" x="300" y="272" text-anchor="middle" style="font-size:12px;fill:var(--rein);font-weight:700"></text></svg>`,
+ caps:[[0,"Les coronaires naissent de la racine de l'aorte (sinus de Valsalva). En <b>systole</b>, le myocarde contracté <b>comprime les artères intramurales</b> : la perfusion de la coronaire gauche est quasi nulle en début de systole.",["cor"]],
+  [.45,"En <b>diastole</b>, la valve aortique est fermée et la pression aortique se transmet aux coronaires : ≈ <b>70 % du débit coronaire</b> passe en diastole. Une <b>tachycardie</b> raccourcit la diastole → moins de perfusion, alors que la MVO₂ augmente.",["fl"]],
+  [.8,"Le cœur extrait déjà 70–80 % de l'O₂ : à l'effort, seul le <b>débit</b> peut augmenter, grâce à la vasodilatation métabolique (<b>adénosine</b>, hypoxie, CO₂, H⁺, K⁺) → Qco × 4 à 5.",["cor"]]],
+ setup:(ctx)=>{ let mode="rep"; $$("[data-k=mode] button",ctx.root).forEach(b=>b.onclick=()=>{ mode=b.dataset.m; $$("[data-k=mode] button",ctx.root).forEach(x=>x.setAttribute("aria-pressed",x===b)); });
+  return t=>{ const fc=mode==="rep"?75:150, cyc=60/fc, sys=0.3, fs=sys/cyc, amp=mode==="eff"?4:1; const W=395, H=200, ncyc=mode==="rep"?2:4;
+   const f=u=>{ const c=(u*ncyc)%1; return c<fs? 0.15*Math.sin(Math.PI*c/fs) : (0.5+0.5*Math.sin(Math.PI*Math.min(1,(c-fs)/(1-fs))*0.9)) ; };
+   let d=`M0,${H}`; for(let i=0;i<=200;i++){ const u=i/200; d+=` L${(u*W).toFixed(1)},${(H-12-f(u)*(H-40)*(mode==="eff"?1:0.3)).toFixed(1)}`; } d+=` L${W},${H} Z`; ctx.el("fl").setAttribute("d",d);
+   ctx.el("bands").innerHTML=Array.from({length:ncyc},(_,i)=>`<rect x="${(i/ncyc)*W}" y="0" width="${fs/ncyc*W}" height="${H}" style="fill:var(--rein-soft);opacity:.55"/><text x="${(i/ncyc+fs/ncyc/2)*W}" y="${H-6}" text-anchor="middle" style="font-size:9px">S</text>`).join("");
+   ctx.el("cur").setAttribute("x1",t*W); ctx.el("cur").setAttribute("x2",t*W);
+   const c=(t*ncyc)%1, inSys=c<fs; const hr=ctx.el("hrt"); hr.setAttribute("r",inSys?62-8*Math.sin(Math.PI*c/fs):62); ctx.el("cor").style.strokeWidth=inSys?3:(mode==="eff"?11:7);
+   ctx.el("ph").textContent=inSys?"systole : compression":"diastole : perfusion";
+   ctx.el("t1").textContent=`FC ${fc} bpm · cycle ${cyc.toFixed(2).replace(".",",")} s · diastole ${(cyc-sys).toFixed(2).replace(".",",")} s (${Math.round((1-fs)*100)} % du cycle)`;
+   ctx.el("t2").textContent=mode==="rep"?"Qco ≈ 250 mL/min (5 % du DC)":mode==="tac"?"diastole raccourcie : perfusion ↓ alors que la MVO₂ ↑":"vasodilatation (adénosine) : Qco × 4 à 5"; }; }}];
+
+/* Montage dans les fiches de cours */
+function mountAnim(box, a){
+  if(a.chain){ const c=a.chain; chainAnim(box,{title:a.title,w:c.w,h:c.h,nodes:c.nodes,path:c.path,steps:c.steps,dur:a.dur}); return; }
+  animPlayer(box,a);
+}
+(function(){
+  const orig=VIEWS.cours;
+  VIEWS.cours=(app,cid)=>{ orig(app,cid); const c=CH[cid]||CHAPTERS[0]; const list=ANIMS[c.id]; if(!list||!list.length) return;
+    const fiche=$(".fiche",app), firstSec=$(".fiche section",app);
+    const sec=document.createElement("section"); sec.className="animsec";
+    sec.innerHTML=`<h3>Schémas animés de ce chapitre</h3><p class="small muted" style="margin:0 0 8px">Regarde l'animation, puis ralentis-la ou avance étape par étape et récite chaque étape avant de lire le texte.</p>${list.length>1?`<div class="row" style="gap:6px;margin-bottom:10px">${list.map((a,i)=>`<span class="chip" data-ai="${i}" aria-pressed="${i===0}">${i+1}. ${a.title.split(" : ")[0].split(",")[0]}</span>`).join("")}</div>`:""}<div class="animhost"></div>`;
+    fiche.insertBefore(sec, firstSec);
+    const host=$(".animhost",sec); const show=i=>{ $$("[data-ai]",sec).forEach(ch=>ch.setAttribute("aria-pressed",+ch.dataset.ai===i)); mountAnim(host,list[i]); };
+    $$("[data-ai]",sec).forEach(ch=>ch.onclick=()=>show(+ch.dataset.ai)); show(0);
+  };
+  const origS=VIEWS.schemas;
+  VIEWS.schemas=(app,sub)=>{ origS(app,sub); const row=$(".row",app.querySelector(".stack")); if(row) row.insertAdjacentHTML("beforeend",`<a class="chip" href="#cours-circ" style="text-decoration:none;color:inherit">Animations : dans chaque chapitre du cours →</a>`); };
+})();
+
 /* ===== DÉMARRAGE ===== */
 $("#tabs").innerHTML = TABS.map(([k,l])=>`<a href="#${k}" data-t="${k}">${l}</a>`).join("");
 window.addEventListener("hashchange", route);
