@@ -161,6 +161,7 @@ details summary{cursor:pointer;font-weight:600}
 <!-- ================= AUJOURD'HUI ================= -->
 <section class="view" id="v-aujourdhui">
   <div class="phase" id="phaseBox"></div>
+  <div class="row" style="margin:-4px 0 14px"><a class="btn p" href="#performances">📝 Saisir un examen blanc (module entier)</a><span class="small muted">note /20 + chapitres où tu as perdu des points</span></div>
   <div class="grid g21">
     <div class="grid" style="align-content:start">
       <div class="card">
@@ -245,17 +246,18 @@ details summary{cursor:pointer;font-weight:600}
 <section class="view" id="v-performances">
   <h2>Performances</h2>
   <p class="sub">Une courbe par module : préparation (ligne) et résultats de tests (points). Le trait vert marque l'objectif.</p>
-  <div class="grid g3" id="smalls"></div>
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>Calibration : prédiction vs résultat</h3><p class="small muted" style="margin:0 0 6px">Avant chaque test, prédis ton score. Points sous la diagonale = tu te surestimes. C'est le contrôle métacognitif.</p><div id="calib"></div></div>
-    <div class="card"><h3>Temps de travail par jour (minutes)</h3><div class="legend" id="lgMin"></div><div id="chMin"></div></div>
-    <div class="card"><h3>Taux de rétention par module (21 derniers jours)</h3><div id="chRet"></div></div>
-    <div class="card"><h3>Examen blanc sur le module</h3>
+  <div class="card" id="mockCard" style="margin-bottom:16px;border:2px solid var(--acc)"><h3>📝 Examen blanc sur le module</h3>
       <p class="small muted" style="margin:0 0 8px">Un examen blanc couvre tout le module (ou toute une partie, comme le digestif). Ensuite, coche seulement les chapitres où tu as perdu des points : ils passent en révision dès aujourd'hui (onglet Aujourd'hui). Inutile de faire un examen par chapitre.</p>
       <div class="row small" style="margin-bottom:8px"><select id="xMod"></select><input type="number" id="xPred" step="0.5" min="0" max="20" placeholder="Prédiction /20" style="width:120px"><input type="number" id="xScore" step="0.25" min="0" max="20" placeholder="Note /20" style="width:96px"><input type="date" id="xDate"></div>
       <div id="xWeak"></div>
       <div class="row" style="margin:10px 0 12px"><button class="btn sm p" id="xAdd">Enregistrer l'examen blanc</button></div>
       <div id="mockList"></div></div>
+  <div class="grid g3" id="smalls"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Calibration : prédiction vs résultat</h3><p class="small muted" style="margin:0 0 6px">Avant chaque test, prédis ton score. Points sous la diagonale = tu te surestimes. C'est le contrôle métacognitif.</p><div id="calib"></div></div>
+    <div class="card"><h3>Temps de travail par jour (minutes)</h3><div class="legend" id="lgMin"></div><div id="chMin"></div></div>
+    <div class="card"><h3>Taux de rétention par module (21 derniers jours)</h3><div id="chRet"></div></div>
+
   </div>
   <div class="card" style="margin-top:16px"><h3>Carte des preuves · chaque case = un chapitre</h3><div class="legend"><span><i style="background:var(--q0)"></i>aucune preuve</span><span><i style="background:var(--q2)"></i>faible</span><span><i style="background:var(--q4)"></i>moyenne</span><span><i style="background:var(--q7)"></i>solide</span></div><div class="heat" id="heat"></div></div>
 </section>

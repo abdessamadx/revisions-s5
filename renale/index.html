@@ -274,6 +274,21 @@ body.has-claude div.needs-claude{display:block !important}
 .lstep.hid::after{content:"? Récite puis touche";font-size:.8rem;color:var(--muted);margin-top:-1.2em}
 .plan.done{background:var(--good-soft);border-color:var(--good)}
 .fmt{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+/* Animations du cours */
+.anhost{margin:14px 0 6px}
+.anim{border-top:4px solid var(--filtrat)}
+.anim .svgbox{padding:6px}
+.anim svg [data-s],.anim svg [data-only],.anim svg [data-until],.anim svg [data-h],.anim svg [data-tf],.anim svg [data-st]{transition:opacity .6s ease,transform 1.1s ease-in-out,stroke-width .9s ease,fill .6s ease,filter .4s ease}
+.anim svg .an-off{opacity:0 !important;pointer-events:none}
+.anim svg .an-hl{filter:drop-shadow(0 0 3px var(--rein)) drop-shadow(0 0 6px var(--rein))}
+.anim svg .fl{stroke-dasharray:6 8;animation:anflow .9s linear infinite}
+@keyframes anflow{to{stroke-dashoffset:-14}}
+.an-cap{min-height:3.4em;font-size:.98rem;background:var(--filtrat-soft);border-radius:8px;padding:10px 12px;line-height:1.5}
+.an-cap.hid{filter:blur(6px);cursor:pointer;user-select:none}
+.an-dots{display:flex;gap:4px}
+.an-dots button{flex:1;max-width:48px;height:7px;border-radius:4px;border:0;background:var(--line);cursor:pointer;padding:0}
+.an-dots button.on{background:var(--filtrat)}
+@media (prefers-reduced-motion:reduce){.anim svg *{transition:none !important;animation:none !important}}
 
 </style>
 <header class="top"><div class="wrap">
@@ -285,6 +300,7 @@ body.has-claude div.needs-claude{display:block !important}
 </div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="app"></main>
+<script src="autre.js"></script>
 <script>
 /* ===== CHAPITRES & FICHES DE COURS ===== */
 const CHAPTERS = [
@@ -1211,7 +1227,7 @@ const strip = html => String(html).replace(/<\/(p|li|tr|div|h\d)>/g,"\n").replac
 const KEY = "revision-renale-v1";
 let ST = {q:{}, cards:{}, drafts:{}, exams:[], orders:{}};
 try { const raw = localStorage.getItem(KEY); if (raw) ST = Object.assign(ST, JSON.parse(raw)); } catch(e) {}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e) {} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e) {} try { cloudSave(); } catch(e) {} }
 function recordQ(id, ok){ const r = ST.q[id] || {n:0, ok:0, last:0}; r.n++; if(ok) r.ok++; r.last = ok?1:0; ST.q[id]=r; save(); }
 function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.append(t); setTimeout(()=>t.remove(),1800); }
 
@@ -1602,7 +1618,7 @@ function nephronSVG(){
 const SCH = {sub:"rein", mode:"explore"};
 VIEWS.schemas = (app, sub) => {
   if (sub) SCH.sub = sub;
-  const subs=[["rein","Coupe du rein"],["appareil","Appareil urinaire"],["nephron","Néphron"],["boucles","Boucles hormonales"],["volemie","Volémie : RAA, ANP, ADH"],["arterioles","Artérioles et DFG"],["natransport","Transport du Na⁺"],["cellule","Cellule principale"],["liquides","Compartiments"],["surrenale","Surrénale"],["calc","Calculateur DFG"],["gaz","Gaz du sang"]];
+  const subs=[["animations","Animations du cours"],["rein","Coupe du rein"],["appareil","Appareil urinaire"],["nephron","Néphron"],["boucles","Boucles hormonales"],["volemie","Volémie : RAA, ANP, ADH"],["arterioles","Artérioles et DFG"],["natransport","Transport du Na⁺"],["cellule","Cellule principale"],["liquides","Compartiments"],["surrenale","Surrénale"],["calc","Calculateur DFG"],["gaz","Gaz du sang"]];
   app.innerHTML = `<div class="stack"><div class="row" style="justify-content:space-between"><h2>Schémas interactifs</h2></div>
    <div class="row" style="gap:6px">${subs.map(([k,l])=>`<span class="chip" data-k="${k}" aria-pressed="${SCH.sub===k}">${l}</span>`).join("")}</div><div id="sch"></div></div>`;
   $$(".chip[data-k]",app).forEach(c=>c.onclick=()=>{SCH.sub=c.dataset.k; VIEWS.schemas(app);});
@@ -1612,6 +1628,7 @@ VIEWS.schemas = (app, sub) => {
   else if (SCH.sub==="volemie") volemieSim(box);
   else if (SCH.sub==="arterioles") arterioleSim(box);
   else if (SCH.sub==="liquides") liquidesDiag(box);
+  else if (SCH.sub==="animations") animGallery(box);
   else if (SCH.sub==="appareil") anatDiagram(box, urinarySVG(), UPARTS, p=>`<h3>${p.n}</h3><p>${p.d}</p>${p.x?`<p class="small muted">${p.x}</p>`:""}`);
   else if (SCH.sub==="surrenale") anatDiagram(box, surrSVG(), SPARTS, p=>`<h3>${p.n}</h3><p>${p.d}</p>${p.x?`<p class="small muted">${p.x}</p>`:""}`);
   else if (SCH.sub==="boucles") hormoneLoops(box);
@@ -2180,16 +2197,17 @@ VIEWS.examen = (app) => {
     app.innerHTML = `<div class="stack"><h2>Examen blanc</h2><div class="panel stack"><p>Questions tirées de tous les chapitres : ≈ 35 % connaissance, 45 % compréhension, 20 % classement. Chaque question vaut 1 point si toutes les bonnes réponses (et seulement elles) sont cochées. Note ramenée sur 20.</p>
     <div class="row"><div><div class="eyebrow" style="margin-bottom:6px">Questions</div><div class="row" style="gap:6px">${[20,30,40].map(n=>`<span class="chip" data-n="${n}" aria-pressed="${EX.n===n}">${n}</span>`).join("")}</div></div>
     <div><div class="eyebrow" style="margin-bottom:6px">Durée</div><div class="row" style="gap:6px">${[1,1.5].map(m=>`<span class="chip" data-m="${m}" aria-pressed="${EX.min===Math.round(EX.n*m)}">${m===1?"1 min":"1 min 30"} / question</span>`).join("")}</div></div></div>
-    <button class="btn primary" id="start" style="align-self:flex-start">Commencer l'examen (${EX.n} questions, ${EX.min} min)</button></div>
+    <button class="btn primary" id="start" style="align-self:flex-start">Commencer l'examen (${EX.n} questions, ${EX.min} min)</button>${window.OTHER?`<button class="btn" id="startMix" style="align-self:flex-start">Examen mixte ${SELF_NOM} + ${OTHER.nom} (${EX.n} questions, moitié-moitié)</button><span class="small muted">Même prof, même épreuve : entraîne-toi aussi sur les deux parties mélangées.</span>`:""}</div>
     ${ST.exams.length?`<p class="small muted">Dernière note : ${ST.exams[ST.exams.length-1].note.toFixed(1).replace(".",",")}/20 · historique dans « Mes erreurs ».</p>`:""}</div>`;
     $$(".chip[data-n]",app).forEach(c=>c.onclick=()=>{EX.n=+c.dataset.n; EX.min=EX.n; route();});
     $$(".chip[data-m]",app).forEach(c=>c.onclick=()=>{EX.min=Math.round(EX.n*+c.dataset.m); route();});
     $("#start",app).onclick=()=>{ EX.state={list:buildExam(EX.n), ans:{}, cur:0, end:Date.now()+EX.min*60000, done:false}; tick(); route(); };
+    { const sm=$("#startMix",app); if(sm) sm.onclick=()=>{ EX.state={list:buildMix(EX.n), ans:{}, cur:0, end:Date.now()+EX.min*60000, done:false, mix:true}; tick(); route(); }; }
     return;
   }
   if (S.done) return examResults(app);
   const q=S.list[S.cur];
-  app.innerHTML = `<div class="stack"><div class="row" style="justify-content:space-between"><h2>Examen blanc</h2><span class="timer" id="timer"></span></div>
+  app.innerHTML = `<div class="stack"><div class="row" style="justify-content:space-between"><h2>Examen blanc${S.mix?" · mixte "+SELF_NOM+" + "+OTHER.nom:""}</h2><span class="timer" id="timer"></span></div>
    <div class="qnav">${S.list.map((x,i)=>`<button data-i="${i}" class="${S.ans[x.id]&&S.ans[x.id].length?"ans":""} ${i===S.cur?"cur":""}">${i+1}</button>`).join("")}</div>
    ${qcmHTML(q,S.cur,S.list.length)}
    <div class="row"><button class="btn" id="prev" ${S.cur?"":"disabled"}>← Précédente</button><button class="btn primary" id="next">${S.cur<S.list.length-1?"Suivante →":"Terminer"}</button><span style="flex:1"></span><button class="btn ghost" id="fin">Rendre la copie</button></div><div id="cf"></div></div>`;
@@ -2208,11 +2226,11 @@ function updTimer(){ const S=EX.state, el=$("#timer"); if(!S||!el) return; const
 function tick(){ clearInterval(examTimer); examTimer=setInterval(()=>{ const S=EX.state; if(!S||S.done){clearInterval(examTimer);return;} updTimer(); if(Date.now()>=S.end){ finishExam(); toast("Temps écoulé : copie rendue"); } },1000); }
 function finishExam(){ const S=EX.state; if(!S||S.done) return; S.done=true; clearInterval(examTimer);
   let ok=0; S.list.forEach(q=>{ const a=S.ans[q.id]||[]; const r=a.length===q.a.length&&a.every(i=>q.a.includes(i)); if(r) ok++; recordQ(q.id,r); S.res=S.res||{}; S.res[q.id]=r; });
-  S.ok=ok; S.note=ok/S.list.length*20; const d=new Date(); ST.exams.push({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),note:S.note,ok,n:S.list.length}); save();
+  S.ok=ok; S.note=ok/S.list.length*20; const d=new Date(); ST.exams.push({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),note:S.note,ok,n:S.list.length,mix:!!S.mix,items:S.list.map(q=>({id:q.id,c:q.c,ans:S.ans[q.id]||[],ok:S.res[q.id]?1:0}))}); save();
   if((location.hash||"").startsWith("#examen")) route(); }
 function examResults(app){
   const S=EX.state; const per={}; S.list.forEach(q=>{per[q.c]=per[q.c]||{n:0,ok:0}; per[q.c].n++; if(S.res[q.id]) per[q.c].ok++;});
-  const weak=Object.entries(per).filter(([,v])=>v.ok/v.n<.6).map(([c])=>c);
+  const weak=Object.entries(per).filter(([,v])=>v.ok/v.n<.6).map(([c])=>c).filter(c=>!isX(c));
   app.innerHTML=`<div class="stack"><h2>Résultat de l'examen blanc</h2><div class="panel row" style="justify-content:space-between;align-items:flex-end"><div><span class="eyebrow">Note</span><div class="score">${S.note.toFixed(1).replace(".",",")} / 20</div><span class="small muted">${S.ok}/${S.list.length} questions entièrement justes</span></div>
    <div class="row"><button class="btn primary" id="new">Nouvel examen</button>${weak.length?`<button class="btn" id="weak">Travailler mes points faibles</button>`:""}</div></div>
    <div class="panel"><div class="eyebrow" style="margin-bottom:8px">Par chapitre</div><div class="stack" style="gap:6px">${Object.entries(per).map(([c,v])=>`<div class="row small" style="gap:10px"><span style="flex:0 0 min(50%,300px)">${esc(chName(c))}</span><span class="bar" style="flex:1;min-width:50px"><i style="width:${v.ok/v.n*100}%;background:${v.ok/v.n<.6?"var(--bad)":"var(--good)"}"></i></span><span class="mono">${v.ok}/${v.n}</span></div>`).join("")}</div></div>
@@ -2602,22 +2620,23 @@ VIEWS.blanc = (app) => {
     const hist=ST.blancs||[];
     app.innerHTML=`<div class="stack"><div><span class="eyebrow">Format annoncé par la prof</span><h2>Examen blanc écrit</h2><p class="muted" style="max-width:72ch;margin:4px 0 0">Un sujet complet sur 20, tiré au hasard : <b>question de synthèse du TD (6 pts)</b>, <b>question courte du TD (4 pts)</b>, <b>tableau de fonctions à compléter (5 pts)</b>, <b>situation clinique (5 pts)</b>. Tu rédiges sans regarder, puis tu corriges avec le corrigé et un barème.</p></div>
     <div class="panel stack"><div class="row"><span class="small muted">Durée</span>${[60,90,120].map(m=>`<span class="chip" data-m="${m}" aria-pressed="${BL.min===m}">${m} min</span>`).join("")}</div>
-    <button class="btn primary" id="bGo" style="align-self:flex-start">Commencer un sujet (${BL.min} min)</button></div>
-    ${hist.length?`<div class="panel"><b>Mes examens blancs écrits</b><div class="stack small" style="gap:4px;margin-top:6px">${hist.slice(-8).reverse().map(h=>`<div class="row" style="justify-content:space-between"><span>${esc(h.d)}</span><span class="mono">${String(h.note).replace(".",",")}/20</span></div>`).join("")}</div></div>`:""}
+    <button class="btn primary" id="bGo" style="align-self:flex-start">Commencer un sujet (${BL.min} min)</button>${window.OTHER?`<button class="btn" id="bGoMix" style="align-self:flex-start">Sujet mixte ${SELF_NOM} + ${OTHER.nom} (${BL.min} min)</button><span class="small muted">Deux parties de chaque module, au hasard, sur 20 : comme le jour de l'examen de la même prof.</span>`:""}</div>
+    ${hist.length?`<div class="panel"><b>Mes examens blancs écrits</b><div class="stack small" style="gap:4px;margin-top:6px">${hist.slice(-8).reverse().map(h=>`<div class="row" style="justify-content:space-between"><span>${esc(h.d)}${h.mix?" · mixte":""}</span><span class="mono">${String(h.note).replace(".",",")}/20</span></div>`).join("")}</div></div>`:""}
     <p class="small muted">Tu veux plutôt des QCM ? <a href="#examen">QCM chronométré</a>.</p></div>`;
     $$("[data-m]",app).forEach(c=>c.onclick=()=>{BL.min=+c.dataset.m; route();});
-    $("#bGo",app).onclick=()=>{ BL.state=buildBlanc(); clearInterval(blancTimer); blancTimer=setInterval(()=>{ const s=BL.state; if(!s||s.done){clearInterval(blancTimer);return;} const el=$("#btimer"); const ms=Math.max(0,s.end-Date.now()); if(el){ el.textContent=Math.floor(ms/60000)+":"+String(Math.floor(ms%60000/1000)).padStart(2,"0"); el.classList.toggle("low",ms<600000);} if(ms<=0){ s.done=true; clearInterval(blancTimer); toast("Temps écoulé : copie rendue"); if((location.hash||"").startsWith("#blanc")) route(); } },1000); route(); };
+    { const bm=$("#bGoMix",app); if(bm) bm.onclick=()=>{ BL.mixNext=true; $("#bGo",app).click(); }; }
+    $("#bGo",app).onclick=()=>{ BL.state=BL.mixNext?buildBlancMix():buildBlanc(); BL.mixNext=false; clearInterval(blancTimer); blancTimer=setInterval(()=>{ const s=BL.state; if(!s||s.done){clearInterval(blancTimer);return;} const el=$("#btimer"); const ms=Math.max(0,s.end-Date.now()); if(el){ el.textContent=Math.floor(ms/60000)+":"+String(Math.floor(ms%60000/1000)).padStart(2,"0"); el.classList.toggle("low",ms<600000);} if(ms<=0){ s.done=true; clearInterval(blancTimer); toast("Temps écoulé : copie rendue"); if((location.hash||"").startsWith("#blanc")) route(); } },1000); route(); };
     return;
   }
-  const big=TD.find(t=>t.id===S.big), small=TD.find(t=>t.id===S.small), tb=PREP_TABLES.find(t=>t.id===S.tb), sit=PREP_SIT.find(x=>x.id===S.sit);
+  const big=bTD(S.big), small=bTD(S.small), tb=bTB(S.tb), sit=bSIT(S.sit);
   const A=S.ans, ro=S.done?"readonly":"";
   const sitPts=sit.qs.reduce((a,q)=>a+q.p,0);
-  app.innerHTML=`<div class="stack"><div class="row" style="justify-content:space-between"><h2>Examen blanc écrit</h2>${S.done?"":`<span class="timer" id="btimer"></span>`}</div>
-   <section class="panel stack"><span class="eyebrow">Partie I · 6 points · ≈ 30 min</span><p class="qtext" style="margin:0">${esc(tdTitle(big))}</p><textarea data-a="big" ${ro}>${esc(A.big||"")}</textarea><div class="corr" data-c="big"></div></section>
-   <section class="panel stack"><span class="eyebrow">Partie II · 4 points · ≈ 15 min</span><p class="qtext" style="margin:0">${esc(tdTitle(small))}</p><textarea data-a="small" style="min-height:110px" ${ro}>${esc(A.small||"")}</textarea><div class="corr" data-c="small"></div></section>
-   <section class="panel stack"><span class="eyebrow">Partie III · 5 points · ≈ 20 min</span><p class="qtext" style="margin:0">Complétez le tableau : ${tb.t}</p>
+  app.innerHTML=`<div class="stack"><div class="row" style="justify-content:space-between"><h2>Examen blanc écrit${S.mix?" · mixte "+SELF_NOM+" + "+OTHER.nom:""}</h2>${S.done?"":`<span class="timer" id="btimer"></span>`}</div>
+   <section class="panel stack"><span class="eyebrow">Partie I · 6 points · ≈ 30 min${S.mix?" · <b>"+partNom(S.big)+"</b>":""}</span><p class="qtext" style="margin:0">${esc(tdTitle(big))}</p><textarea data-a="big" ${ro}>${esc(A.big||"")}</textarea><div class="corr" data-c="big"></div></section>
+   <section class="panel stack"><span class="eyebrow">Partie II · 4 points · ≈ 15 min${S.mix?" · <b>"+partNom(S.small)+"</b>":""}</span><p class="qtext" style="margin:0">${esc(tdTitle(small))}</p><textarea data-a="small" style="min-height:110px" ${ro}>${esc(A.small||"")}</textarea><div class="corr" data-c="small"></div></section>
+   <section class="panel stack"><span class="eyebrow">Partie III · 5 points · ≈ 20 min${S.mix?" · <b>"+partNom(S.tb)+"</b>":""}</span><p class="qtext" style="margin:0">Complétez le tableau : ${tb.t}</p>
     <div class="tbl"><table><tr>${tb.head.map(h=>`<th>${h}</th>`).join("")}</tr>${S.rows.map(ri=>`<tr><td><b>${tb.rows[ri][0]}</b></td>${tb.rows[ri].slice(1).map((c,ci)=>`<td><textarea data-a="t${ri}_${ci}" style="min-height:60px;min-width:120px" ${ro}>${esc(A["t"+ri+"_"+ci]||"")}</textarea>${S.done?`<div class="ans small" style="margin-top:4px">${c}</div><label class="small"><input type="checkbox" data-s="t${ri}_${ci}" ${S.self["t"+ri+"_"+ci]?"checked":""}> juste</label>`:""}</td>`).join("")}</tr>`).join("")}</table></div></section>
-   <section class="panel stack"><span class="eyebrow">Partie IV · situation clinique · 5 points · ≈ 25 min</span><h3>${esc(sit.t)}</h3><div class="intro">${sit.enonce}</div>
+   <section class="panel stack"><span class="eyebrow">Partie IV · situation clinique · 5 points · ≈ 25 min${S.mix?" · <b>"+partNom(S.sit)+"</b>":""}</span><h3>${esc(sit.t)}</h3><div class="intro">${sit.enonce}</div>
     ${sit.qs.map((q,i)=>`<div class="ask"><div class="q">${i+1}. ${q.q} <span class="small muted mono">(${String(Math.round(q.p/sitPts*5*2)/2).replace(".",",")} pt)</span></div><textarea data-a="s${i}" ${ro}>${esc(A["s"+i]||"")}</textarea>${S.done?`<div class="ans"><b>Réponse attendue :</b> ${q.r}</div><div class="row small" style="gap:10px;margin-top:6px"><span>Ma note :</span>${[0,.5,1].map(v=>`<label><input type="radio" name="s${i}" data-s="s${i}" value="${v}" ${S.self["s"+i]===v?"checked":""}> ${v===0?"faux":v===.5?"partiel":"complet"}</label>`).join("")}</div>`:""}</div>`).join("")}</section>
    ${S.done?`<div class="panel stack" id="bRes"></div>`:`<div class="row"><button class="btn primary" id="bEnd">Rendre la copie</button><button class="btn ghost" id="bQuit">Abandonner</button></div>`}
   </div>`;
@@ -2643,7 +2662,7 @@ VIEWS.blanc = (app) => {
      <div class="small">I : ${String(S.self.big||0).replace(".",",")}/6 · II : ${String(S.self.small||0).replace(".",",")}/4 · III : ${String(tbPts).replace(".",",")}/5 (${okc}/${cells} cases) · IV : ${String(sPts).replace(".",",")}/5</div>
      <p class="small muted" style="margin:0">Coche les cases du tableau et note chaque réponse de la situation pour obtenir ta note. Sois sévère : à l'examen, une flèche inversée coûte le point.</p>
      <div class="row"><button class="btn primary" id="bSave">Enregistrer et nouveau sujet</button><a class="btn" href="#memo">Relire le Mémo</a></div>`;
-    $("#bSave",app).onclick=()=>{ const d=new Date(); ST.blancs=ST.blancs||[]; ST.blancs.push({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),note}); save(); BL.state=null; route(); };
+    $("#bSave",app).onclick=()=>{ const d=new Date(); ST.blancs=ST.blancs||[]; ST.blancs.push({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),note,mix:!!S.mix,parts:{I:S.self.big||0,II:S.self.small||0,III:tbPts,IV:sPts},ids:{big:S.big,small:S.small,tb:S.tb,sit:S.sit}}); save(); BL.state=null; route(); };
   }
   total();
 };
@@ -2673,11 +2692,499 @@ Object.entries(GROUPS).forEach(([g,items])=>items.forEach(([v])=>{
   };
 })();
 
+/* ===== ANIMATIONS DU COURS (pas à pas) ===== */
+const ANT = pts => pts.map(p=>`translate(${p[0]}px,${p[1]}px)`).join("|");
+function anDot(pts, fill, r, lab, extra){ r=r||7; return `<g data-tf="${ANT(pts)}" ${extra||""}><circle r="${r}" style="fill:${fill};stroke:var(--surface);stroke-width:1.5"/>${lab?`<text y="${r>8?4:3}" text-anchor="middle" style="font-size:${r>8?10:8}px;font-weight:700;fill:#fff !important">${lab}</text>`:""}</g>`; }
+const anDefs = id => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:context-stroke"/></marker></defs>`;
+const anArrow = (id,x1,y1,x2,y2,col,extra,w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${id})" style="stroke:${col};stroke-width:${w||2.5}" ${extra||""}/>`;
+
+const ANIMS = {};
+
+/* 1. Trajet de l'urine et miction */
+ANIMS.anat = [{t:"Le trajet de l'urine et la miction", svg:()=>{
+  const V=[0.05,0.05,0.05,0.05,0.05,0.45,0.9,0.5,0.12];
+  return `<svg viewBox="0 0 640 380" role="img" aria-label="Trajet de l'urine du rein à l'urètre">${anDefs("aA")}
+  <clipPath id="vcl"><ellipse cx="480" cy="270" rx="68" ry="54"/></clipPath>
+  <path d="M90,30 C30,30 14,110 14,160 C14,220 40,290 100,290 C160,290 190,250 172,215 C160,192 160,130 172,108 C190,72 160,30 90,30 Z" style="fill:var(--cor);stroke:var(--rein);stroke-width:2.5"/>
+  <text x="40" y="22" style="font-size:12px;font-weight:700">Rein (coupe)</text>
+  <path d="M30,120 L30,200 L112,160 Z" style="fill:var(--med)" data-h="0"/>
+  <text x="34" y="164" style="font-size:10px">pyramide</text>
+  <circle cx="112" cy="160" r="4" style="fill:var(--rein)" data-h="0"/>
+  <ellipse cx="124" cy="160" rx="9" ry="17" style="fill:var(--calyx);stroke:var(--warn);stroke-width:1.5" data-h="1"/>
+  <ellipse cx="144" cy="160" rx="10" ry="26" style="fill:var(--calyx);stroke:var(--warn);stroke-width:1.5" data-h="2"/>
+  <path d="M152,134 Q188,148 198,182 L186,190 Q168,180 152,186 Z" style="fill:var(--calyx);stroke:var(--warn);stroke-width:1.5" data-h="3"/>
+  <path d="M192,188 C220,240 280,262 350,266 C380,268 400,264 418,258" style="fill:none;stroke:var(--warn);stroke-width:7;stroke-linecap:round" data-h="4"/>
+  <path class="fl" d="M192,188 C220,240 280,262 350,266 C380,268 400,264 418,258" style="fill:none;stroke:var(--filtrat);stroke-width:3" data-only="4"/>
+  <g data-tf="none|none|none|none|none|none|none|scale(0.9)|scale(1)" style="transform-box:fill-box;transform-origin:50% 50%">
+   <g clip-path="url(#vcl)"><rect x="410" y="214" width="140" height="112" style="fill:var(--calyx);transform-box:fill-box;transform-origin:50% 100%" data-tf="${V.map(v=>`scaleY(${v})`).join("|")}"/></g>
+   <ellipse cx="480" cy="270" rx="68" ry="54" style="fill:none;stroke:var(--rein)" data-st="stroke-width=4|4|4|4|4|4|4|10|4" data-h="7"/>
+  </g>
+  <rect x="466" y="322" width="28" height="58" style="fill:var(--calyx);opacity:.6"/>
+  <rect x="460" y="324" width="20" height="8" rx="2" style="fill:var(--good)" data-tf="none|none|none|none|none|none|none|translateX(-9px)|translateX(-9px)"/>
+  <rect x="480" y="324" width="20" height="8" rx="2" style="fill:var(--good)" data-tf="none|none|none|none|none|none|none|translateX(9px)|translateX(9px)"/>
+  <rect x="460" y="350" width="20" height="8" rx="2" style="fill:var(--rein)" data-tf="none|none|none|none|none|none|none|translateX(-9px)|translateX(-9px)"/>
+  <rect x="480" y="350" width="20" height="8" rx="2" style="fill:var(--rein)" data-tf="none|none|none|none|none|none|none|translateX(9px)|translateX(9px)"/>
+  <g style="font-size:11px">
+   <text x="512" y="331" data-h="7">sph. interne (lisse)</text>
+   <text x="512" y="357" data-h="7">sph. externe (strié)</text>
+   <text x="560" y="230">vessie</text><text x="560" y="244" style="font-size:10px">(détrusor)</text>
+   <text x="270" y="290" data-s="4">uretère 25–30 cm</text>
+   <text x="300" y="205" data-only="5" style="font-weight:700">entrée oblique = anti-reflux</text>
+   <text x="70" y="104" data-only="0" style="font-weight:700">papille</text>
+   <text x="100" y="128" data-only="1" style="font-weight:700">petit calice</text>
+   <text x="130" y="122" data-only="2" style="font-weight:700">grand calice</text>
+   <text x="200" y="140" data-only="3" style="font-weight:700">bassinet</text>
+   <text x="410" y="200" data-only="6" style="font-weight:700">250–350 mL : besoin d'uriner</text>
+   <text x="510" y="376" data-only="8" style="font-weight:700">urètre → extérieur</text>
+  </g>
+  ${anDot([[112,160],[124,160],[144,160],[176,170],[300,262],[440,262],[480,278],[480,326],[480,372]],"var(--filtrat)",7)}
+  </svg>`;},
+ steps:["Le canal collecteur déverse l'urine au sommet de la pyramide de Malpighi : la <b>papille rénale</b>.",
+  "Elle tombe dans un <b>petit calice</b>, 1re partie des voies excrétrices.",
+  "Les petits calices se réunissent en <b>grands calices</b> (2 à 3 par rein).",
+  "Les grands calices forment le <b>bassinet</b>, entonnoir à fibres musculaires lisses, dans le sinus. Il sort par le <b>hile</b>.",
+  "L'<b>uretère</b> (25–30 cm) la descend par <b>péristaltisme</b> (contractions successives), pas seulement par gravité.",
+  "Il traverse la paroi de la vessie <b>obliquement</b> : mécanisme <b>anti-reflux</b>. La vessie (réservoir) se remplit.",
+  "Vers <b>250–350 mL</b> : sensation de besoin d'uriner. Capacité fonctionnelle : 300–500 mL.",
+  "Miction : le <b>détrusor</b> se contracte, puis les <b>sphincters</b> se relâchent : interne (lisse, involontaire), externe (strié, volontaire).",
+  "L'urine sort par l'<b>urètre</b> : 18–20 cm chez l'homme, 3–4 cm chez la femme."]}];
+
+/* 2. Néphron */
+ANIMS.nephron = [{t:"Le voyage du filtrat dans le néphron", svg:()=>{
+  const seg=(d,h)=>`<path d="${d}" style="fill:none;stroke:var(--filtrat);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:.85" data-h="${h}"/>`;
+  const L1=["Glomérule + capsule","TCP (proximal)","Anse descendante","Anse (boucle)","Anse ascendante","TCD (distal)","Tube collecteur","Vers la papille"];
+  const L2=["Filtration → urine primitive","Réabsorption MAJEURE :","Échanges d'eau","Concentration des urines","Échanges d'électrolytes (Na⁺)","Ajustements fins des ions","Réabsorption finale de l'eau","Urine définitive"];
+  const L3=["(sans protéines ni cellules)","eau, Na⁺, glucose, AA, HCO₃⁻","","","","","ADH (eau), aldostérone (Na⁺/K⁺)","→ calices → bassinet"];
+  return `<svg viewBox="0 0 640 360" role="img" aria-label="Néphron">
+  <rect x="0" y="0" width="440" height="170" style="fill:var(--cor);opacity:.45"/><rect x="0" y="170" width="440" height="190" style="fill:var(--med);opacity:.3"/>
+  <text x="8" y="160" style="font-size:11px;font-weight:700">CORTEX</text><text x="8" y="186" style="font-size:11px;font-weight:700">MÉDULLAIRE</text>
+  <line x1="20" y1="40" x2="66" y2="62" style="stroke:var(--art);stroke-width:5"/><line x1="66" y1="80" x2="20" y2="104" style="stroke:var(--art);stroke-width:4"/>
+  <circle cx="84" cy="72" r="30" style="fill:var(--surface);stroke:var(--filtrat);stroke-width:3" data-h="0"/>
+  <circle cx="80" cy="66" r="7" style="fill:var(--art)"/><circle cx="92" cy="72" r="7" style="fill:var(--art)"/><circle cx="80" cy="80" r="7" style="fill:var(--art)"/>
+  ${seg("M112,64 C135,30 150,100 175,64 C195,34 210,100 232,70",1)}
+  ${seg("M232,70 C244,92 248,112 248,140 L248,290",2)}
+  ${seg("M248,290 C248,328 290,328 290,290",3)}
+  ${seg("M290,290 L290,140",4)}
+  ${seg("M290,140 C290,108 325,122 335,96 C348,62 378,104 398,78",5)}
+  ${seg("M398,78 C414,72 420,88 420,108 L420,350",6)}
+  <g style="font-size:10px"><text x="150" y="30">TCP</text><text x="200" y="230">desc.</text><text x="298" y="230">asc.</text><text x="335" y="60">TCD</text><text x="428" y="250">collecteur</text></g>
+  <g data-only="1">${anArrow("aN",175,84,175,132,"var(--good)","",2.5)}${anArrow("aN",200,84,200,132,"var(--good)","",2.5)}<text x="140" y="146" style="font-size:10px;font-weight:700">→ sang (≈ 65 % Na⁺/eau)</text></g>
+  <g data-only="2">${anArrow("aN",248,200,212,200,"var(--filtrat)","",2.5)}<text x="186" y="194" style="font-size:10px;font-weight:700">eau</text></g>
+  <g data-only="4">${anArrow("aN",290,200,328,200,"var(--warn)","",2.5)}<text x="306" y="194" style="font-size:10px;font-weight:700">Na⁺</text></g>
+  <g data-only="5">${anArrow("aN",340,104,362,140,"var(--warn)","",2.5)}<text x="352" y="156" style="font-size:10px;font-weight:700">Na⁺, Ca²⁺ (PTH)</text></g>
+  <g data-only="6">${anArrow("aN",420,200,396,200,"var(--filtrat)","",2.5)}<text x="350" y="196" style="font-size:10px;font-weight:700">eau (ADH)</text></g>
+  ${anDefs("aN")}
+  <rect x="452" y="20" width="182" height="110" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
+  <text x="462" y="44" style="font-size:12px;font-weight:700;fill:var(--rein) !important" data-txt="${L1.join("|")}"></text>
+  <text x="462" y="70" style="font-size:11px" data-txt="${L2.join("|")}"></text>
+  <text x="462" y="90" style="font-size:10px" data-txt="${L3.join("|")}"></text>
+  <text x="462" y="118" style="font-size:10px;fill:var(--muted) !important">1 million de néphrons / rein</text>
+  ${anDot([[84,72],[175,64],[248,220],[269,318],[290,200],[340,96],[420,240],[420,345]],"var(--warn)",8)}
+  </svg>`;},
+ steps:["Le <b>glomérule</b> filtre le sang : l'eau et les petites molécules passent dans la <b>capsule de Bowman</b> → urine primitive. Protéines et cellules restent dans le sang.",
+  "Le <b>TCP</b> (cortex) fait la <b>réabsorption majeure</b> : eau, Na⁺, glucose, acides aminés, HCO₃⁻ retournent au sang.",
+  "L'<b>anse de Henlé</b> plonge dans la médullaire (segment droit) : échanges d'<b>eau</b>.",
+  "Au fond de l'anse, le filtrat fait demi-tour : l'anse sert à la <b>concentration des urines</b>.",
+  "Branche ascendante : échanges d'<b>électrolytes</b> (≈ 25 % du Na⁺ réabsorbé ici).",
+  "Le <b>TCD</b> revient dans le cortex : <b>ajustements fins</b> de la composition (ions ; Ca²⁺ sous PTH).",
+  "Le <b>tube collecteur</b> fait la <b>réabsorption finale de l'eau sous ADH</b> ; l'aldostérone y règle Na⁺ et K⁺.",
+  "L'urine définitive arrive à la <b>papille</b>, puis aux calices. Tous les glomérules sont dans le cortex ; la médullaire ne contient que des segments droits."]}];
+
+/* 3. Vascularisation + AJG */
+ANIMS.vasc = [{t:"Le trajet du sang dans le rein", svg:()=>{
+  const top=[["Aorte",50],["A. rénale",135],["Segmentaires",220],["Interlobaires",305],["Arquées",390],["Interlobulaires",475],["Afférente",560]];
+  const bot=[["Efférente",560],["Capill. / vasa recta",462],["V. interlobul.",364],["V. arquées",280],["V. interlobaires",196],["V. rénale",112],["V. cave inf.",40]];
+  const H=[[0,1],[2,3],[4],[5,6],[],[7,8],[9,10,11,12,13]];
+  const hl=k=>H.map((a,i)=>a.includes(k)?i:-1).filter(i=>i>=0).join(",")||"99";
+  const node=(lab,x,y,col,k,w)=>`<g data-h="${hl(k)}"><rect x="${x-(w||40)}" y="${y-15}" width="${(w||40)*2}" height="30" rx="8" style="fill:var(--surface);stroke:${col};stroke-width:2"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font-size:10px;font-weight:700">${lab}</text></g>`;
+  return `<svg viewBox="0 0 640 300" role="img" aria-label="Vascularisation du rein">
+  <path d="M50,60 L560,60 C610,60 610,150 600,150 C610,150 610,240 560,240" style="fill:none;stroke:var(--art);stroke-width:6;opacity:.5"/>
+  <path d="M560,240 L40,240" style="fill:none;stroke:var(--vein);stroke-width:6;opacity:.5"/>
+  ${top.map((n,k)=>node(n[0],n[1],60,"var(--art)",k)).join("")}
+  <g data-h="4"><circle cx="598" cy="150" r="26" style="fill:var(--rein-soft);stroke:var(--art);stroke-width:2.5"/><text x="598" y="147" text-anchor="middle" style="font-size:9px;font-weight:700">Glomérule</text><text x="598" y="159" text-anchor="middle" style="font-size:8px">1er réseau</text></g>
+  ${bot.map((n,k)=>node(n[0],n[1],240,k<1?"var(--art)":k<2?"var(--med)":"var(--vein)",k+7,k===1?50:40)).join("")}
+  <g style="font-size:10px">
+   <text x="20" y="112" data-only="0" style="font-weight:700">20–25 % du débit cardiaque ≈ 1,1–1,2 L/min</text>
+   <text x="160" y="112" data-only="1" style="font-weight:700">interlobaires : entre les pyramides</text>
+   <text x="300" y="112" data-only="2" style="font-weight:700">arquées : jonction cortico-médullaire</text>
+   <text x="300" y="112" data-only="3" style="font-weight:700">interlobulaires : remontent dans le cortex</text>
+   <text x="300" y="140" data-only="4" style="font-weight:700">capillaires ENTRE 2 artérioles</text><text x="300" y="156" data-only="4" style="font-weight:700">→ pression élevée → filtration</text>
+   <text x="300" y="190" data-only="5" style="font-weight:700">corticaux : péritubulaires · juxtamédullaires : vasa recta</text>
+   <text x="40" y="200" data-only="6" style="font-weight:700">retour veineux → veine cave inférieure</text>
+  </g>
+  ${anDot([[92,38],[262,38],[390,38],[518,38],[598,150],[462,268],[40,268]],"var(--art)",8)}
+  </svg>`;},
+ steps:["L'<b>aorte abdominale</b> donne l'<b>artère rénale</b> : les reins reçoivent 20 à 25 % du débit cardiaque.",
+  "Artère rénale → <b>artères segmentaires</b> → <b>interlobaires</b>, qui cheminent <b>entre les pyramides</b>.",
+  "Les <b>artères arquées</b> suivent la <b>jonction cortico-médullaire</b>.",
+  "Les <b>artères interlobulaires</b> remontent dans le cortex et donnent les <b>artérioles afférentes</b>.",
+  "1er réseau : <b>capillaires glomérulaires</b>, placés <b>entre deux artérioles</b> (afférente et efférente) → pression hydrostatique élevée → filtration.",
+  "L'<b>artériole efférente</b> donne le 2e réseau : <b>capillaires péritubulaires</b> (néphrons corticaux) ou <b>vasa recta</b> (néphrons juxtamédullaires).",
+  "Drainage : veines interlobulaires → arquées → interlobaires → <b>veine rénale</b> → <b>veine cave inférieure</b>."]},
+ {t:"L'appareil juxtaglomérulaire en action", svg:()=>`<svg viewBox="0 0 640 320" role="img" aria-label="Appareil juxtaglomérulaire">${anDefs("aJ")}
+  <circle cx="360" cy="160" r="88" style="fill:var(--surface);stroke:var(--filtrat);stroke-width:3"/>
+  <circle cx="360" cy="160" r="64" style="fill:var(--rein-soft);stroke:var(--art);stroke-width:2"/>
+  <text x="360" y="164" text-anchor="middle" style="font-size:12px;font-weight:700">Glomérule</text>
+  <path d="M40,60 C140,70 220,110 290,140" style="fill:none;stroke:var(--art);stroke-width:16;stroke-linecap:round"/>
+  <path d="M290,182 C220,212 140,252 40,262" style="fill:none;stroke:var(--art);stroke-linecap:round" data-st="stroke-width=12|12|12|12|12|12|6"/>
+  <text x="60" y="46" style="font-size:11px;font-weight:700">artériole afférente</text><text x="60" y="290" style="font-size:11px;font-weight:700">artériole efférente</text>
+  <rect x="40" y="150" width="200" height="22" rx="11" style="fill:var(--filtrat-soft);stroke:var(--filtrat)"/>
+  <text x="60" y="165" style="font-size:10px">tubule distal</text>
+  <rect x="204" y="150" width="36" height="22" rx="6" style="fill:var(--filtrat)" data-h="2,4"/>
+  <circle cx="236" cy="113" r="7" style="fill:var(--warn)" data-h="1,5"/><circle cx="254" cy="121" r="7" style="fill:var(--warn)" data-h="1,5"/><circle cx="272" cy="129" r="7" style="fill:var(--warn)" data-h="1,5"/>
+  <g data-h="3"><circle cx="262" cy="160" r="5" style="fill:var(--med)"/><circle cx="274" cy="152" r="5" style="fill:var(--med)"/><circle cx="274" cy="168" r="5" style="fill:var(--med)"/></g>
+  <g style="font-size:11px;font-weight:700">
+   <text x="200" y="96" data-only="1">cellules granulaires → rénine</text>
+   <text x="50" y="142" data-only="2">macula densa : mesure le NaCl</text>
+   <text x="50" y="142" data-only="3">lacis : communication</text>
+  </g>
+  <g data-only="4"><path d="M250,10 l12,10 l-12,10 l12,10" style="fill:none;stroke:var(--rein);stroke-width:2.5"/><text x="270" y="28" style="font-size:11px;font-weight:700">sympathique</text>
+   <text x="460" y="40" style="font-size:12px;font-weight:700;fill:var(--bad) !important">↓ PA · ↓ volémie · ↓ NaCl</text>${anArrow("aJ",222,148,240,128,"var(--filtrat)","",2.5)}</g>
+  ${[0,1,2,3,4].map(k=>anDot([[254,121],[254,121],[254,121],[254,121],[254,121],[130-k*18,74-k*4+ (k%2)*10],[130-k*18,74-k*4+(k%2)*10]],"var(--warn)",5,"",`data-s="5"`)).join("")}
+  <g data-s="5"><text x="40" y="112" style="font-size:12px;font-weight:700;fill:var(--warn) !important">rénine → sang</text></g>
+  <g data-only="6"><rect x="440" y="250" width="196" height="62" rx="8" style="fill:var(--surface);stroke:var(--line)"/><text x="450" y="270" style="font-size:10px">angiotensinogène → angiotensine I</text><text x="450" y="285" style="font-size:10px">→ (ECA) → angiotensine II</text><text x="450" y="300" style="font-size:10px;font-weight:700">efférente contractée : DFG maintenu</text></g>
+  </svg>`,
+ steps:["L'<b>AJG</b> se trouve au pôle vasculaire, là où le <b>tubule distal</b> du même néphron touche les artérioles afférente et efférente.",
+  "<b>Cellules granulaires</b> : cellules musculaires modifiées de l'<b>artériole afférente</b>, elles <b>produisent la rénine</b>.",
+  "<b>Macula densa</b> : cellules du tubule distal qui <b>détectent la concentration de NaCl</b>.",
+  "<b>Lacis</b> (cellules mésangiales extraglomérulaires) : assure la communication entre les structures de l'AJG.",
+  "Signal : ↓ pression artérielle, ↓ volémie, ↓ NaCl à la macula densa, ou stimulation <b>sympathique</b>.",
+  "Les cellules granulaires libèrent la <b>rénine</b> dans le sang : c'est l'enzyme qui déclenche le SRAA.",
+  "Rénine → angiotensine I → (ECA) → <b>angiotensine II</b> : vasoconstriction de l'<b>efférente</b> → DFG maintenu, puis aldostérone."]}];
+
+/* 4. Liquides */
+ANIMS.liquides = [{t:"Où va l'eau ? La déshydratation", svg:()=>{
+  const F=(vals)=>vals.map(v=>`scaleY(${v})`).join("|");
+  const tank=(x,w,lab,vol,fv)=>`<rect x="${x}" y="70" width="${w}" height="190" rx="8" style="fill:var(--surface);stroke:var(--line);stroke-width:2"/>
+   <rect x="${x+3}" y="73" width="${w-6}" height="184" rx="6" style="fill:var(--filtrat-soft);transform-box:fill-box;transform-origin:50% 100%" data-tf="${F(fv)}"/>
+   <text x="${x+w/2}" y="62" text-anchor="middle" style="font-size:12px;font-weight:700">${lab}</text><text x="${x+w/2}" y="280" text-anchor="middle" style="font-size:11px">${vol}</text>`;
+  const ions=(x0,x1,n,lab,col,extra)=>Array.from({length:n},(_,i)=>`<text x="${x0+((i*37)%(x1-x0))}" y="${110+((i*53)%130)}" style="font-size:10px;font-weight:700;fill:${col} !important" ${extra||""}>${lab}</text>`).join("");
+  return `<svg viewBox="0 0 640 330" role="img" aria-label="Compartiments liquidiens">${anDefs("aL")}
+  ${tank(20,280,"LIC (40 %)","≈ 28 L",[.85,.85,.85,.68,.68,.85])}
+  ${tank(330,150,"Interstitiel (15 %)","≈ 11 L",[.85,.85,.62,.76,.76,.85])}
+  ${tank(500,110,"Plasma (5 %)","≈ 3 L",[.85,.85,.55,.72,.72,.85])}
+  ${ions(40,280,9,"K⁺","var(--good)")}${ions(345,460,4,"Na⁺","var(--warn)")}${ions(512,590,3,"Na⁺","var(--warn)")}
+  ${ions(368,470,4,"Na⁺","var(--warn)",`data-only="2,3,4" transform="translate(4,22)"`)}${ions(530,598,3,"Na⁺","var(--warn)",`data-only="2,3,4" transform="translate(-6,22)"`)}
+  <line x1="315" y1="60" x2="315" y2="270" style="stroke:var(--ink);stroke-width:3;stroke-dasharray:6 4" data-h="1"/>
+  <line x1="490" y1="60" x2="490" y2="270" style="stroke:var(--rein);stroke-width:3;stroke-dasharray:2 4" data-h="1"/>
+  <g data-only="1" style="font-size:10px;font-weight:700"><text x="230" y="300">membrane cellulaire : osmotique</text><text x="420" y="316">paroi capillaire : hydrostatique</text></g>
+  <text x="20" y="24" style="font-size:13px;font-weight:700" data-txt="Eau totale : 60 % du poids ≈ 42 L|Deux barrières, deux forces|Perte d'eau : osmolarité du LEC ↑|L'eau sort des cellules (osmose)|Osmorécepteurs → soif + ADH|Eau bue + eau réabsorbée : équilibre retrouvé"></text>
+  <g data-only="2"><text x="460" y="24" style="font-size:12px;font-weight:700;fill:var(--bad) !important">sueur, pertes</text>${anArrow("aL",555,40,555,10,"var(--bad)")}</g>
+  <g data-only="3">${anArrow("aL",250,160,350,160,"var(--filtrat)","",3)}${anArrow("aL",250,200,350,200,"var(--filtrat)","",3)}<text x="226" y="150" style="font-size:11px;font-weight:700">H₂O</text></g>
+  <g data-only="4"><rect x="370" y="6" width="262" height="36" rx="8" style="fill:var(--warn-soft);stroke:var(--warn)"/><text x="380" y="29" style="font-size:11px;font-weight:700">hypothalamus → soif + ADH (hypophyse post.)</text></g>
+  <g data-only="5">${anArrow("aL",600,40,600,72,"var(--filtrat)","",3)}<text x="470" y="52" style="font-size:11px;font-weight:700">boire + ADH</text></g>
+  </svg>`;},
+ steps:["L'<b>eau totale</b> = 60 % du poids (≈ 42 L) : <b>LIC</b> 40 % (28 L, cation K⁺) et <b>LEC</b> 20 % (14 L, cation Na⁺) = interstitiel (11 L) + plasma (3 L).",
+  "Deux barrières : la <b>membrane cellulaire</b> (échanges LIC ↔ LEC par <b>pression osmotique</b>) et la <b>paroi capillaire</b> (plasma ↔ interstitiel par <b>pression hydrostatique</b>).",
+  "Déshydratation : on perd de l'eau, le Na⁺ du LEC est plus concentré → <b>osmolarité plasmatique ↑</b>.",
+  "Par <b>osmose</b>, l'eau sort des cellules vers le LEC (plus concentré) : le LIC diminue aussi.",
+  "Les <b>osmorécepteurs de l'hypothalamus</b> déclenchent la <b>soif</b> (↑ entrées) et la libération d'<b>ADH</b> par l'hypophyse postérieure (↓ sorties).",
+  "On boit et le <b>tube collecteur</b> réabsorbe l'eau (aquaporines) : volumes et osmolarité redeviennent normaux → <b>rétrocontrôle négatif</b>, l'ADH baisse."]}];
+
+/* 5. Formation de l'urine */
+ANIMS.urine = [{t:"Filtration, réabsorption, sécrétion, excrétion", svg:()=>{
+  const P={eau1:[[80,96],[200,110],[240,220],[240,220],[240,220]], eau2:[[96,110],[214,104],[330,110],[400,110],[612,104]],
+   na1:[[72,112],[228,116],[262,222],[262,222],[262,222]], na2:[[102,92],[242,110],[350,116],[420,116],[626,116]],
+   glu:[[88,122],[186,120],[210,222],[210,222],[210,222]], ur:[[66,98],[256,104],[300,104],[380,104],[600,118]],
+   pro:[[86,104],[96,110],[86,104],[86,104],[86,104]], glo:[[100,124],[110,118],[100,124],[100,124],[100,124]],
+   h:[[460,220],[460,220],[460,220],[460,112],[596,96]], k:[[500,220],[500,220],[500,220],[500,112],[622,96]]};
+  const C={eau1:["var(--vein)","H₂O",8],eau2:["var(--vein)","H₂O",8],na1:["var(--warn)","Na",8],na2:["var(--warn)","Na",8],glu:["var(--good)","G",8],ur:["#7A4FA0","U",8],pro:["var(--muted)","Pr",10],glo:["var(--art)","GR",10],h:["var(--rein)","H⁺",8],k:["#B07A00","K⁺",8]};
+  return `<svg viewBox="0 0 640 330" role="img" aria-label="Les 4 étapes de la formation de l'urine">${anDefs("aU")}
+  <circle cx="88" cy="110" r="58" style="fill:var(--surface);stroke:var(--filtrat);stroke-width:3"/>
+  <circle cx="88" cy="110" r="36" style="fill:var(--rein-soft);stroke:var(--art);stroke-width:2" data-h="1"/>
+  <text x="40" y="186" style="font-size:10px;font-weight:700">glomérule + capsule</text>
+  <rect x="146" y="88" width="490" height="42" rx="20" style="fill:var(--filtrat-soft);stroke:var(--filtrat);stroke-width:2"/>
+  <text x="160" y="80" style="font-size:10px;font-weight:700">TUBULE (filtrat)</text>
+  <rect x="150" y="200" width="440" height="42" rx="20" style="fill:var(--rein-soft);stroke:var(--art);stroke-width:2"/>
+  <text x="160" y="262" style="font-size:10px;font-weight:700">capillaire péritubulaire (sang)</text>
+  <g data-only="2">${anArrow("aU",230,136,230,194,"var(--good)","",3)}${anArrow("aU",260,136,260,194,"var(--good)","",3)}<text x="276" y="170" style="font-size:11px;font-weight:700;fill:var(--good) !important">RÉABSORPTION (surtout TCP)</text></g>
+  <g data-only="3">${anArrow("aU",470,194,470,136,"var(--rein)","",3)}${anArrow("aU",510,194,510,136,"var(--rein)","",3)}<text x="330" y="170" style="font-size:11px;font-weight:700;fill:var(--rein) !important">SÉCRÉTION (TCD, collecteur)</text></g>
+  <g data-only="1"><text x="160" y="160" style="font-size:11px;font-weight:700;fill:var(--filtrat) !important">FILTRATION : protéines et cellules restent</text></g>
+  <g data-only="4"><text x="420" y="160" style="font-size:11px;font-weight:700">EXCRÉTION → voies urinaires</text></g>
+  <text x="420" y="30" style="font-size:13px;font-weight:700" data-txt="Sang qui arrive|Filtré : ≈ 180 L/jour|Réabsorbé : ≈ 99 % de l'eau|Sécrété : H⁺, K⁺, médicaments|Urine : 1–2 L/jour"></text>
+  ${Object.keys(P).map(k=>anDot(P[k],C[k][0],C[k][2],C[k][1])).join("")}
+  <g style="font-size:10px" transform="translate(10,292)">${[["var(--vein)","eau"],["var(--warn)","Na⁺"],["var(--good)","glucose"],["#7A4FA0","urée"],["var(--muted)","protéine"],["var(--art)","globule"],["var(--rein)","H⁺"],["#B07A00","K⁺"]].map((c,i)=>`<circle cx="${i*78+6}" cy="0" r="5" style="fill:${c[0]}"/><text x="${i*78+14}" y="4">${c[1]}</text>`).join("")}</g>
+  </svg>`;},
+ steps:["Le sang arrive au glomérule avec de l'eau, du Na⁺, du glucose, de l'urée, des <b>protéines</b> et des <b>cellules</b>.",
+  "<b>Filtration</b> (sang → capsule) : sous la pression hydrostatique, l'eau et les petites molécules passent. <b>Protéines et globules restent</b> dans le sang. ≈ 180 L de filtrat par jour.",
+  "<b>Réabsorption</b> (filtrat → sang) : elle <b>débute au TCP</b>. Le glucose est réabsorbé en totalité, ainsi que ≈ 99 % de l'eau et la majorité du Na⁺.",
+  "<b>Sécrétion</b> (sang → filtrat) : surtout au TCD et au collecteur, H⁺, K⁺, médicaments et toxines sont ajoutés au filtrat. Elle se fait <b>en parallèle</b> de la réabsorption.",
+  "<b>Excrétion</b> : l'urine définitive (1–2 L/j) part vers les voies urinaires : riche en déchets (urée) et ions en excès, sans glucose ni protéines."]}];
+
+/* 6. Régulation du DFG */
+ANIMS.regdfg = [{t:"Les « robinets » du glomérule", svg:()=>{
+  const af=[18,10,10,9,18,26], ef=[14,14,14,9,8,10];
+  return `<svg viewBox="0 0 640 300" role="img" aria-label="Artérioles et DFG">
+  <text x="20" y="30" style="font-size:14px;font-weight:700;fill:var(--rein) !important" data-txt="État de base|↑ PA → mécanisme myogénique|↑ NaCl à la macula densa|Système sympathique (stress, hémorragie)|Angiotensine II (SRAA)|ANP (hypervolémie)"></text>
+  <path d="M30,150 L250,150" style="fill:none;stroke:var(--art);stroke-linecap:round" data-st="stroke-width=${af.join("|")}"/>
+  <path class="fl" d="M30,150 L250,150" style="fill:none;stroke:#fff;stroke-width:2;opacity:.8"/>
+  <circle cx="320" cy="150" r="66" style="fill:var(--surface);stroke:var(--filtrat);stroke-width:3"/>
+  <circle cx="320" cy="150" r="46" style="stroke:var(--art);stroke-width:2" data-st="fill=var(--rein-soft)|var(--rein-soft)|var(--rein-soft)|var(--sunk)|var(--med)|var(--med)"/>
+  <path d="M390,150 L610,150" style="fill:none;stroke:var(--art);stroke-linecap:round" data-st="stroke-width=${ef.join("|")}"/>
+  <text x="40" y="196" style="font-size:11px;font-weight:700">AFFÉRENTE (entrée)</text><text x="460" y="196" style="font-size:11px;font-weight:700">EFFÉRENTE (sortie)</text>
+  <text x="320" y="146" text-anchor="middle" style="font-size:10px">pression</text><text x="320" y="160" text-anchor="middle" style="font-size:12px;font-weight:700" data-txt="normale|stable|stable|↓|↑|↑"></text>
+  <g data-h="1,2,3,5"><text x="110" y="128" style="font-size:12px;font-weight:700" data-txt="normale|CONTRACTÉE|CONTRACTÉE|CONTRACTÉE|normale|DILATÉE"></text></g>
+  <g data-h="3,4,5"><text x="460" y="128" style="font-size:12px;font-weight:700" data-txt="normale|normale|normale|CONTRACTÉE|CONTRACTÉE|CONTRACTÉE"></text></g>
+  <rect x="40" y="240" width="560" height="16" rx="8" style="fill:var(--sunk)"/>
+  <rect x="40" y="240" width="460" height="16" rx="8" style="fill:var(--filtrat);transform-box:fill-box;transform-origin:0 50%" data-tf="scaleX(1)|scaleX(1)|scaleX(1)|scaleX(0.6)|scaleX(1)|scaleX(1.18)"/>
+  <text x="40" y="280" style="font-size:12px;font-weight:700" data-txt="DFG ≈ 120 mL/min|DFG stable (autorégulation)|DFG ramené à sa valeur de base|DFG ↓ : on garde eau et Na⁺ (+ rénine)|DFG maintenu malgré la ↓ de débit|DFG ↑ → natriurèse + diurèse"></text>
+  </svg>`;},
+ steps:["Le DFG dépend du <b>diamètre des deux artérioles</b> : l'<b>afférente</b> (entrée) et l'<b>efférente</b> (sortie) encadrent le glomérule.",
+  "<b>Intrinsèque – myogénique</b> : si la PA monte, l'artériole <b>afférente se contracte</b> → le flux est limité, le DFG reste stable (si la PA baisse, elle se relâche).",
+  "<b>Intrinsèque – rétrocontrôle tubuloglomérulaire</b> : la <b>macula densa</b> détecte trop de NaCl → <b>constriction de l'afférente</b> → DFG ramené à sa valeur de base.",
+  "<b>Extrinsèque – sympathique</b> (stress, hémorragie) : vasoconstriction des artérioles → <b>↓ DFG</b> pour limiter les pertes d'eau et de Na⁺, et ↑ rénine.",
+  "<b>Extrinsèque – angiotensine II</b> : constriction <b>sélective de l'efférente</b> → ↑ pression glomérulaire → <b>DFG maintenu</b>.",
+  "<b>Extrinsèque – ANP</b> : <b>dilatation de l'afférente</b> + <b>constriction de l'efférente</b> → ↑ DFG, et ↓ réabsorption de Na⁺ → natriurèse et diurèse."]}];
+
+/* 7. Estimation du DFG */
+ANIMS.dfg = [{t:"La clairance et les stades du DFG", svg:()=>{
+  const lane=(y,lab)=>`<circle cx="70" cy="${y}" r="22" style="fill:var(--rein-soft);stroke:var(--filtrat);stroke-width:2"/><rect x="92" y="${y-10}" width="380" height="20" rx="10" style="fill:var(--filtrat-soft);stroke:var(--filtrat)"/><rect x="92" y="${y+18}" width="380" height="12" rx="6" style="fill:var(--rein-soft)"/><text x="10" y="${y-28}" style="font-size:12px;font-weight:700">${lab}</text>`;
+  const st=[["≥ 90",0,90,"var(--good)"],["60–89",90,60,"#8BBF5A"],["30–59",150,60,"var(--warn)"],["15–29",210,60,"#D9752B"],["< 15",270,40,"var(--bad)"]];
+  return `<svg viewBox="0 0 640 330" role="img" aria-label="Clairance">
+  <g data-until="4">
+  ${lane(60,"Inuline")}${lane(140,"Créatinine")}${lane(220,"Glucose")}
+  ${anDot([[70,60],[150,60],[300,60],[300,60],[462,60]],"var(--filtrat)",7)}
+  ${anDot([[70,140],[150,140],[260,140],[300,140],[458,140]],"#7A4FA0",7)}
+  ${anDot([[330,164],[330,164],[330,164],[330,140],[474,140]],"#7A4FA0",6,"",`data-s="3"`)}
+  ${anDot([[70,220],[150,220],[200,220],[200,220],[200,244]],"var(--good)",7)}
+  <g style="font-size:11px;font-weight:700"><text x="490" y="64" data-s="2">Clairance = DFG réel</text><text x="490" y="78" data-s="2" style="font-weight:400">(référence, recherche)</text>
+  <text x="490" y="144" data-s="3">≈ DFG, mais SURestime</text><text x="490" y="158" data-s="3" style="font-weight:400">(légèrement sécrétée)</text>
+  <text x="490" y="224" data-s="4">Clairance = 0</text><text x="490" y="238" data-s="4" style="font-weight:400">(tout réabsorbé au TCP)</text></g>
+  <text x="200" y="300" style="font-size:13px;font-weight:700">Cl = (U × V) / P</text>
+  </g>
+  <g data-s="5">
+   <text x="40" y="70" style="font-size:14px;font-weight:700">DFG (mL/min/1,73 m²) : lecture du cours</text>
+   ${st.map(s=>`<rect x="${40+s[1]*1.8}" y="120" width="${s[2]*1.8}" height="40" style="fill:${s[3]};opacity:.85"/><text x="${40+s[1]*1.8+6}" y="185" style="font-size:12px;font-weight:700">${s[0]}</text>`).join("")}
+   <g data-tf="${["translate(0px,0px)","translate(0px,0px)","translate(0px,0px)","translate(0px,0px)","translate(0px,0px)","translate(36px,0px)","translate(207px,0px)","translate(342px,0px)","translate(470px,0px)"].join("|")}"><path d="M40,100 l-8,-14 h16 z" style="fill:var(--ink)"/><rect x="38" y="100" width="4" height="64" style="fill:var(--ink)"/></g>
+   <text x="40" y="240" style="font-size:13px;font-weight:700" data-txt="|||||≈ 120 : normal (90–120)|≈ 75 : insuffisance rénale légère|≈ 45 : modérée|≈ 20 : sévère (< 30)"></text>
+  </g>
+  </svg>`;},
+ steps:["La <b>clairance</b> = volume de plasma totalement épuré d'une substance par minute : <b>Cl = U × V / P</b>. On compare 3 substances.",
+  "Toutes les trois sont <b>librement filtrées</b> au glomérule.",
+  "L'<b>inuline</b> n'est ni réabsorbée, ni sécrétée, ni métabolisée : sa clairance = <b>DFG réel</b> (méthode de référence, lourde).",
+  "La <b>créatinine</b> est filtrée mais <b>légèrement sécrétée</b> : on en retrouve un peu plus dans l'urine → elle <b>surestime</b> le DFG.",
+  "Le <b>glucose</b> est réabsorbé en totalité au TCP : sa clairance normale = <b>0</b>.",
+  "Le DFG normal ≈ <b>120–125 mL/min/1,73 m²</b> : normal entre 90 et 120.",
+  "60–89 : insuffisance rénale <b>légère</b>.",
+  "30–59 : insuffisance rénale <b>modérée</b>.",
+  "< 30 : <b>sévère</b> ; < 15 : insuffisance rénale terminale. En pratique : CKD-EPI (référence), MDRD, Cockcroft (doses), cystatine C."]}];
+
+/* 8. Na+, K+, aldostérone */
+ANIMS.ionsab = [{t:"Le Na⁺ réabsorbé le long du tubule", svg:()=>{
+  const segs=[["TCP",40,230,"var(--rein)"],["Anse",270,140,"var(--warn)"],["TCD",410,70,"var(--filtrat)"],["Collecteur",480,120,"var(--good)"]];
+  const N=20, where=i=> i<13?1 : i<18?2 : i<19?3 : 4;
+  const dots=Array.from({length:N},(_,i)=>{ const w=where(i); const pts=[];
+    for(let s=0;s<=4;s++){ if(s>=w){ const sg=segs[w-1]; pts.push([sg[1]+14+((i*23)%(sg[2]-28)), 186+((i*7)%22)]); }
+      else { const sg=segs[s]; pts.push([sg[1]+14+((i*29)%(sg[2]-28)), 96+((i*11)%22)]); } }
+    return anDot(pts,"var(--warn)",6); }).join("");
+  return `<svg viewBox="0 0 640 290" role="img" aria-label="Réabsorption du sodium">
+  ${segs.map((s,k)=>`<rect x="${s[1]}" y="82" width="${s[2]-6}" height="44" rx="12" style="fill:var(--surface);stroke:${s[3]};stroke-width:3" data-h="${k+1}"/><text x="${s[1]+8}" y="76" style="font-size:11px;font-weight:700">${s[0]}</text>`).join("")}
+  <rect x="40" y="172" width="554" height="44" rx="12" style="fill:var(--rein-soft)"/><text x="46" y="236" style="font-size:11px;font-weight:700">sang (réabsorbé)</text>
+  ${dots}
+  <text x="40" y="30" style="font-size:14px;font-weight:700" data-txt="Na⁺ filtré librement (100 %)|TCP : ≈ 65 % réabsorbé|Anse (branche ascendante) : ≈ 25 %|TCD : ≈ 5–8 %|Collecteur : le reste (≈ 3–5 %) : réglage fin"></text>
+  <text x="40" y="52" style="font-size:11px" data-txt="ion principal du LEC : volémie, PA, osmolarité|NHE3 (échangeur Na⁺/H⁺), cotransports, Na⁺/K⁺-ATPase|NKCC2 (Na⁺-K⁺-2Cl⁻), Na⁺/K⁺-ATPase|NCC (Na⁺-Cl⁻), Na⁺/K⁺-ATPase|cellules principales : ENaC · aldostérone ↑ · ANP ↓ → > 99 % réabsorbé"></text>
+  <text x="40" y="270" style="font-size:12px;font-weight:700;fill:var(--rein) !important" data-txt="Moyen : 65 – 25 – 8 – reste"></text>
+  </svg>`;},
+ steps:["Le Na⁺, <b>ion principal du LEC</b> (volémie, pression artérielle, osmolarité), est <b>librement filtré</b>.",
+  "<b>TCP</b> : ≈ <b>65 %</b> réabsorbé (NHE3, cotransports, pompe Na⁺/K⁺-ATPase). L'angiotensine II l'augmente.",
+  "<b>Branche ascendante large de l'anse</b> : ≈ <b>25 %</b> (NKCC2).",
+  "<b>TCD</b> : ≈ <b>5–8 %</b> (NCC).",
+  "<b>Collecteur</b> (cellules principales, ENaC) : le reste. C'est le <b>réglage fin</b> : l'<b>aldostérone</b> augmente la réabsorption (avec sécrétion de K⁺), l'<b>ANP</b> la diminue."]},
+ {t:"L'aldostérone dans la cellule principale", svg:()=>`<svg viewBox="0 0 640 310" role="img" aria-label="Action de l'aldostérone">${anDefs("aO")}
+  <rect x="0" y="0" width="150" height="310" style="fill:var(--filtrat-soft)"/><text x="12" y="22" style="font-size:12px;font-weight:700">Lumière (urine)</text>
+  <rect x="490" y="0" width="150" height="310" style="fill:var(--rein-soft)"/><text x="502" y="22" style="font-size:12px;font-weight:700">Sang</text>
+  <rect x="150" y="40" width="340" height="240" rx="16" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/>
+  <ellipse cx="320" cy="200" rx="62" ry="44" style="fill:var(--sunk);stroke:var(--muted);stroke-width:1.5" data-h="2"/><text x="292" y="236" style="font-size:10px">noyau</text>
+  <circle cx="360" cy="110" r="12" style="fill:none;stroke:var(--rein);stroke-width:2.5" data-h="1"/><text x="376" y="104" style="font-size:10px">récepteur</text><text x="376" y="116" style="font-size:10px">cytoplasmique</text>
+  ${anDot([[600,90],[360,110],[320,190],[320,190],[320,190],[320,190]],"var(--rein)",8,"A")}
+  <path d="M330,170 q10,-10 20,0 t20,0 t20,0" style="fill:none;stroke:var(--good);stroke-width:3" data-s="2" data-tf="none|none|none|translate(-40px,-60px)|translate(-40px,-60px)|translate(-40px,-60px)"/>
+  <text x="380" y="160" style="font-size:10px;font-weight:700" data-only="2">ARNm</text>
+  <g data-s="3">${[0,1,2].map(k=>`<circle cx="${230+k*16}" cy="${92+k*6}" r="5" style="fill:var(--good)"/>`).join("")}<text x="200" y="76" style="font-size:10px;font-weight:700">protéines</text></g>
+  <rect x="142" y="120" width="16" height="22" rx="4" style="fill:var(--warn)"/><text x="160" y="152" style="font-size:9px">ENaC</text>
+  <rect x="142" y="170" width="16" height="22" rx="4" style="fill:var(--warn)" data-s="5"/><rect x="142" y="210" width="16" height="22" rx="4" style="fill:var(--warn)" data-s="5"/>
+  <circle cx="490" cy="200" r="15" style="fill:var(--rein)" data-h="4"/><text x="490" y="204" text-anchor="middle" style="font-size:8px;fill:#fff !important">ATP</text>
+  <circle cx="490" cy="250" r="15" style="fill:var(--rein)" data-s="5"/><text x="490" y="254" text-anchor="middle" style="font-size:8px;fill:#fff !important" data-s="5">ATP</text>
+  <g data-s="4">${anArrow("aO",40,131,200,131,"var(--warn)","",4)}${anArrow("aO",430,190,600,190,"var(--warn)","",4)}${anArrow("aO",600,214,430,214,"var(--good)","",4)}${anArrow("aO",200,260,40,260,"var(--good)","",4)}
+   <text x="40" y="122" style="font-size:11px;font-weight:700">Na⁺ réabsorbé</text><text x="530" y="182" style="font-size:10px;font-weight:700">3 Na⁺</text><text x="530" y="232" style="font-size:10px;font-weight:700">2 K⁺</text><text x="20" y="284" style="font-size:11px;font-weight:700">K⁺ sécrété (ROMK)</text></g>
+  <text x="160" y="300" style="font-size:12px;font-weight:700;fill:var(--rein) !important" data-txt="Stimulus : angiotensine II, hyperkaliémie|1. Fixation au récepteur cytoplasmique|2. Transcription (ARNm)|3. Traduction en protéines|4. Réponse précoce|5. Réponse tardive"></text>
+  </svg>`,
+ steps:["L'<b>aldostérone</b> (zone glomérulée) arrive par le sang ; ses stimuli : <b>angiotensine II</b> et <b>hyperkaliémie</b>.",
+  "Hormone stéroïde : elle entre dans la cellule principale et se fixe sur un <b>récepteur cytoplasmique</b>.",
+  "Le complexe hormone-récepteur déclenche la <b>transcription</b> d'un fragment d'ADN en <b>ARNm</b>.",
+  "L'ARNm est <b>traduit en protéines</b>.",
+  "<b>Réponse précoce</b> : les canaux ENaC restent ouverts plus longtemps, la pompe Na⁺/K⁺-ATPase accélère (3 Na⁺ dehors, 2 K⁺ dedans) → ↑ Na⁺ réabsorbé, ↑ K⁺ sécrété.",
+  "<b>Réponse tardive</b> : synthèse de <b>nouveaux canaux et pompes</b>. Résultat : Na⁺ et eau retenus, <b>kaliémie maintenue normale</b>."]}];
+
+/* 9. Surrénales */
+ANIMS.surr = [{t:"Les zones de la surrénale : Sel, Sucre, Sexe", svg:()=>{
+  const blob=k=>`M${220-170*k},250 C${220-170*k},${250-170*k} ${220-45*k},${250-210*k} 220,${250-210*k} C${220+45*k},${250-210*k} ${220+170*k},${250-170*k} ${220+170*k},250 Z`;
+  return `<svg viewBox="0 0 640 300" role="img" aria-label="Surrénale">
+  <path d="M30,262 C30,246 410,246 410,262 L410,300 L30,300 Z" style="fill:var(--cor);stroke:var(--rein);stroke-width:2"/><text x="200" y="288" style="font-size:11px">rein</text>
+  <path d="${blob(1)}" style="fill:var(--line);stroke:var(--ink);stroke-width:2"/>
+  <path d="${blob(.94)}" style="fill:var(--calyx)" data-h="1"/>
+  <path d="${blob(.82)}" style="fill:var(--fat)" data-h="2"/>
+  <path d="${blob(.5)}" style="fill:var(--med)" data-h="3"/>
+  <path d="${blob(.34)}" style="fill:var(--rein)" data-h="4"/>
+  <g style="font-size:10px;font-weight:700"><text x="350" y="104">glomérulée</text><text x="290" y="140">fasciculée</text><text x="262" y="196">réticulée</text><text x="196" y="236" style="fill:#fff !important">médullo</text></g>
+  <rect x="440" y="40" width="194" height="200" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
+  <text x="452" y="66" style="font-size:13px;font-weight:700;fill:var(--rein) !important" data-txt="Surrénale|Zone glomérulée (10–15 %)|Zone fasciculée (≈ 80 %)|Zone réticulée (5–10 %)|Médullosurrénale"></text>
+  <text x="452" y="96" style="font-size:12px;font-weight:700" data-txt="2 parties : cortex + médullo|Aldostérone = SEL|Cortisol = SUCRE|Androgènes = SEXE|Adrénaline 80 % · NA 20 %"></text>
+  <text x="452" y="122" style="font-size:10px" data-txt="au-dessus de chaque rein|stimuli : angiotensine II,|stimuli : stress, pic matinal,|DHEA, DHEA-S|stress aigu : sympathique"></text>
+  <text x="452" y="138" style="font-size:10px" data-txt="cortex : 3 zones (G-F-R)|hyperkaliémie (ACTH faible)|hypoglycémie|stimulés par l'ACTH|préganglionnaire (acétylcholine)"></text>
+  <text x="452" y="154" style="font-size:10px" data-txt="médullo : catécholamines|→ Na⁺/K⁺, volémie|CRH → ACTH → cortisol|pas de rétrocontrôle spécifique|↑ FC, PA, glycémie"></text>
+  <text x="452" y="170" style="font-size:10px" data-txt="|rétrocontrôle : ↓ angio II|rétrocontrôle négatif|caractères sexuels secondaires|bronchodilatation"></text>
+  <text x="20" y="28" style="font-size:13px;font-weight:700">De l'extérieur vers l'intérieur : G – F – R</text>
+  </svg>`;},
+ steps:["Les surrénales sont posées <b>au-dessus de chaque rein</b> : un <b>cortex</b> (3 zones) et une <b>médullosurrénale</b> (centrale).",
+  "<b>Glomérulée</b> (externe) → <b>aldostérone</b> (minéralocorticoïde) : Na⁺/K⁺ et volémie. Stimuli : angiotensine II, hyperkaliémie ; ACTH faible.",
+  "<b>Fasciculée</b> (≈ 80 %) → <b>cortisol</b> : hyperglycémiant, anti-inflammatoire. Axe CRH → ACTH → cortisol, rétrocontrôle négatif.",
+  "<b>Réticulée</b> (interne) → <b>androgènes</b> surrénaliens (DHEA) : caractères sexuels secondaires modérés.",
+  "<b>Médullosurrénale</b> → <b>adrénaline (80 %)</b> et noradrénaline (20 %), sous contrôle sympathique <b>préganglionnaire</b> : réaction de stress immédiate."]},
+ {t:"Synthèse des catécholamines", svg:()=>{
+  const B=[["Tyrosine",60],["DOPA",180],["Dopamine",300],["Noradrénaline",420],["Adrénaline",555]];
+  return `<svg viewBox="0 0 640 220" role="img" aria-label="Synthèse des catécholamines">${anDefs("aC")}
+  ${B.map((b,k)=>`<g data-s="${k}" data-h="${k}"><rect x="${b[1]-52}" y="70" width="104" height="44" rx="10" style="fill:var(--surface);stroke:var(--rein);stroke-width:2"/><text x="${b[1]}" y="97" text-anchor="middle" style="font-size:12px;font-weight:700">${b[0]}</text></g>`).join("")}
+  ${B.slice(1).map((b,k)=>`<g data-s="${k+1}">${anArrow("aC",B[k][1]+54,92,b[1]-56,92,"var(--rein)")}</g>`).join("")}
+  <text x="472" y="62" style="font-size:11px;font-weight:700" data-s="4">PNMT</text>
+  ${anDot([[60,140],[180,140],[300,140],[420,140],[555,140],[555,140]],"var(--rein)",7)}
+  <g data-s="5" style="font-size:11px"><text x="40" y="182" style="font-weight:700">Stress aigu (peur, douleur, hypoglycémie) → sécrétion immédiate :</text><text x="40" y="200">↑ FC et PA · ↑ glycogénolyse et lipolyse · bronchodilatation · vasoconstriction périphérique</text></g>
+  </svg>`;},
+ steps:["La médullosurrénale (origine neuroectodermique) part d'un acide aminé : la <b>tyrosine</b>.","Tyrosine → <b>DOPA</b> (lévodopa).","DOPA → <b>dopamine</b>.","Dopamine → <b>noradrénaline</b> (≈ 20 % de la sécrétion).","Noradrénaline → <b>adrénaline</b> (≈ 80 %) grâce à l'enzyme <b>PNMT</b>.","Sous stimulation sympathique <b>préganglionnaire</b> : réaction « fight or flight »."]}];
+
+/* 10. Phosphocalcique */
+ANIMS.phosphoca = [{t:"Hypocalcémie : la riposte hormonale", svg:()=>{
+  const lv=[.35,.35,.55,.55,.85,.85,.98,.7];
+  const node=(x,y,lab,h,extra)=>`<g data-h="${h}" ${extra||""}><rect x="${x-58}" y="${y-20}" width="116" height="40" rx="10" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font-size:11px;font-weight:700">${lab}</text></g>`;
+  return `<svg viewBox="0 0 640 330" role="img" aria-label="Régulation de la calcémie">${anDefs("aP")}
+  ${node(90,50,"Parathyroïdes","0,1")}${node(300,150,"Rein","2,3")}${node(470,270,"Intestin","4")}${node(90,270,"Foie : 25(OH)D","3")}${node(300,40,"Thyroïde (cellules C)","6",`data-s="6"`)}${node(90,160,"Os","6",`data-s="6"`)}
+  <rect x="580" y="60" width="34" height="200" rx="10" style="fill:var(--sunk);stroke:var(--line)"/>
+  <rect x="583" y="63" width="28" height="194" rx="8" style="fill:var(--warn);transform-box:fill-box;transform-origin:50% 100%" data-tf="${lv.map(v=>`scaleY(${v})`).join("|")}"/>
+  <text x="560" y="50" style="font-size:11px;font-weight:700">calcémie</text>
+  <text x="597" y="282" text-anchor="middle" style="font-size:12px;font-weight:700" data-txt="BASSE|BASSE|↑|↑|normale|normale|ÉLEVÉE|↓"></text>
+  ${[0,1,2].map(k=>anDot([[90,72],[260+k*14,128],[260+k*14,128],[260+k*14,128],[260+k*14,128],[90,72],[90,72],[90,72]],"var(--rein)",6,"",`data-only="1,2,3,4"`)).join("")}
+  <g data-only="2">${anArrow("aP",360,140,560,120,"var(--warn)","",3)}<text x="400" y="118" style="font-size:10px;font-weight:700">Ca²⁺ réabsorbé (distal)</text>${anArrow("aP",300,172,300,226,"var(--filtrat)","",3)}<text x="310" y="214" style="font-size:10px;font-weight:700">phosphate → urine (phosphaturie)</text></g>
+  <g data-only="3">${anArrow("aP",130,252,250,168,"var(--good)","",3)}<text x="150" y="226" style="font-size:10px;font-weight:700">25(OH)D</text><text x="330" y="188" style="font-size:10px;font-weight:700">1α-hydroxylase → calcitriol</text></g>
+  ${anDot([[374,150],[374,150],[374,150],[374,150],[440,262],[440,262],[440,262],[440,262]],"var(--good)",7,"D",`data-only="3,4"`)}
+  <g data-only="4">${anArrow("aP",530,262,580,220,"var(--warn)","",3)}<text x="400" y="310" style="font-size:10px;font-weight:700">↑ absorption Ca²⁺ et PO₄³⁻</text></g>
+  <g data-only="5">${anArrow("aP",300,128,150,62,"var(--muted)","",2.5)}<text x="150" y="104" style="font-size:10px;font-weight:700">rétrocontrôle : ↓ PTH</text></g>
+  <g data-only="7">${anArrow("aP",300,62,300,128,"var(--filtrat)","",3)}<text x="310" y="100" style="font-size:10px;font-weight:700">calcitonine : ↑ excrétion Ca²⁺</text>${anArrow("aP",240,46,150,150,"var(--filtrat)","",3)}<text x="150" y="196" style="font-size:10px;font-weight:700">↓ résorption osseuse</text></g>
+  <text x="20" y="320" style="font-size:12px;font-weight:700;fill:var(--rein) !important" data-txt="Hypocalcémie|PTH sécrétée|PTH sur le rein|Activation de la vitamine D|Calcitriol sur l'intestin|Calcémie normale|Hypercalcémie|Calcitonine"></text>
+  </svg>`;},
+ steps:["<b>Hypocalcémie</b> : les <b>glandes parathyroïdes</b> la détectent.",
+  "Elles sécrètent la <b>PTH</b>, qui gagne le rein par le sang.",
+  "Rein : ↑ réabsorption du <b>Ca²⁺</b> au <b>tubule distal</b> ; ↓ réabsorption du <b>phosphate</b> au <b>tubule proximal</b> (inhibe NaPi-IIa/IIc) → <b>phosphaturie</b>.",
+  "La PTH active la <b>1α-hydroxylase</b> rénale : 25(OH)D (venu du foie) → <b>calcitriol</b> (1,25(OH)₂D).",
+  "Le calcitriol ↑ l'<b>absorption intestinale</b> de Ca²⁺ et de PO₄³⁻. Bilan PTH : ↑ calcémie, ↓ phosphatémie.",
+  "Calcémie revenue à la normale → <b>rétrocontrôle négatif</b> : la PTH baisse (le calcitriol freine aussi la PTH).",
+  "À l'inverse, en <b>hypercalcémie</b> : les <b>cellules C de la thyroïde</b> sécrètent la <b>calcitonine</b>.",
+  "Calcitonine : ↓ <b>résorption osseuse</b> et ↑ <b>excrétion rénale du Ca²⁺</b> → la calcémie baisse. Rôle plus important chez l'enfant."]}];
+
+/* Lecteur */
+function animPlayer(box, A){
+  let i=0, timer=null, quiz=false; const n=A.steps.length;
+  box.innerHTML=`<div class="anim panel stack">
+   <div class="row" style="justify-content:space-between"><span class="eyebrow">Animation · ${A.t}</span><span class="small muted">${n} étapes</span></div>
+   <div class="svgbox an-svg">${A.svg()}</div>
+   <div class="an-dots" role="group" aria-label="Étapes">${A.steps.map((_,k)=>`<button data-k="${k}" aria-label="Étape ${k+1}"></button>`).join("")}</div>
+   <div class="an-cap" aria-live="polite"></div>
+   <div class="row" style="gap:8px"><button class="btn sm an-prev" aria-label="Étape précédente">◀</button><button class="btn sm primary an-play">▶ Lecture</button><button class="btn sm an-next" aria-label="Étape suivante">▶▶</button><button class="btn sm ghost an-rst">Recommencer</button>
+    <label class="small row" style="gap:6px"><input type="checkbox" class="an-quiz"> Cacher la légende (je récite)</label></div></div>`;
+  const svg=$(".an-svg",box), cap=$(".an-cap",box), play=$(".an-play",box);
+  const els=$$("[data-s],[data-only],[data-until],[data-h],[data-tf],[data-st],[data-txt]",svg);
+  const pick=s=>{ const v=s.split("|"); return v[Math.min(i,v.length-1)]; };
+  const has=(s)=>s.split(",").map(Number).includes(i);
+  function apply(){
+    els.forEach(el=>{ const d=el.dataset; let vis=true;
+      if(d.s!=null) vis=i>=+d.s; if(d.only!=null) vis=has(d.only); if(d.until!=null) vis=vis&&i<=+d.until;
+      el.classList.toggle("an-off",!vis);
+      if(d.h!=null) el.classList.toggle("an-hl",has(d.h));
+      if(d.tf!=null) el.style.transform=pick(d.tf);
+      if(d.st!=null) d.st.split(";").forEach(p=>{ const k=p.indexOf("="); el.style.setProperty(p.slice(0,k),pick(p.slice(k+1))); });
+      if(d.txt!=null) el.textContent=pick(d.txt); });
+    cap.innerHTML=`<b class="mono">${i+1}/${n}</b> · ${A.steps[i]}`; cap.classList.toggle("hid",quiz);
+    $$(".an-dots button",box).forEach((b,k)=>b.classList.toggle("on",k<=i));
+    $(".an-prev",box).disabled=i===0; $(".an-next",box).disabled=i===n-1;
+  }
+  const stop=()=>{ clearInterval(timer); timer=null; play.textContent="▶ Lecture"; };
+  const go=k=>{ i=Math.max(0,Math.min(n-1,k)); apply(); };
+  play.onclick=()=>{ if(timer){ stop(); return; } if(i===n-1) go(0); play.textContent="❚❚ Pause";
+    timer=setInterval(()=>{ if(!box.isConnected){ stop(); return; } if(i>=n-1){ stop(); return; } go(i+1); }, A.dur||4200); };
+  $(".an-prev",box).onclick=()=>{ stop(); go(i-1); }; $(".an-next",box).onclick=()=>{ stop(); go(i+1); };
+  $(".an-rst",box).onclick=()=>{ stop(); go(0); };
+  $$(".an-dots button",box).forEach(b=>b.onclick=()=>{ stop(); go(+b.dataset.k); });
+  $(".an-quiz",box).onchange=e=>{ quiz=e.target.checked; apply(); };
+  cap.onclick=()=>cap.classList.remove("hid");
+  apply();
+}
+function animGroup(host, list){
+  host.innerHTML=`${list.length>1?`<div class="row" style="gap:6px;margin-bottom:8px">${list.map((a,k)=>`<span class="chip" data-a="${k}" aria-pressed="${k===0}">${a.t}</span>`).join("")}</div>`:""}<div class="an-box"></div>`;
+  const show=k=>{ $$("[data-a]",host).forEach(c=>c.setAttribute("aria-pressed",String(+c.dataset.a===k))); animPlayer($(".an-box",host), list[k]); };
+  $$("[data-a]",host).forEach(c=>c.onclick=()=>show(+c.dataset.a));
+  show(0);
+}
+function animGallery(box){
+  const all=CHAPTERS.flatMap(c=>(ANIMS[c.id]||[]).map(a=>({a,c})));
+  let cur=0;
+  const draw=()=>{ box.innerHTML=`<div class="stack"><p class="small muted" style="margin:0">${all.length} animations, une ou deux par chapitre. Elles sont aussi en tête de chaque fiche du cours.</p>
+    <div class="row" style="gap:6px">${all.map((x,k)=>`<span class="chip" data-g="${k}" aria-pressed="${k===cur}">${x.c.n}. ${x.a.t}</span>`).join("")}</div><div class="an-box"></div></div>`;
+    $$("[data-g]",box).forEach(c=>c.onclick=()=>{ cur=+c.dataset.g; draw(); });
+    animPlayer($(".an-box",box), all[cur].a); };
+  draw();
+}
+(function(){
+  const orig=VIEWS.cours;
+  VIEWS.cours=(app,cid)=>{ orig(app,cid); const c=CH[cid]||CHAPTERS[0], L=ANIMS[c.id]; if(!L) return;
+    const sub=$(".fiche > p.muted",app); if(!sub) return;
+    const host=document.createElement("div"); host.className="anhost"; sub.after(host); animGroup(host,L); };
+})();
+
 /* ===== DÉMARRAGE ===== */
 $("#tabs").innerHTML = TABS.map(([k,l])=>`<a href="#${k}" data-t="${k}">${l}</a>`).join("");
 window.addEventListener("hashchange", route);
 route();
 
+
+/* ===== EXAMENS MIXTES (même prof) + SAUVEGARDE DANS LE COMPTE ===== */
+var SELF_NOM="Rénal";
+if(window.OTHER){ Object.entries(OTHER.CH).forEach(([k,t])=>{ if(!CH[k]) CH[k]={id:k,t:OTHER.nom+" · "+t}; }); }
+function isX(id){ return !!(window.OTHER&&typeof id==="string"&&id[0]==="x"); }
+function partNom(id){ return isX(id)?OTHER.nom:SELF_NOM; }
+function bTD(id){ return TD.find(t=>t.id===id)||(window.OTHER&&OTHER.TD.find(t=>t.id===id)); }
+function bTB(id){ return PREP_TABLES.find(t=>t.id===id)||(window.OTHER&&OTHER.TABLES.find(t=>t.id===id)); }
+function bSIT(id){ return PREP_SIT.find(t=>t.id===id)||(window.OTHER&&OTHER.SIT.find(t=>t.id===id)); }
+function buildMix(n){ const h=Math.ceil(n/2), m=n-h; const own=buildExam(h);
+  const by={1:shuffle(OTHER.QCM.filter(q=>q.l===1)),2:shuffle(OTHER.QCM.filter(q=>q.l===2)),3:shuffle(OTHER.QCM.filter(q=>q.l===3))};
+  const want={1:Math.round(m*.35),3:Math.round(m*.2)}; want[2]=m-want[1]-want[3];
+  let oth=[...by[1].slice(0,want[1]),...by[2].slice(0,want[2]),...by[3].slice(0,want[3])];
+  if(oth.length<m) oth=oth.concat(shuffle(OTHER.QCM.filter(q=>!oth.includes(q))).slice(0,m-oth.length));
+  return shuffle([...own,...oth]); }
+function buildBlancMix(){ const pick=a=>a[Math.floor(Math.random()*a.length)]; const b=buildBlanc(), O=OTHER;
+  if(Math.random()<.5){ b.small=pick(O.TD.filter(t=>t.pts<10)).id; const tb=pick(O.TABLES); b.tb=tb.id; b.rows=shuffle(tb.rows.map((_,i)=>i)).slice(0,Math.min(4,tb.rows.length)).sort((x,y)=>x-y); }
+  else { b.big=pick(O.TD.filter(t=>t.pts>=10&&t.id!=="xtd10")).id; b.sit=pick(O.SIT).id; }
+  b.mix=true; return b; }
+{ const _rq=recordQ; recordQ=function(id,ok){ if(isX(id)) return; return _rq(id,ok); }; }
+{ const _tc=tdCorrHTML; tdCorrHTML=function(t){ if(t&&t.x){ const plus=t.plus?`<div class="fb ok"><b class="v">Pour viser 20 : ce qu'il faut ajouter</b><ul style="margin:0;padding-left:1.1em">${t.plus.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""; return `<div class="model" style="border-left:4px solid var(--rein)"><span class="eyebrow">Corrigé (${OTHER.nom}, d'après ton cours)</span><div style="margin-top:6px">${t.model}</div></div>${plus}`; } return _tc(t); }; }
+var CLOUD=null, cloudT=null, cloudBusy=false, cloudAgain=false, cloudSig="";
+function cloudPayload(){ const qcm={}; Object.entries(ST.q||{}).forEach(([id,r])=>{ const q=QCM.find(x=>x.id===id); qcm[id]={n:r.n||0,ok:r.ok||0,last:r.last?1:0,c:q?q.c:""}; });
+  return {qcm, qcmExams:(ST.exams||[]).slice(-40), blancs:(ST.blancs||[]).slice(-40)}; }
+function cloudBadge(t){ let b=document.getElementById("cloudBadge"); if(!b){ b=document.createElement("div"); b.id="cloudBadge"; b.style.cssText="position:fixed;left:10px;bottom:10px;z-index:50;font:12px/1.2 system-ui,sans-serif;padding:5px 9px;border-radius:99px;background:rgba(30,122,68,.12);color:#1E7A44;pointer-events:none"; document.body.append(b); } b.textContent=t; }
+function cloudSave(){ if(!CLOUD) return; clearTimeout(cloudT); cloudT=setTimeout(cloudPush,1500); }
+async function cloudPush(){ if(!CLOUD) return; if(cloudBusy){cloudAgain=true;return;} let p; try{ p=cloudPayload(); }catch(e){ return; }
+  const sig=JSON.stringify(p); if(sig===cloudSig) return; cloudBusy=true;
+  try{ await CLOUD.set(Object.assign({updated:Date.now()},p)); cloudSig=sig; cloudBadge("☁ QCM et examens sauvegardés dans ton compte"); }catch(e){ cloudBadge("☁ sauvegarde en ligne impossible (gardé sur cet appareil)"); }
+  cloudBusy=false; if(cloudAgain){cloudAgain=false;cloudPush();} }
+(async()=>{ try{ if(!window.claude||!window.claude.use) return;
+  const [user,db]=await Promise.all([window.claude.use("user"),window.claude.use("db")]); if(!user||!db) return;
+  const id=await user.id(); if(!id) return; const ref=db.doc("data/users/"+id+"/revision/renal");
+  const sn=await ref.get();
+  if(sn&&sn.exists){ const r=sn.data()||{}; let ch=false;
+    Object.entries(r.qcm||{}).forEach(([qid,x])=>{ if(!ST.q[qid]){ ST.q[qid]={n:x.n,ok:x.ok,last:x.last}; ch=true; } });
+    if((!ST.exams||!ST.exams.length)&&(r.qcmExams||[]).length){ ST.exams=r.qcmExams; ch=true; }
+    if((!ST.blancs||!ST.blancs.length)&&(r.blancs||[]).length){ ST.blancs=r.blancs; ch=true; }
+    if(ch){ try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+  }
+  CLOUD=ref; cloudBadge("☁ sauvegarde des QCM et examens activée"); cloudPush();
+}catch(e){} })();
 </script>
 
 <a id="sa-home" href="../index.html" aria-label="Menu">&#9776;</a><style>#sa-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(20,20,30,.62);color:#fff!important;font:20px/38px -apple-system,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}@media print{#sa-home{display:none}}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[target]");if(a&&a.href){try{if(new URL(a.href,location.href).origin===location.origin)a.removeAttribute("target")}catch(_){}}},true);(function(){var q=0;function fix(){q=0;var W=document.documentElement.clientWidth;document.querySelectorAll("table").forEach(function(t){var p=t.parentElement;if(!p||p.getAttribute("data-saw"))return;if(t.getBoundingClientRect().right>W+1){var w=document.createElement("div");w.setAttribute("data-saw","1");w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%";p.insertBefore(w,t);w.appendChild(t)}})}function later(){if(!q)q=setTimeout(fix,250)}addEventListener("load",fix);addEventListener("resize",later);try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(_){}})();if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});</script></body></html>

@@ -1459,9 +1459,34 @@ const KEY = "revision-digestif-v1";
 const freshST = () => ({q:{}, cards:{}, drafts:{}, exams:[], orders:{}, vf:{}, asks:{}, plan:{}, examDate:"", kf:"all"});
 let ST = freshST();
 try { const raw = localStorage.getItem(KEY); if (raw) ST = Object.assign(ST, JSON.parse(raw)); } catch(e) {}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e) {} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e) {} try { cloudSave(); } catch(e) {} }
 function recordQ(id, ok){ const r = ST.q[id] || {n:0, ok:0, last:0}; r.n++; if(ok) r.ok++; r.last = ok?1:0; ST.q[id]=r; save(); }
 function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.append(t); setTimeout(()=>t.remove(),1800); }
+/* ===== SAUVEGARDE DANS LE COMPTE : réponses aux QCM + examens blancs seulement ===== */
+let CLOUD=null, cloudT=null, cloudBusy=false, cloudAgain=false, cloudSig="";
+function cloudPayload(){
+  const qcm={}; Object.entries(ST.q||{}).forEach(([id,r])=>{ const q=QCM.find(x=>x.id===id); qcm[id]={n:r.n||0,ok:r.ok||0,last:r.last?1:0,c:q?q.c:""}; });
+  const finals=Object.entries(ST.finals||{}).map(([v,S])=>({v,score:finalScore(S),sc:S.sc||{},done:!!S.done,doneAt:S.doneAt||null}));
+  return {qcm, qcmExams:(ST.exams||[]).slice(-40), finals};
+}
+function cloudBadge(t){ let b=document.getElementById("cloudBadge"); if(!b){ b=document.createElement("div"); b.id="cloudBadge"; b.style.cssText="position:fixed;left:10px;bottom:10px;z-index:50;font:12px/1.2 system-ui,sans-serif;padding:5px 9px;border-radius:99px;background:rgba(30,122,68,.12);color:#1E7A44;pointer-events:none"; document.body.append(b); } b.textContent=t; }
+function cloudSave(){ if(!CLOUD) return; clearTimeout(cloudT); cloudT=setTimeout(cloudPush,1500); }
+async function cloudPush(){ if(!CLOUD) return; if(cloudBusy){cloudAgain=true;return;} let p; try{ p=cloudPayload(); }catch(e){ return; }
+  const sig=JSON.stringify(p); if(sig===cloudSig) return; cloudBusy=true;
+  try{ await CLOUD.set(Object.assign({updated:Date.now()},p)); cloudSig=sig; cloudBadge("☁ QCM et examens sauvegardés dans ton compte"); }catch(e){ cloudBadge("☁ sauvegarde en ligne impossible (gardé sur cet appareil)"); }
+  cloudBusy=false; if(cloudAgain){cloudAgain=false;cloudPush();} }
+(async()=>{ try{ if(!window.claude||!window.claude.use) return;
+  const [user,db]=await Promise.all([window.claude.use("user"),window.claude.use("db")]); if(!user||!db) return;
+  const id=await user.id(); if(!id) return; const ref=db.doc("data/users/"+id+"/revision/digestif");
+  const sn=await ref.get();
+  if(sn&&sn.exists){ const r=sn.data()||{}; let ch=false;
+    Object.entries(r.qcm||{}).forEach(([qid,x])=>{ if(!ST.q[qid]){ ST.q[qid]={n:x.n,ok:x.ok,last:x.last}; ch=true; } });
+    if((!ST.exams||!ST.exams.length)&&(r.qcmExams||[]).length){ ST.exams=r.qcmExams; ch=true; }
+    if(ch){ try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+  }
+  CLOUD=ref; cloudBadge("☁ sauvegarde des QCM et examens activée"); cloudPush();
+}catch(e){} })();
+
 
 /* ===== CLAUDE (capacité sample) ===== */
 let SAMPLE = null;
@@ -3154,7 +3179,7 @@ function updTimer(){ const S=EX.state, el=$("#timer"); if(!S||!el) return; const
 function tick(){ clearInterval(examTimer); examTimer=setInterval(()=>{ const S=EX.state; if(!S||S.done){clearInterval(examTimer);return;} updTimer(); if(Date.now()>=S.end){ finishExam(); toast("Temps écoulé : copie rendue"); } },1000); }
 function finishExam(){ const S=EX.state; if(!S||S.done) return; S.done=true; clearInterval(examTimer);
   let ok=0; S.list.forEach(q=>{ const a=S.ans[q.id]||[]; const r=a.length===q.a.length&&a.every(i=>q.a.includes(i)); if(r) ok++; recordQ(q.id,r); S.res=S.res||{}; S.res[q.id]=r; });
-  S.ok=ok; S.note=ok/S.list.length*20; const d=new Date(); ST.exams.push({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),note:S.note,ok,n:S.list.length}); save();
+  S.ok=ok; S.note=ok/S.list.length*20; const d=new Date(); ST.exams.push({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),note:S.note,ok,n:S.list.length,items:S.list.map(q=>({id:q.id,c:q.c,ans:S.ans[q.id]||[],ok:S.res[q.id]?1:0}))}); save();
   if((location.hash||"").startsWith("#examen")) route(); }
 function examResults(app){
   const S=EX.state; const per={}; S.list.forEach(q=>{per[q.c]=per[q.c]||{n:0,ok:0}; per[q.c].n++; if(S.res[q.id]) per[q.c].ok++;});
