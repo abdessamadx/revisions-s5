@@ -120,6 +120,10 @@ ol.steps{padding-left:1.2em;margin:6px 0}ol.steps li{margin:4px 0}
 .tech{border-left:3px solid var(--acc);padding:2px 0 2px 14px;margin:0 0 14px}.tech h3{font-family:var(--fd);font-size:1.04rem;font-weight:650;margin:0 0 3px}.tech p{margin:3px 0}.tech .how{font-size:.87rem;color:var(--ink2)}
 .verdict{font-family:var(--fd);font-size:1.05rem;font-weight:650}
 .sync{font-size:.75rem}
+.wk{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;padding:2px}
+.wk label{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:4px 10px;cursor:pointer;background:var(--surface);color:var(--ink2)}
+.wk label.on{background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}
+.wk input{margin:0}
 details summary{cursor:pointer;font-weight:600}
 </style>
 </head>
@@ -246,8 +250,11 @@ details summary{cursor:pointer;font-weight:600}
     <div class="card"><h3>Calibration : prédiction vs résultat</h3><p class="small muted" style="margin:0 0 6px">Avant chaque test, prédis ton score. Points sous la diagonale = tu te surestimes. C'est le contrôle métacognitif.</p><div id="calib"></div></div>
     <div class="card"><h3>Temps de travail par jour (minutes)</h3><div class="legend" id="lgMin"></div><div id="chMin"></div></div>
     <div class="card"><h3>Taux de rétention par module (21 derniers jours)</h3><div id="chRet"></div></div>
-    <div class="card"><h3>Examens blancs</h3>
-      <div class="row small" style="margin-bottom:10px"><select id="xMod"></select><input type="number" id="xPred" step="0.5" min="0" max="20" placeholder="Prédiction /20" style="width:120px"><input type="number" id="xScore" step="0.25" min="0" max="20" placeholder="Note /20" style="width:96px"><input type="date" id="xDate"><button class="btn sm p" id="xAdd">Enregistrer</button></div>
+    <div class="card"><h3>Examen blanc sur le module</h3>
+      <p class="small muted" style="margin:0 0 8px">Un examen blanc couvre tout le module (ou toute une partie, comme le digestif). Ensuite, coche seulement les chapitres où tu as perdu des points : ils passent en révision dès aujourd'hui (onglet Aujourd'hui). Inutile de faire un examen par chapitre.</p>
+      <div class="row small" style="margin-bottom:8px"><select id="xMod"></select><input type="number" id="xPred" step="0.5" min="0" max="20" placeholder="Prédiction /20" style="width:120px"><input type="number" id="xScore" step="0.25" min="0" max="20" placeholder="Note /20" style="width:96px"><input type="date" id="xDate"></div>
+      <div id="xWeak"></div>
+      <div class="row" style="margin:10px 0 12px"><button class="btn sm p" id="xAdd">Enregistrer l'examen blanc</button></div>
       <div id="mockList"></div></div>
   </div>
   <div class="card" style="margin-top:16px"><h3>Carte des preuves · chaque case = un chapitre</h3><div class="legend"><span><i style="background:var(--q0)"></i>aucune preuve</span><span><i style="background:var(--q2)"></i>faible</span><span><i style="background:var(--q4)"></i>moyenne</span><span><i style="background:var(--q7)"></i>solide</span></div><div class="heat" id="heat"></div></div>
@@ -682,7 +689,7 @@ function renderToday(){
   $("#brake").innerHTML=tp.brake?`<div class="alert warn" style="margin-top:8px">${tp.brake}</div>`:"";
   $("#nDueCh").textContent=tp.dueCh.length;
   $("#dueCh").innerHTML=tp.dueCh.length?tp.dueCh.map(c=>{const st=S.ch[c.id];const od=diff(st.due,t);
-    return `<div class="item"><span class="dot" style="background:${col(c.mod)}"></span><div class="t"><b>${esc(c.t)}</b><span>${esc(MOD[c.mod].nm)} · ${st.declared?"déclaré fait : à prouver par un test":"révision n°"+(st.reviews.length+1)}${od>0?` · <span style="color:var(--bad)">en retard de ${od} j</span>`:""}</span></div>${chip(status(c.id))}<span class="min">${REV_MIN} min</span><button class="btn sm" data-open="${c.id}">Réviser</button></div>`;}).join(""):'<div class="empty">Aucune répétition due. ✓</div>';
+    return `<div class="item"><span class="dot" style="background:${col(c.mod)}"></span><div class="t"><b>${esc(c.t)}</b><span>${esc(MOD[c.mod].nm)} · ${st.declared?"déclaré fait : à prouver par un test":"révision n°"+(st.reviews.length+1)}${mockWeak(c.id)?' · <b style="color:var(--warn)">lacune d\'examen blanc</b>':""}${od>0?` · <span style="color:var(--bad)">en retard de ${od} j</span>`:""}</span></div>${chip(status(c.id))}<span class="min">${REV_MIN} min</span><button class="btn sm" data-open="${c.id}">Réviser</button></div>`;}).join(""):'<div class="empty">Aucune répétition due. ✓</div>';
   const qs=tp.dueQ.concat(tp.freshQ); $("#nDueQ").textContent=qs.length;
   $("#dueQ").innerHTML=qs.length?`<div class="row" style="margin-bottom:6px"><button class="btn sm p" id="qToday">Lancer la session (${qs.length} questions · ${hm(tp.qMin)})</button></div>`+qs.slice(0,6).map(b=>`<div class="item"><span class="dot" style="background:${col(b.mod)}"></span><div class="t"><b>${esc(b.q.slice(0,110))}${b.q.length>110?"…":""}</b><span>${esc(MOD[b.mod].nm)} · ${esc(b.src)}${S.bq[b.id]?"":" · nouvelle"}</span></div><span class="min">${bqTime(b)} min</span></div>`).join("")+(qs.length>6?`<p class="small muted">+ ${qs.length-6} autres</p>`:""):'<div class="empty">Rien à faire. Les questions arrivent dès que leur chapitre est étudié.</div>';
   $("#nNew").textContent=tp.sessions.length;
@@ -866,13 +873,25 @@ function renderPerf(){
   $("#chRet").innerHTML=svg(W3,H3,g3)+'<p class="small muted" style="margin:6px 0 0">Sous 80 % : change de méthode d\'apprentissage pour ce module, pas seulement le temps passé.</p>';
   // examens blancs
   const ml=S.mocks.slice().sort((a,b)=>a.d<b.d?1:-1);
-  $("#mockList").innerHTML=ml.length?`<table class="t"><thead><tr><th>Date</th><th>Module</th><th>Prédit</th><th>Note</th><th></th></tr></thead><tbody>${ml.map(x=>`<tr><td>${fd(x.d)}</td><td>${esc(MOD[x.mod].nm)}</td><td>${x.pred!=null?fr(x.pred,1):"—"}</td><td><b>${fr(x.score,2)}</b>/20</td><td style="text-align:right"><button class="btn sm ghost" data-mdel="${x.id}">✕</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">Aucun examen blanc. C\'est la pièce maîtresse du score de préparation (40 %).</div>';
+  $("#mockList").innerHTML=ml.length?`<table class="t"><thead><tr><th>Date</th><th>Module</th><th>Prédit</th><th>Note</th><th>Lacunes</th><th></th></tr></thead><tbody>${ml.map(x=>`<tr><td>${fd(x.d)}</td><td>${esc(MOD[x.mod].nm)}</td><td>${x.pred!=null?fr(x.pred,1):"—"}</td><td><b>${fr(x.score,2)}</b>/20</td><td>${(x.weak||[]).length?`<span class="chip warn" data-tip="${x.weak.map(id=>esc(CH0[id]?CH0[id].t:id).replace(/"/g,'&quot;')).join('<br>')}">${x.weak.length} ch.</span>`:'<span class="muted">—</span>'}</td><td style="text-align:right"><button class="btn sm ghost" data-mdel="${x.id}">✕</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">Aucun examen blanc. C\'est la pièce maîtresse du score de préparation (40 %).</div>';
+  renderXWeak();
   // carte
   const step7=["--q0","--q1","--q2","--q3","--q4","--q5","--q6","--q7"];
   $("#heat").innerHTML=modOrder().map(id=>`<div class="r"><div class="nm">${esc(MOD[id].nm)}</div><div class="cells">${chapters().filter(c=>c.mod===id).map(c=>{const e=evidence(c.id);return `<div class="c" style="background:var(${e<=0?"--q0":step7[Math.min(7,1+Math.floor(e*7))]})" data-open="${c.id}" data-tip="<b>${esc(c.t)}</b><br>${ST_LBL[status(c.id)][0]} · preuve ${Math.round(e*100)} %"></div>`;}).join("")}</div></div>`).join("");
 }
 $("#xAdd").onclick=()=>{ const s=$("#xScore").value; if(s===""||+s<0||+s>20) return toast("Note entre 0 et 20"); snap();
-  S.mocks.push({id:"m"+Date.now(),d:$("#xDate").value||today(),mod:$("#xMod").value,score:+s,pred:$("#xPred").value===""?null:+$("#xPred").value}); $("#xScore").value=""; $("#xPred").value=""; save(); render(); toast("Examen blanc enregistré",true); };
+  const weak=[...XW].filter(id=>CH0[id]&&CH0[id].mod===$("#xMod").value); let nr=0,nn=0;
+  S.mocks.push({id:"m"+Date.now(),d:$("#xDate").value||today(),mod:$("#xMod").value,score:+s,pred:$("#xPred").value===""?null:+$("#xPred").value,weak});
+  weak.forEach(id=>{ const st=S.ch[id]; if(st){ st.due=today(); nr++; } else nn++; });
+  XW.clear(); $("#xScore").value=""; $("#xPred").value=""; save(); render();
+  toast("Examen blanc enregistré"+(weak.length?` · ${nr} chapitre${nr>1?"s":""} à revoir aujourd'hui`+(nn?` · ${nn} pas encore étudié${nn>1?"s":""}`:""):""),true); };
+/* lacunes d'examen blanc */
+let XW=new Set();
+function renderXWeak(){ const box=$("#xWeak"); if(!box) return; const mid=$("#xMod").value; const cs=chapters().filter(c=>c.mod===mid);
+  box.innerHTML=`<div class="small" style="font-weight:600;margin-bottom:6px">Chapitres où j'ai perdu des points <span class="muted" style="font-weight:400">(${XW.size} coché${XW.size>1?"s":""} · optionnel)</span></div><div class="wk">${cs.map(c=>`<label class="${XW.has(c.id)?"on":""}"><input type="checkbox" data-xw="${c.id}" ${XW.has(c.id)?"checked":""}>${esc(c.t)}${S.ch[c.id]?"":' <span class="muted">(non étudié)</span>'}</label>`).join("")}</div>`; }
+$("#xMod").addEventListener("change",()=>{XW.clear();renderXWeak();});
+$("#xWeak").addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.xw; if(!id) return; if(e.target.checked) XW.add(id); else XW.delete(id); renderXWeak();});
+function mockWeak(id){ const st=S.ch[id]; return S.mocks.some(m=>(m.weak||[]).includes(id)&&!((st&&st.reviews)||[]).some(r=>r.d>m.d)); }
 $("#mockList").addEventListener("click",e=>{const b=e.target.closest("[data-mdel]"); if(b){snap(); S.mocks=S.mocks.filter(x=>x.id!==b.dataset.mdel); save(); render(); toast("Supprimé",true);}});
 
 /* ============ RENDU : ERREURS ============ */
