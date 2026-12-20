@@ -671,13 +671,11 @@ const CHAPTERS = [
  <div class="extra"><b>Exemple : le paracétamol.</b> À dose normale, il est surtout glucurono- et sulfoconjugué, puis éliminé. En surdosage, ces voies sont saturées : le CYP450 produit un métabolite toxique, normalement neutralisé par conjugaison au <b>glutathion</b>. Quand le glutathion est épuisé, le foie est détruit ; l'antidote, la <b>N-acétylcystéine</b>, reconstitue le glutathion.</div>`,
  ask:[["Pourquoi un médicament liposoluble doit-il être conjugué pour être éliminé par le rein ?","Liposoluble, il est filtré puis réabsorbé par le tubule et revient dans le sang. Conjugué, il devient hydrosoluble, ne traverse plus la membrane tubulaire, reste dans l'urine et il est éliminé."],
       ["Quelle est la conjugaison la plus fréquente, avec quelle enzyme et dans quelle phase ?","La glucuronoconjugaison (acide glucuronique, dérivé du glucose), par la glucuronyltransférase, en phase II."]]},
- {h:"Le cytochrome P450", k:["mem"], tg:["ex"], b:`
- <div class="def"><b>Principal système enzymatique de phase I (examen 2025)</b>Superfamille de <b>mono-oxygénases</b> (CYP), protéines à noyau <b>hème</b>, qui catalysent des <b>oxydations</b> avec O₂ et NADPH. Nom tiré de son pic d'absorption à <b>450 nm</b>.</div>
- <div class="formula">RH + O₂ + NADPH + H⁺ → ROH + H₂O + NADP⁺</div>
- <ul class="k"><li>Nomenclature : CYP + famille + sous-famille + isoenzyme (<b>CYP 3A4</b>).</li>
- <li>Isoenzymes majoritaires : <b>3A4, 2C9, 1A2, 2C19, 2D6</b>.</li>
- <li>Deux rôles : <b>biosynthèse</b> des composés endogènes (stéroïdes) et <b>détoxification</b> des xénobiotiques (médicaments, polluants).</li>
- <li>Chaque isoenzyme correspond à un gène variable : d'où la variabilité individuelle.</li></ul>`},
+ {h:"Le cytochrome P450 (cité en séance : minimum à savoir)", k:["mem"], tg:["ex"], b:`
+ <div class="trap"><b>Cité en séance, pas détaillé.</b> La prof l'a mentionné (ses 2 rôles, l'induction et l'inhibition) sans faire de cours dessus, et l'examen 2025 attendait ce nom. Apprends ces 3 lignes, rien de plus.</div>
+ <ul class="k"><li><b>CYP450</b> = principal système enzymatique de la <b>phase I</b> (oxydation), dans le <b>foie</b>.</li>
+ <li>Deux rôles : <b>biosynthèse</b> des composés endogènes (stéroïdes) et <b>détoxification</b> des substances exogènes (médicaments).</li>
+ <li><b>Inducteur</b> → métabolisme accéléré → inefficacité ; <b>inhibiteur</b> → accumulation → toxicité.</li></ul>`},
  {h:"Facteurs du métabolisme et pharmacogénétique", k:["log","app"], tg:["ex","sea"], b:`
  <div class="def"><b>Variations génétiques (examen 2025)</b>Il s'agit de la <b>pharmacogénétique</b>, liée au <b>polymorphisme génétique</b> des enzymes du métabolisme (isoenzymes du CYP450).</div>
  <div class="tbl"><table><tr><th>Profil</th><th>Conséquence</th></tr>
@@ -699,7 +697,7 @@ const CHAPTERS = [
  ["Pourquoi deux phases ?","La phase I ajoute ou démasque un groupe réactif (OH, NH₂, COOH) ; la phase II s'y accroche pour rendre la molécule très hydrosoluble."],
  ["Pourquoi deux personnes réagissent-elles différemment à la même dose ?","Leurs gènes codent des isoenzymes du CYP450 plus ou moins actives (polymorphisme)."],
  ["Pourquoi un inhibiteur enzymatique peut-il intoxiquer ?","Il ralentit l'élimination de l'autre médicament, qui s'accumule et dépasse le seuil de toxicité."]],
- keep:["Foie, microsomes ; métabolites polaires, hydrosolubles, actifs / inactifs / toxiques.","But : inactiver et rendre hydrosoluble pour éliminer.","Phase I : oxydation (CYP450) ; phase II : conjugaison (glucuronique).","CYP450 : hème, 450 nm, 3A4, 2D6.","Lent → toxicité ; ultra-rapide → inefficacité."],
+ keep:["Foie, microsomes ; métabolites polaires, hydrosolubles, actifs / inactifs / toxiques.","But : inactiver et rendre hydrosoluble pour éliminer.","Phase I : oxydation (CYP450) ; phase II : conjugaison (glucuronique).","CYP450 : principal système de phase I ; 2 rôles : biosynthèse et détoxification.","Lent → toxicité ; ultra-rapide → inefficacité."],
  trap:["Dire que le métabolite est toujours inactif.","Mettre la glucuronoconjugaison en phase I.","Inverser inducteur et inhibiteur."]},
 
 {id:"elimination", n:8, t:"Pharmacocinétique : élimination", s:"Voies, rein, demi-vie, clairances, insuffisance rénale, pH urinaire, cycle entéro-hépatique",
@@ -735,6 +733,8 @@ const CHAPTERS = [
  <tr><td>6</td><td class="mono">98,4 %</td><td class="mono">1,6 %</td></tr>
  <tr><td>7</td><td class="mono">99,2 %</td><td class="mono">0,8 %</td></tr></table></div>
  <p>On considère le médicament <b>pratiquement éliminé après 5 à 7 demi-vies</b>.</p>
+ <div class="formula">Reste = (1/2)<sup>n</sup> × 100 %   ·   Éliminé = 100 % − reste   (n = nombre de demi-vies)</div>
+ <div class="why"><b>Comment le calculer vite.</b> Pour le reste, divise par 2 à chaque demi-vie : 50 → 25 → 12,5 → 6,25 → 3,1 → 1,6 → 0,8 %. L'éliminé, c'est 100 moins ce nombre. <b>Exemple</b> : t½ = 4 h ; au bout de 12 h, 12 / 4 = <b>3 demi-vies</b>, donc 87,5 % éliminé et 12,5 % restant.</div>
  <div class="why"><b>Pourquoi un pourcentage fixe à chaque demi-vie ?</b> Avec une élimination d'ordre 1, l'organisme élimine une <b>fraction constante</b> de ce qui reste, pas une quantité constante : la moitié, puis la moitié de la moitié, et ainsi de suite.</div>
  <p class="small"><a href="#labo-demivie">Labo : la demi-vie et l'insuffisance rénale →</a></p>`,
  ask:[["Quelle fraction d'un médicament est éliminée après 3 demi-vies ? Après 7 ?","87,5 % après 3 demi-vies (il reste 12,5 %) ; 99,2 % après 7 (il reste 0,8 %)."]]},
@@ -1476,7 +1476,7 @@ const QCM = [
 ["metabolisme",1,"La glucuronoconjugaison appartient à :",["La phase I","La phase II","L'absorption","La filtration"],1,"Conjugaison la plus fréquente."],
 ["metabolisme",2,"Un métaboliseur lent risque :",["L'inefficacité","L'accumulation et la toxicité","Une élimination trop rapide","Aucun effet"],1,"Le médicament s'accumule."],
 ["metabolisme",3,"Un inducteur enzymatique associé à un médicament :",["Augmente l'effet de ce médicament","Diminue son effet en accélérant son métabolisme","Bloque son absorption","Augmente sa forme liée"],1,"Plus de métabolisme, moins d'effet."],
-["metabolisme",2,"Le cytochrome P450 doit son nom :",["À son poids de 450 kDa","À son pic d'absorption à 450 nm","À ses 450 acides aminés","À sa découverte en 1450"],1,"Pic spectral à 450 nm."],
+["metabolisme",2,"Le cytochrome P450 a deux rôles :",["Biosynthèse des composés endogènes et détoxification des substances exogènes","Absorption et distribution","Filtration et sécrétion rénales","Conjugaison et excrétion biliaire"],0,"Rôles cités en séance : biosynthèse (stéroïdes) et détoxification."],
 ["elimination",1,"Au glomérule, est filtrée :",["La forme liée aux protéines","La forme libre","Les grosses molécules","Aucune forme"],1,"Les protéines ne passent pas."],
 ["elimination",1,"Excrétion urinaire =",["Filtration − sécrétion + réabsorption","Filtration + sécrétion − réabsorption","Sécrétion − filtration","Réabsorption seule"],1,"Formule du cours."],
 ["elimination",3,"Pour accélérer l'élimination de l'aspirine en surdosage, on :",["Acidifie l'urine","Alcalinise l'urine","Donne de l'albumine","Bloque la filtration"],1,"Acide faible ionisé en milieu alcalin, donc non réabsorbé."],
@@ -1596,7 +1596,7 @@ const CARDS = [
 ["metabolisme","Métabolites (examen)","Plus polaires et hydrosolubles ; actifs, inactifs ou toxiques."],
 ["metabolisme","But de la biotransformation","Inactiver et rendre hydrosoluble pour éliminer."],
 ["metabolisme","Phase I / phase II","I : oxydation (CYP450), réduction, hydrolyse. II : conjugaison (acide glucuronique)."],
-["metabolisme","Cytochrome P450","Mono-oxygénases à hème, 450 nm, principal système de phase I ; 3A4, 2D6, 2C9, 2C19, 1A2."],
+["metabolisme","Cytochrome P450 (minimum)","Principal système enzymatique de phase I (oxydation, foie). Rôles : biosynthèse des composés endogènes et détoxification. Cité en séance, pas détaillé."],
 ["metabolisme","Polymorphisme génétique","Lents : accumulation, toxicité. Ultra-rapides : inefficacité. Adapter le traitement."],
 ["metabolisme","Inducteur / inhibiteur","Inducteur : ↓ effet. Inhibiteur : ↑ effet et toxicité."],
 ["elimination","Excrétion urinaire","Filtration + sécrétion − réabsorption."],
@@ -2013,7 +2013,7 @@ const ERR20 = [
 "Inverser Gs (active l'adénylate cyclase) et Gi (l'inhibe), ou oublier que Gq produit IP3 + DAG.",
 "Écrire 99,99 % éliminés après 7 demi-vies (c'est 99,2 %), ou rapprocher les prises en insuffisance rénale (il faut les espacer)."
 ];
-const KEYNUMS = [["F de l'IV","100 %"],["Pic du CYP","450 nm"],["Clairance de la créatinine","≈ 120 mL/min"],["Plasma filtré","1/5"],["Élimination biliaire","PM > 300"],["Brevet du princeps","≈ 20 ans"],["AMM Maroc","renouvelée tous les 5 ans"],["Pharmacovigilance","OMS 1968 · Maroc 1992 (34e)"],["Phase I / II","20-80 / ≈ 100-300"],["Intoxications","< 24 h · < 1 mois · 1-3 mois · > 3 mois"],["Particules","5-30 · 1-5 · < 1 µm"],["Vd","imipramine 1000 L · vancomycine 20 L"],["pH","estomac 1-2 · intestin 6-8 · urine 4,5-8"],["Surfaces","estomac ≈ 1 m² · intestin 200-300 m²"],["Demi-vies","1 → 50 % · 2 → 75 % · 3 → 87,5 % · 4 → 93,75 % · 5 → 96,9 % · 7 → 99,2 % éliminés"],["Clairance totale","ClT = Dose / ASC = Cl rénale + Cl hépatique"]];
+const KEYNUMS = [["F de l'IV","100 %"],["Clairance de la créatinine","≈ 120 mL/min"],["Plasma filtré","1/5"],["Élimination biliaire","PM > 300"],["Brevet du princeps","≈ 20 ans"],["AMM Maroc","renouvelée tous les 5 ans"],["Pharmacovigilance","OMS 1968 · Maroc 1992 (34e)"],["Phase I / II","20-80 / ≈ 100-300"],["Intoxications","< 24 h · < 1 mois · 1-3 mois · > 3 mois"],["Particules","5-30 · 1-5 · < 1 µm"],["Vd","imipramine 1000 L · vancomycine 20 L"],["pH","estomac 1-2 · intestin 6-8 · urine 4,5-8"],["Surfaces","estomac ≈ 1 m² · intestin 200-300 m²"],["Demi-vies","1 → 50 % · 2 → 75 % · 3 → 87,5 % · 4 → 93,75 % · 5 → 96,9 % · 7 → 99,2 % éliminés"],["Clairance totale","ClT = Dose / ASC = Cl rénale + Cl hépatique"]];
 const LABS = [
 {id:"dose",c:"pd",t:"Puissance et efficacité",s:"L'exercice de l'examen 2025 : déplace CE50 et Emax de deux médicaments."},
 {id:"alpha",c:"pd",t:"Activité intrinsèque",s:"De l'antagoniste à l'agoniste entier : les 5 molécules du TD."},
