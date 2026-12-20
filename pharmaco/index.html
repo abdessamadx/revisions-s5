@@ -1,4 +1,30 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.vizc{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.plot.vz text{fill:var(--ink);text-anchor:middle;font-family:var(--f-body);font-size:11px}
+.plot.vz .lbl{fill:var(--muted);font-size:10px;font-family:var(--f-mono)}
+.vz .pipe{stroke:var(--line);stroke-width:7;fill:none;stroke-linecap:round;transition:stroke .2s,opacity .2s}
+.vz .pipe.dash{stroke-dasharray:3 9;stroke-width:5}
+.vz .pipe.iv{stroke:var(--blue);stroke-width:5}
+.vz .nodes rect,.vz .nodes circle{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;transition:opacity .2s}
+.vz .nodes .liver{fill:var(--amber-soft);stroke:var(--amber)}
+.vz .nodes .heart{fill:var(--tox-soft);stroke:var(--tox)}
+.vz .ivg{opacity:0;transition:opacity .3s}.vz.isiv .ivg{opacity:1}
+.vz.focus [data-g]:not(.on){opacity:.25}
+.vz.focus .seg.on .pipe{stroke:var(--green)}
+.vz .pa{fill:var(--green);stroke:var(--surface);stroke-width:1}
+.vz .pa.met{fill:var(--muted)}.vz .pa.ion{fill:var(--tox)}.vz .pa.h2o{fill:var(--blue)}.vz .pa.act{fill:var(--violet)}
+.vz .lumen{fill:var(--amber-soft)}.vz .memb{fill:var(--sunk);stroke:var(--line)}.vz .blood{fill:var(--tox-soft);opacity:.55}
+.vz .arw{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#ah)}.vz .arw.act{stroke:var(--violet)}
+.vz .pore{fill:var(--blue-soft);stroke:var(--blue)}.vz .prot{fill:var(--green-soft);stroke:var(--green)}.vz .prot.act{fill:var(--violet-soft);stroke:var(--violet)}
+i.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);vertical-align:-1px;margin-right:4px}i.dot.met{background:var(--muted)}i.dot.ion{background:var(--tox)}
+
+.meter{flex:1;min-width:120px;height:12px;background:var(--sunk);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.vz .albu{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5}.vz .pa.xd{fill:var(--amber)}.vz .pa.bnd{fill:var(--blue);stroke:var(--green);stroke-width:3}.vz .pa.pp{fill:var(--amber)}
+.vz .glom{fill:var(--tox-soft);stroke:var(--tox)}.vz .pipe.tub{stroke:var(--amber-soft);stroke-width:14}.vz .pipe.cap{stroke:var(--tox-soft);stroke-width:12}.vz .pipe.art{stroke:var(--tox-soft);stroke-width:12}
+.vz .pipe.act{stroke:var(--violet);stroke-width:3;stroke-dasharray:6 5}.vz .pipe.reab{stroke:var(--green);stroke-width:3;stroke-dasharray:6 5}
+.vz .rec{fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.5}.vz .rglow{fill:var(--green);opacity:0;transition:opacity .25s}
+i.dot.alb{background:var(--blue)}i.dot.x{background:var(--amber)}
+</style></head><body>
 <title>Labo Pharmaco-Toxico S5</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,14 +341,19 @@ const CHAPTERS = [
  <ul class="k"><li><b>Marge large</b> (« intéressante ») : on peut se tromper un peu de dose sans danger (pénicillines).</li>
  <li><b>Marge étroite</b> (« réduite ») : la dose efficace est proche de la dose toxique → dosage précis et <b>surveillance des concentrations sanguines</b> (digoxine, lithium, anticoagulants).</li></ul>
  <div class="why"><b>Pourquoi surveiller le sang et pas seulement la dose ?</b> À dose égale, la concentration plasmatique varie d'un patient à l'autre (métabolisme, rein, âge, interactions) ; avec une marge thérapeutique étroite, cette variation peut suffire à atteindre la zone toxique, d'où la surveillance des concentrations.</div>
- <p class="small"><a href="#labo-marge">Labo : voir un métaboliseur lent sortir de la marge →</a></p>`,
+ <h4>Graphe interactif : rester dans la marge</h4>
+ <p class="small muted" style="margin:0">Bouge la dose, compare marge large et marge étroite, puis active le métaboliseur lent.</p>
+ <div data-viz="marge"></div>
+ <p class="small"><a href="#labo-marge">Labo : doses répétées et métaboliseur lent →</a></p>`,
  ask:[["Définissez la marge thérapeutique et donnez un exemple de médicament à marge étroite.","Intervalle de concentrations plasmatiques entre la concentration minimale efficace et la concentration toxique. Marge étroite : digoxine, lithium, anticoagulants, d'où la surveillance des concentrations."]]},
  {h:"Interactions entre deux molécules A et B", k:["log"], tg:["sea"], b:`
  <div class="tbl"><table><tr><th>Type</th><th>Effet combiné</th><th>Exemple</th><th>Bénéfice ou risque</th></tr>
- <tr><td><b>Addition / synergie</b></td><td>Les effets s'additionnent (1 + 1 = 2)</td><td>Deux antalgiques <b>de même famille</b> (séance 1), ex. <b>aspirine + ibuprofène</b> (deux AINS)</td><td><b>Risque</b> : pas de gain réel (même cible, effet plafond) mais toxicité additionnée (ulcère, saignement) : association déconseillée.<br><b>Bénéfice</b> : on associe plutôt deux antalgiques de <b>familles différentes</b>, ex. <b>paracétamol + codéine</b> : deux mécanismes complémentaires, meilleur soulagement avec des doses plus faibles de chacun.</td></tr>
- <tr><td><b>Potentialisation</b></td><td>Effet <b>supérieur</b> à la somme (1 + 1 &gt; 2)</td><td>Opioïde + hypnotique en anesthésie, ex. <b>fentanyl + propofol</b> (séance 1)</td><td><b>Bénéfice</b> : anesthésie profonde avec des doses plus faibles de chaque produit, donc moins d'effets indésirables.<br><b>Risque</b> : <b>morphine + benzodiazépine</b> hors anesthésie → dépression respiratoire.</td></tr>
- <tr><td><b>Antagonisme</b></td><td>Une molécule diminue ou annule l'effet de l'autre, au niveau du récepteur</td><td><b>Naloxone contre morphine</b></td><td><b>Bénéfice</b> : antidote du surdosage en opioïdes (la naloxone chasse la morphine des récepteurs).</td></tr></table></div>
+ <tr><td><b>Addition / synergie</b></td><td>Les effets s'additionnent : <b>1 + 1 = 2</b></td><td>Deux antalgiques <b>de même famille</b> (séance 1), ex. <b>aspirine + ibuprofène</b> (deux AINS)</td><td><b>Risque</b> : pas de gain réel (même cible, effet plafond) mais toxicité additionnée (ulcère, saignement) : association déconseillée.<br><b>Bénéfice</b> : on associe plutôt deux antalgiques de <b>familles différentes</b>, ex. <b>paracétamol + codéine</b> : deux mécanismes complémentaires, meilleur soulagement avec des doses plus faibles de chacun.</td></tr>
+ <tr><td><b>Potentialisation</b></td><td>Effet <b>supérieur</b> à la somme : <b>1 + 1 &gt; 2</b></td><td>Opioïde + hypnotique en anesthésie, ex. <b>fentanyl + propofol</b> (séance 1)</td><td><b>Bénéfice</b> : anesthésie profonde avec des doses plus faibles de chaque produit, donc moins d'effets indésirables.<br><b>Risque</b> : <b>morphine + benzodiazépine</b> hors anesthésie → dépression respiratoire.</td></tr>
+ <tr><td><b>Antagonisme</b></td><td>Une molécule diminue ou annule l'effet de l'autre, au niveau du récepteur</td><td><b>Naloxone contre morphine</b></td><td><b>Bénéfice</b> : antidote du surdosage en opioïdes (la naloxone chasse la morphine des récepteurs).</td></tr>
+ <tr><td><b>Indifférence</b></td><td>Aucune influence mutuelle : chaque molécule garde son effet</td><td>-</td><td>-</td></tr></table></div>
  <p class="small muted" style="margin:0">Exemples ajoutés au cours : aspirine + ibuprofène, paracétamol + codéine, morphine + benzodiazépine. Les exemples des séances restent ceux à citer en premier.</p>
+ <div class="extra"><b>Complément (hors cours, à ne pas réciter à la place du cours).</b> Certains livres emploient d'autres mots : ils appellent <b>synergie</b> l'effet 1 + 1 &gt; 2 et réservent <b>potentialisation</b> au cas où une molécule <b>sans effet propre</b> renforce l'autre (0 + 1 &gt; 1), par exemple l'<b>acide clavulanique</b> qui protège l'<b>amoxicilline</b> (Augmentin®). <b>À l'examen, utilise les mots de la Pr Bouzoubaa</b> (tableau ci-dessus) et écris la formule à côté.</div>
  <p>Deux niveaux : <b>pharmacodynamique</b> (sur les récepteurs) ou <b>pharmacocinétique</b> (une molécule modifie l'absorption, la fixation aux protéines, le métabolisme par induction ou inhibition enzymatique, ou l'élimination de l'autre). Interactions aussi avec l'<b>alimentation</b>.</p>
  <h4>Les deux niveaux d'interaction</h4>
  <div class="tbl"><table><tr><th>Niveau</th><th>Ce qui change</th><th>Exemple</th></tr>
@@ -354,7 +385,7 @@ const CHAPTERS = [
  ["Pourquoi certains médicaments sont-ils plus dangereux que d'autres à dose « normale » ?","Leur marge thérapeutique est étroite : la concentration efficace est proche de la concentration toxique."],
  ["Pourquoi la dose prescrite ne suffit-elle pas à garantir la sécurité ?","Les patients ne transforment et n'éliminent pas le médicament à la même vitesse (génétique, foie, rein, âge, interactions) : à dose égale, les concentrations diffèrent."],
  ["Que fait-on alors pour un médicament à marge étroite ?","On adapte la dose au patient et on surveille les concentrations plasmatiques (digoxine, lithium)."]],
- keep:["Pharmacologie : effets et devenir du médicament ; pharmakon = médicament et poison.","3 objectifs : mécanisme et effets, utilisation rationnelle et sûre, préparer au master.","Marge thérapeutique : concentration minimale efficace → concentration toxique.","Potentialisation : 1 + 1 > 2."],
+ keep:["Pharmacologie : effets et devenir du médicament ; pharmakon = médicament et poison.","3 objectifs : mécanisme et effets, utilisation rationnelle et sûre, préparer au master.","Marge thérapeutique : concentration minimale efficace → concentration toxique.","Addition / synergie : 1 + 1 = 2 ; potentialisation : 1 + 1 > 2."],
  trap:["Toxique ≠ poison : le poison agit à très faible dose.","Inverser marge large (sûre) et marge étroite (dangereuse).","Dire que la marge est un intervalle de doses : le TD parle de concentrations plasmatiques."]},
 
 {id:"medicament", n:2, t:"Le médicament", s:"Définition légale, PA et excipients, noms, origines, classifications, catégories, génériques",
@@ -474,7 +505,18 @@ const CHAPTERS = [
  <tr><td><b>Orale (per os)</b></td><td>La plus utilisée : <b>pratique, peu coûteuse</b>. Intestin → <b>veine porte</b> → <b>foie</b> → circulation. Aliments et autres médicaments modifient l'absorption.</td></tr>
  <tr><td><b>Sublinguale</b></td><td>Muqueuse très vascularisée → veines linguales → veine jugulaire → <b>veine cave supérieure</b> : <b>évite le foie</b>, action rapide.</td></tr>
  <tr><td><b>Rectale</b></td><td>Veines hémorroïdaires, puis <b>en partie</b> la veine porte. Action locale possible.</td></tr></table></div>
- <div class="why"><b>Pourquoi la sublinguale évite-t-elle le premier passage hépatique ?</b> Le sang veineux de la langue rejoint la veine cave supérieure sans passer par la veine porte : le foie n'est pas traversé avant la circulation générale.</div>`},
+ <div class="why"><b>Pourquoi la sublinguale évite-t-elle le premier passage hépatique ?</b> Le sang veineux de la langue rejoint la veine cave supérieure sans passer par la veine porte : le foie n'est pas traversé avant la circulation générale.</div>
+ <h4>Premier passage, deuxième passage (séance)</h4>
+ <div class="tbl"><table><tr><th>Critère</th><th>Premier passage hépatique</th><th>Deuxième passage (et suivants) = métabolisme hépatique systémique</th></tr>
+ <tr><td><b>Quand ?</b></td><td><b>Avant</b> l'entrée dans la circulation générale</td><td><b>Après</b> l'entrée dans la circulation générale</td></tr>
+ <tr><td><b>Trajet</b></td><td>Intestin (après le <b>duodénum</b>) → <b>veine porte</b> → foie → circulation générale</td><td>Cœur → organes → cœur → foie (par l'<b>artère hépatique</b>), à chaque tour du sang</td></tr>
+ <tr><td><b>Voies concernées</b></td><td>Surtout la voie <b>orale</b> ; la rectale en partie</td><td><b>Toutes les voies</b>, y compris l'IV et la sublinguale</td></tr>
+ <tr><td><b>Mécanisme</b></td><td>Une partie du médicament est métabolisée dès sa première traversée du foie</td><td>Le médicament est métabolisé un peu plus à chacun de ses passages successifs dans le foie</td></tr>
+ <tr><td><b>Conséquence</b></td><td><b>Diminution de la biodisponibilité (F)</b></td><td>Participe à la <b>clairance hépatique</b> et à l'élimination du médicament</td></tr>
+ <tr><td><b>Paramètres</b></td><td>Biodisponibilité <b>F</b></td><td><b>Clairance</b> (Cl) et <b>demi-vie</b> (t½)</td></tr>
+ <tr><td><b>Exemple</b></td><td>Médicament oral fortement métabolisé avant d'atteindre la circulation générale</td><td>Médicament injecté en IV, puis métabolisé par le foie</td></tr></table></div>
+ <div class="trap"><b>Piège.</b> L'IV et la sublinguale évitent le <b>premier</b> passage, mais <b>pas le deuxième</b> : le médicament finit toujours par passer par le foie.</div>
+ <div class="why"><b>Cycle entéro-hépatique.</b> Le foie rejette le médicament dans la <b>bile</b>, qui arrive dans l'intestin. L'intestin peut le <b>réabsorber</b> : il retourne au foie par la veine porte et repasse encore. Ce cycle <b>prolonge la durée d'action</b>.</div>`},
  {h:"Voies parentérales", k:["mem"], tg:[], b:`
  <ul class="k"><li><b>Injectables</b> : <b>IV</b> (veine périphérique ou centrale), <b>IM</b> (quadrant supéro-externe du fessier), <b>SC</b> (abdomen), intra-artérielle (chimiothérapie), intrarachidienne, péridurale, intracardiaque.</li>
  <li><b>Dermiques</b> : cutanée (pommade, gel, crème), <b>transdermique</b> (patchs : hormones, antalgiques, nicotine).</li>
@@ -504,8 +546,9 @@ const CHAPTERS = [
  chain:[["Pourquoi la voie orale donne-t-elle souvent moins de PA dans le sang que l'IV ?","Le PA doit traverser l'intestin, puis passe par la veine porte et le foie, où une partie est métabolisée (premier passage)."],
  ["Pourquoi l'IV sert-elle de référence ?","Elle apporte 100 % de la dose dans la circulation : c'est le dénominateur du calcul de biodisponibilité."],
  ["Pourquoi donner un médicament en sublingual ?","Pour un effet rapide et pour éviter le premier passage hépatique."],
- ["Pourquoi ne pas écraser un comprimé LP ?","Toute la dose serait libérée d'un coup : pic de concentration, risque toxique."]],
- keep:["Voie de référence = IV, F = 100 %.","Sublinguale et rectale (en partie) évitent le foie.","Gastro-résistant et LP : ne pas écraser.","Injectable : limpide, stérile, isotonique."],
+ ["Pourquoi ne pas écraser un comprimé LP ?","Toute la dose serait libérée d'un coup : pic de concentration, risque toxique."],
+ ["Pourquoi un médicament injecté en IV est-il quand même métabolisé par le foie ?","Il évite le premier passage, mais pas le deuxième : le sang repasse par le foie (artère hépatique) à chaque tour de circulation."]],
+ keep:["Voie de référence = IV, F = 100 %.","Premier passage : avant la circulation, diminue F. Deuxième passage : après, à chaque tour, toutes les voies (métabolisme).","Sublinguale et rectale (en partie) évitent le foie.","Gastro-résistant et LP : ne pas écraser.","Injectable : limpide, stérile, isotonique."],
  trap:["Dire que la voie rectale évite totalement le foie.","Oublier le sodium des effervescents."]},
 
 {id:"absorption", n:5, t:"Pharmacocinétique : absorption et biodisponibilité", s:"ADME, passage des membranes, ionisation, premier passage, Cmax, Tmax, ASC",
@@ -525,20 +568,29 @@ const CHAPTERS = [
  <tr><td><b>Diffusion passive</b></td><td>Non spécifique, à travers les <b>phospholipides</b> (80 % des membranes), selon le gradient, sans énergie. Molécules lipophiles.</td></tr>
  <tr><td><b>Filtration</b></td><td>Petites molécules <b>hydrosolubles</b>, peu chargées, par les pores protéiques, selon le flux d'eau.</td></tr>
  <tr><td><b>Diffusion facilitée</b></td><td>Selon le gradient, <b>transporteur protéique</b>, sans énergie, <b>saturable</b> (compétition).</td></tr>
- <tr><td><b>Transport actif</b></td><td><b>Contre</b> le gradient, transporteur spécifique d'une molécule endogène ou alimentaire (acides aminés, fer), <b>consomme de l'ATP</b>, saturable.</td></tr></table></div>`},
+ <tr><td><b>Transport actif</b></td><td><b>Contre</b> le gradient, transporteur spécifique d'une molécule endogène ou alimentaire (acides aminés, fer), <b>consomme de l'ATP</b>, saturable.</td></tr></table></div>
+ <h4>Animation : le trajet du médicament (ADME)</h4>
+ <p class="small muted" style="margin:0">Touche A, D, M ou E pour éclairer chaque étape. Compare voie orale et voie IV : seule la voie orale passe par le foie avant le cœur.</p>
+ <div data-viz="adme"></div>
+ <h4>Schéma : les 4 mécanismes</h4>
+ <div data-viz="transport"></div>`},
  {h:"Ionisation, pH et pKa", k:["log","app"], tg:[], b:`
  <div class="def"><b>La règle</b>Seule la fraction <b>non ionisée</b> traverse une membrane biologique.</div>
  <div class="formula">Acide faible : pH = pKa + log [A⁻]/[AH]<br>Base faible : pH = pKa + log [B]/[BH⁺]</div>
  <ul class="k"><li>Un <b>acide faible</b> (aspirine) est surtout non ionisé en milieu <b>acide</b>.</li><li>Une <b>base faible</b> (morphine) est surtout non ionisée en milieu <b>basique</b>.</li>
  <li><b>Estomac</b> : petite surface (≈ 1 m²), pH 1-2 → absorption faible. <b>Intestin</b> : 200-300 m², pH 6-8 → absorption favorisée.</li></ul>
  <div class="why"><b>Pourquoi l'aspirine, non ionisée dans l'estomac, est-elle quand même absorbée surtout dans l'intestin ?</b> La surface d'échange intestinale est 200 à 300 fois plus grande : elle compense une fraction non ionisée plus faible.</div>
- <p class="small"><a href="#labo-ion">Labo : l'ionisation selon le pH →</a></p>`},
- {h:"Facteurs qui influencent l'absorption", k:["log"], tg:[], b:`
- <ul class="k"><li><b>Molécule</b> : taille, stabilité en milieu acide, pKa, hydro- ou liposolubilité.</li>
- <li><b>Forme galénique</b> : la vitesse de libération conditionne la vitesse d'absorption.</li>
- <li><b>Patient</b> : pH gastrique, vitesse de vidange, motilité intestinale, âge, pathologies (malabsorption), alimentation, médicaments associés.</li>
- <li><b>Membrane</b> : surface et pH (estomac contre intestin).</li></ul>
- <div class="why"><b>Séance du 21 octobre : les 5 facteurs de la prof.</b> 1. Propriétés physico-chimiques de la molécule (pKa, taille). 2. pH du milieu gastro-intestinal (stabilité de la molécule). 3. Mécanismes de transport membranaire. 4. Forme galénique (comprimé, gélule…). 5. Caractéristiques de la membrane (estomac ≈ 1 m², pH acide ; intestin 200-300 m², pH 6-8).</div>`},
+ <h4>Animation : qui traverse la membrane ?</h4>
+ <p class="small muted" style="margin:0">Choisis la molécule et le pH : seules les molécules vertes (non ionisées) passent dans le sang.</p>
+ <div data-viz="membrane"></div>`},
+ {h:"Facteurs qui influencent l'absorption", k:["mem","log"], tg:["sea"], b:`
+ <div class="def"><b>Réponse d'examen</b><ul class="k" style="margin:.3em 0 0">
+ <li><b>Propriétés physico-chimiques</b> de la molécule : pKa, taille, liposolubilité.</li>
+ <li><b>Forme galénique</b> : comprimé, gélule, solution, LP…</li>
+ <li><b>pH du milieu gastro-intestinal</b> : ionisation et stabilité de la molécule.</li>
+ <li><b>Caractéristiques de la membrane</b> : surface (estomac ≈ 1 m², intestin 200-300 m²) et pH.</li>
+ <li><b>Mécanismes de transport membranaire</b> : diffusion passive, transport actif…</li>
+ <li><b>Facteurs liés au patient</b> : vidange gastrique, alimentation, âge, pathologies, médicaments associés.</li></ul></div>`},
  {h:"Biodisponibilité, premier passage, Cmax, Tmax, ASC", k:["mem","log","app"], tg:["ex"], b:`
  <div class="def"><b>Biodisponibilité (F)</b>Pourcentage de la dose qui atteint la <b>circulation systémique</b>, et <b>vitesse</b> à laquelle elle l'atteint. IV : 100 %. Orale : &lt; 100 % (barrière intestinale + effet de premier passage hépatique).</div>
  <div class="def"><b>Effet de premier passage hépatique</b>Par voie orale, le PA traverse les entérocytes, gagne la <b>veine porte</b> puis le <b>foie</b>, où il subit une première biotransformation : la fraction qui atteint la circulation générale, donc le site d'action, diminue.</div>
@@ -546,10 +598,12 @@ const CHAPTERS = [
  <tr><td><b>Cmax</b></td><td>Concentration plasmatique maximale</td></tr>
  <tr><td><b>Tmax</b></td><td>Temps pour atteindre Cmax. Court : action rapide (libération immédiate). Long : forme LP.</td></tr>
  <tr><td><b>ASC</b></td><td>Aire sous la courbe : quantité de PA qui atteint la circulation générale, traduit l'efficacité</td></tr></table></div>
- <div class="flow"><b>Trajet par voie orale (séance)</b> : tube digestif → <b>veine porte</b> → <b>foie</b> (premier passage) → veine cave → cœur ⇄ poumons → <b>tissus cibles</b> (action pharmacodynamique). Du foie, une partie repart vers l'intestin (bile) ou le rein (urines).</div>
+ <div class="flow"><b>Trajet par voie orale (séance)</b> : estomac → <b>duodénum</b> → <b>veine porte</b> → <b>foie</b> (premier passage) → veine cave → cœur ⇄ poumons → <b>tissus cibles</b> (action pharmacodynamique) → retour au <b>foie</b> par le sang (<b>deuxième passage</b>, métabolisme). Du foie, une partie repart vers l'intestin (bile, cycle entéro-hépatique) ou le rein (urines).</div>
  <p>L'<b>ASC</b> se calcule par la <b>méthode des trapèzes</b> : on découpe l'aire sous la courbe en trapèzes entre deux prélèvements et on additionne leurs surfaces.</p>
  <p><b>Courbe pharmacocinétique (TD)</b> : temps en abscisse, concentration plasmatique en ordonnée. L'IV part du maximum et décroît ; l'orale monte (absorption), atteint Cmax à Tmax, puis décroît.</p>
- <p class="small"><a href="#labo-pk">Labo : IV contre voie orale →</a></p>`}
+ <h4>Graphe interactif : IV contre voie orale</h4>
+ <p class="small muted" style="margin:0">Baisse F pour simuler un fort premier passage ; baisse ka pour une forme LP. Observe Cmax, Tmax et l'ASC.</p>
+ <div data-viz="lab:pk" class="stack"></div>`}
  ],
  chain:[["Pourquoi un médicament oral n'atteint-il jamais 100 % de biodisponibilité ?","Une partie n'est pas absorbée par l'intestin et une partie est métabolisée par le foie avant la circulation générale."],
  ["Pourquoi le foie intervient-il avant la circulation générale ?","Le sang de l'intestin rejoint la veine porte, qui mène au foie."],
@@ -566,7 +620,10 @@ const CHAPTERS = [
  <tr><td><b>Pharmacologiquement active</b> ; diffuse vers les tissus ; seule filtrée par le rein ; métabolisée</td><td>Fixée aux <b>protéines plasmatiques</b> (albumine surtout, α1-glycoprotéine acide, lipoprotéines, globulines) et aux globules rouges : forme de <b>réserve et de transport</b>, distribution ralentie, élimination retardée</td></tr></table></div>
  <p>La liaison dépend de l'affinité pour les sites, du nombre de sites et de la concentration du PA.</p>
  <div class="why"><b>Séance du 26 octobre.</b> L'<b>albumine</b> fixe surtout les médicaments <b>acides</b> (ses sites sont <b>saturables</b>) ; l'<b>α1-glycoprotéine acide</b> fixe les médicaments <b>basiques</b> (propranolol, un bêtabloquant). Les gammaglobulines et les globules rouges fixent aussi des médicaments. La liaison est <b>réversible</b>. La forme liée est une <b>forme de stockage temporaire</b> : elle ralentit l'élimination. Le médicament circule entre le <b>compartiment central</b> (sang) et le <b>compartiment tissulaire</b>, chacun avec sa forme libre et sa forme liée.</div>
- <div class="trap"><b>Peu d'albumine</b> → moins de forme liée → plus de forme libre → risque d'<b>intoxication</b> : il faut <b>diminuer la dose</b>.</div>`},
+ <div class="trap"><b>Peu d'albumine</b> → moins de forme liée → plus de forme libre → risque d'<b>intoxication</b> : il faut <b>diminuer la dose</b>.</div>
+ <h4>Animation : forme libre et forme liée</h4>
+ <p class="small muted" style="margin:0">Les molécules vertes accrochées à l'albumine (bleue) sont liées ; seules les libres passent dans les tissus. Essaie « peu d'albumine » puis le 2e médicament.</p>
+ <div data-viz="libre"></div>`},
  {h:"Facteurs qui influencent la distribution", k:["log","app"], tg:[], b:`
  <ul class="k"><li><b>Molécule</b> : faible masse molaire, forme non ionisée, caractère <b>lipophile</b>, % de fixation (plus il est élevé, moins de forme libre).</li>
  <li><b>Vascularisation</b> des organes.</li>
@@ -662,7 +719,10 @@ const CHAPTERS = [
  <tr><td><b>Réabsorption tubulaire</b></td><td>Sélective. <b>Active</b> (tubule proximal : Na, K, acide urique, acides aminés, molécules proches comme l'α-méthyl-DOPA) ou <b>passive</b> (formes non ionisées, tout le long du néphron).</td></tr>
  <tr><td><b>Sécrétion tubulaire</b></td><td>Sélective, <b>active</b>, saturable, consomme de l'énergie, <b>inhibable</b> par compétition (acide urique / <b>probénécide</b>).</td></tr></table></div>
  <div class="why"><b>Séance : ce qu'a précisé la prof.</b> La filtration ne laisse passer que les molécules de <b>faible poids moléculaire</b> et <b>libres</b> (non liées aux protéines). La réabsorption est le retour d'une substance de la lumière du tubule vers le sang, en général <b>passive</b>. Elle est <b>active</b> dans le <b>tube contourné proximal</b> pour les substances endogènes (glucose) et les médicaments qui leur ressemblent (L-dopa, précurseur de la dopamine dans la maladie de Parkinson). Un médicament <b>liposoluble</b> filtré est réabsorbé, revient au foie où il est <b>conjugué</b>, puis il est éliminé.</div>
- <p>Un médicament seulement filtré, ni sécrété ni réabsorbé, a une clairance proche de celle de la créatinine.</p>`},
+ <p>Un médicament seulement filtré, ni sécrété ni réabsorbé, a une clairance proche de celle de la créatinine.</p>
+ <h4>Animation : les 3 processus du rein</h4>
+ <p class="small muted" style="margin:0">Touche Filtration, Sécrétion ou Réabsorption, puis change le pH de l'urine.</p>
+ <div data-viz="rein"></div>`},
  {h:"La demi-vie : persistance du médicament", k:["mem","log"], tg:["ex","sea"], b:`
  <div class="def"><b>Demi-vie (t½)</b>Temps au bout duquel la concentration plasmatique (et la quantité de médicament) a <b>diminué de moitié</b>. C'est un <b>indicateur de la persistance</b> du médicament dans l'organisme.</div>
  <div class="formula">Cp = C0 · e<sup>−ke·t</sup>   (élimination d'ordre 1)<br>t½ = 0,693 / ke</div>
@@ -766,7 +826,7 @@ const CHAPTERS = [
  {h:"Neurotransmetteurs, endorphines, anesthésie équilibrée", k:["log"], tg:["sea"], b:`
  <p><b>Neurotransmetteurs</b> : messagers chimiques libérés dans la fente synaptique, fixés sur des récepteurs, effet excitateur ou inhibiteur, fin du signal par recaptage, dégradation ou diffusion. GABA (inhibiteur, benzodiazépines), glutamate (excitateur), acétylcholine (curares), dopamine, sérotonine (ISRS).</p>
  <p><b>Endorphines</b> : opioïdes endogènes → récepteurs μ, δ, κ (RCPG) → hyperpolarisation → ↓ substance P → analgésie. Antidote des opioïdes : <b>naloxone</b>.</p>
- <p><b>Anesthésie équilibrée</b> (séance 1) : hypnotique (propofol) + opioïde (fentanyl) + curare. Potentialisation ; réinjection car la durée d'action est limitée (redistribution, métabolisme, élimination).</p>`}
+ <p><b>Anesthésie équilibrée</b> (séance 1) : hypnotique (propofol) + opioïde (fentanyl) + curare. Potentialisation (1 + 1 &gt; 2) ; réinjection car la durée d'action est limitée (redistribution, métabolisme, élimination).</p>`}
  ],
  chain:[["Pourquoi un AINS calme-t-il à la fois fièvre, douleur et inflammation ?","Les trois dépendent des prostaglandines, dont il bloque la synthèse en inhibant la COX."],
  ["Pourquoi la digoxine renforce-t-elle le cœur ?","Elle bloque la Na⁺/K⁺-ATPase, le Na⁺ s'accumule, l'échangeur Na⁺/Ca²⁺ sort moins de Ca²⁺, et ce Ca²⁺ renforce la contraction."],
@@ -796,7 +856,12 @@ const CHAPTERS = [
  <div class="tbl"><table><tr><th>Terme</th><th>Définition</th></tr>
  <tr><td><b>Toxique</b></td><td>Tout agent physique, chimique (acétone) ou naturel (poussières, pollen) pouvant perturber les fonctions vitales d'un organisme.</td></tr>
  <tr><td><b>Poison</b></td><td>Substance toxique qui agit à <b>très faibles doses</b> et perturbe des fonctions vitales, avec des lésions pouvant entraîner la mort.</td></tr>
- <tr><td><b>Xénobiotique</b></td><td>Substance chimique <b>exogène</b>, étrangère au corps, introduite dans l'organisme.</td></tr></table></div>`},
+ <tr><td><b>Xénobiotique</b></td><td>Substance chimique <b>exogène</b>, étrangère au corps, introduite dans l'organisme.</td></tr>
+ <tr><td><b>Toxicocinétique</b></td><td>Étude du <b>devenir du toxique dans l'organisme</b> en fonction du temps : absorption, distribution, biotransformation (métabolisme) et élimination. C'est la « pharmacocinétique » des toxiques : <b>ce que l'organisme fait au toxique</b>.</td></tr>
+ <tr><td><b>Toxémie</b></td><td>Présence d'un toxique dans le <b>sang</b> et sa <b>concentration sanguine</b>. Son évolution dans le temps est décrite par la toxicocinétique, comme la concentration plasmatique d'un médicament en pharmacocinétique.</td></tr>
+ <tr><td><b>Toxicodynamie</b> (pour comparer)</td><td>Action du toxique <b>sur l'organisme</b> : cibles, mécanismes et effets toxiques. C'est la « pharmacodynamie » des toxiques.</td></tr></table></div>
+ <div class="why"><b>Le parallèle à retenir.</b> Pharmacocinétique → <b>toxicocinétique</b> ; concentration plasmatique → <b>toxémie</b> ; pharmacodynamie → <b>toxicodynamie</b>. Les étapes ADME sont les mêmes : seul le produit change (un toxique au lieu d'un médicament).</div>
+ <p class="small muted" style="margin:0">Termes cités en séance par la Pr Bouzoubaa ; les définitions sont les définitions classiques (ta prof n'en a pas dicté le texte exact).</p>`},
  {h:"Les 4 formes d'intoxication", k:["mem","app"], tg:["ex"], b:`
  <p>Classées selon la <b>fréquence</b> d'exposition et la <b>durée</b> d'exposition :</p>
  <div class="tbl"><table><tr><th>Forme</th><th>Fréquence</th><th>Durée</th><th>Exemple</th></tr>
@@ -1078,7 +1143,10 @@ CHAPTERS.push(
  <tr><td><b>α = 0</b></td><td><b>Antagoniste</b> : le complexe médicament-récepteur est inactif</td></tr></table></div>
  <p>La <b>CE50</b> permet de comparer les médicaments agonistes d'<b>un même type de récepteur</b>.</p>
  <div class="why"><b>Affinité et activité intrinsèque sont deux propriétés différentes.</b> Un antagoniste peut avoir une très grande affinité (il se fixe très bien) et une activité intrinsèque nulle (il n'active pas). C'est même ce qui fait un bon antagoniste.</div>
- <p class="small"><a href="#labo-alpha">Labo : activité intrinsèque →</a></p>`,
+ <h4>Animation : ligands et récepteurs</h4>
+ <p class="small muted" style="margin:0">Compare l'occupation des récepteurs et la réponse : un antagoniste occupe sans activer.</p>
+ <div data-viz="recepteur"></div>
+ <p class="small"><a href="#labo-alpha">Labo : les courbes des 5 molécules du TD →</a></p>`,
  ask:[["Qualifiez les ligands : α = 1 ; α = 0,4 ; α = 0.","α = 1 : agoniste entier ; α = 0,4 : agoniste partiel ; α = 0 : antagoniste."]]}
  ],
  chain:[["Pourquoi l'interaction médicament-récepteur est-elle réversible ?","Elle repose sur des liaisons non covalentes de faible énergie, qui se font et se défont."],
@@ -1374,7 +1442,7 @@ const QCM = [
 ["bases",1,"La marge thérapeutique est l'intervalle entre :",["La dose efficace et la dose létale chez l'animal","La concentration minimale efficace et la concentration toxique","Le Tmax et la demi-vie","La forme libre et la forme liée"],1,"Définition du TD : intervalle de concentrations plasmatiques entre concentration minimale efficace et concentration toxique."],
 ["bases",1,"Un poison se distingue d'un toxique parce qu'il :",["Est toujours naturel","Agit à très faibles doses","N'a jamais d'antidote","N'agit que par voie digestive"],1,"Le poison est un toxique actif à très faible dose."],
 ["bases",2,"Un médicament à marge thérapeutique étroite :",["Peut être dosé largement","Nécessite une surveillance des concentrations","N'a pas d'effet toxique","Est toujours donné en IV"],1,"Digoxine, lithium : surveillance sanguine."],
-["bases",2,"L'association opioïde + hypnotique en anesthésie, dont l'effet dépasse la somme des effets, est :",["Une addition","Une potentialisation","Un antagonisme","Une indifférence"],1,"1 + 1 > 2 : potentialisation."],
+["bases",2,"L'association opioïde + hypnotique en anesthésie, dont l'effet dépasse la somme des effets, est :",["Une addition","Une potentialisation","Un antagonisme","Une indifférence"],1,"1 + 1 > 2 : potentialisation (séance 1)."],
 ["bases",1,"La pharmacocinétique étudie :",["L'action du médicament sur l'organisme","L'action de l'organisme sur le médicament","Les effets indésirables après l'AMM","Le coût des traitements"],1,"ADME : le devenir du médicament."],
 ["medicament",1,"Le principe actif :",["N'a pas d'activité pharmacologique","Porte l'activité pharmacologique","Sert à conserver le médicament","Donne la couleur"],1,"Vrai / faux du TD."],
 ["medicament",1,"DCI signifie :",["Dénomination commerciale internationale","Dénomination commune internationale","Dose commune internationale","Dénomination chimique internationale"],1,"Commune, attribuée par l'OMS."],
@@ -1474,7 +1542,15 @@ const QCM = [
 ["medicament", 2, "Deux médicaments bioéquivalents peuvent différer par :", ["Leur principe actif", "Leur dosage", "Leurs excipients", "Leur forme pharmaceutique"], 2, "Seuls les excipients peuvent différer ; ils peuvent d'ailleurs expliquer une intolérance à un générique."],
 ["absorption", 1, "Quels paramètres compare-t-on pour établir une bioéquivalence ?", ["pKa et masse molaire", "ASC, Cmax et Tmax", "Demi-vie et clairance uniquement", "CE50 et Emax"], 1, "ASC pour la quantité ; Cmax et Tmax pour la vitesse."],
 ["absorption", 2, "F orale = 40 %. Cela signifie que :", ["40 % de la dose orale atteint la circulation générale", "40 % de la dose est éliminée par le rein", "Le médicament agit à 40 % de son effet maximal", "40 % de la dose est liée aux protéines"], 0, "La biodisponibilité est le pourcentage de la dose qui atteint la circulation systémique."],
-["absorption", 3, "ASC orale = 45 mg·h/L ; ASC IV (même dose) = 90 mg·h/L. F vaut :", ["45 %", "50 %", "90 %", "200 %"], 1, "F = ASC orale / ASC IV = 45 / 90 = 0,5."]
+["absorption", 3, "ASC orale = 45 mg·h/L ; ASC IV (même dose) = 90 mg·h/L. F vaut :", ["45 %", "50 %", "90 %", "200 %"], 1, "F = ASC orale / ASC IV = 45 / 90 = 0,5."],
+["bases", 2, "L'acide clavulanique n'a pas d'effet antibiotique seul, mais il renforce l'amoxicilline. C'est :", ["Une addition", "Une potentialisation", "Un antagonisme", "Une indifférence"], 1, "L'effet obtenu dépasse la somme des effets : c'est une potentialisation (ici, une molécule sans effet propre renforce l'autre : exemple hors cours)."],
+["bases", 1, "Deux médicaments dont l'effet combiné est égal à la somme de leurs effets (1 + 1 = 2) ont un effet :", ["Une addition (synergie)", "Une potentialisation", "Un antagonisme", "Une indifférence"], 0, "1 + 1 = 2 : addition, appelée aussi synergie dans le cours (séance 1)."],
+["bases", 1, "Deux molécules associées n'ont aucune influence l'une sur l'autre. C'est :", ["Une addition", "Une potentialisation", "Un antagonisme", "Une indifférence"], 3, "Aucune influence mutuelle : indifférence (4ᵉ type d'interaction de la séance 1)."],
+["voies", 2, "Un médicament injecté en IV :", ["Évite le premier et le deuxième passage hépatique", "Évite le premier passage, mais pas le deuxième", "Subit un fort premier passage", "N'est jamais métabolisé par le foie"], 1, "L'IV évite le premier passage (pas de veine porte), mais le sang repasse par le foie à chaque tour de circulation : deuxième passage."],
+["voies", 2, "Le premier passage hépatique diminue surtout :", ["La biodisponibilité (F)", "Le volume de distribution", "L'affinité pour le récepteur", "La filtration glomérulaire"], 0, "Une partie est détruite avant d'atteindre la circulation générale : F < 100 %."],
+["tox", 1, "La toxicocinétique étudie :", ["L'action du toxique sur ses cibles", "Le devenir du toxique dans l'organisme (absorption, distribution, métabolisme, élimination)", "La fréquence des intoxications", "Les antidotes"], 1, "C'est la pharmacocinétique appliquée aux toxiques : ce que l'organisme fait au toxique."],
+["tox", 1, "La toxémie désigne :", ["La toxicité d'un organe", "La présence et la concentration d'un toxique dans le sang", "Une intoxication chronique", "L'élimination urinaire du toxique"], 1, "Toxémie = toxique dans le sang ; son évolution dans le temps est décrite par la toxicocinétique."],
+["voies", 2, "Le cycle entéro-hépatique :", ["Raccourcit la durée d'action", "Prolonge la durée d'action", "Ne concerne que la voie IV", "Se fait par l'artère hépatique"], 1, "Bile → intestin → réabsorption → veine porte → foie : le médicament repasse et reste plus longtemps."]
 ];
 
 /* ===== FLASHCARDS (répétition espacée) ===== */
@@ -1591,7 +1667,12 @@ const CARDS = [
 ["medicament", "Bioéquivalence", "Deux médicaments de même PA, même dose, même forme donnent la même biodisponibilité : même quantité de PA dans le sang (ASC), à la même vitesse (Cmax, Tmax)."],
 ["medicament", "Biodisponibilité ou bioéquivalence ?", "Biodisponibilité : UN médicament (part de la dose qui atteint la circulation + vitesse). Bioéquivalence : COMPARAISON de deux médicaments. On démontre la bioéquivalence par des études de biodisponibilité."],
 ["medicament", "Les 3 conditions d'un générique", "Même composition qualitative et quantitative en PA ; même forme pharmaceutique ; bioéquivalence démontrée. (Les excipients peuvent différer.)"],
-["absorption", "Calcul de la biodisponibilité", "F = ASC voie étudiée / ASC voie IV. IV = 100 %."]
+["absorption", "Calcul de la biodisponibilité", "F = ASC voie étudiée / ASC voie IV. IV = 100 %."],
+["bases", "Les 4 types d'interaction entre A et B (séance 1)", "Addition / synergie : 1 + 1 = 2 (deux antalgiques de même famille). Potentialisation : 1 + 1 > 2 (opioïde + hypnotique). Antagonisme : l'une diminue ou annule l'effet de l'autre (naloxone contre morphine). Indifférence : aucune influence mutuelle."],
+["voies", "Premier ou deuxième passage hépatique ?", "Premier : avant la circulation générale (intestin → veine porte → foie), surtout voie orale, diminue F. Deuxième : après, à chaque tour du sang (artère hépatique), toutes les voies, c'est le métabolisme."],
+["absorption", "Les facteurs de l'absorption (séance)", "1. Propriétés physico-chimiques (pKa, taille, liposolubilité). 2. Forme galénique. 3. pH du milieu gastro-intestinal. 4. Caractéristiques de la membrane (estomac ≈ 1 m², intestin 200-300 m²). 5. Mécanismes de transport. Bonus : facteurs liés au patient (vidange, alimentation, âge, médicaments associés)."],
+["tox", "Toxicocinétique et toxémie", "Toxicocinétique : devenir du toxique dans l'organisme (ADME) en fonction du temps. Toxémie : présence et concentration du toxique dans le sang."],
+["voies", "Cycle entéro-hépatique", "Foie → bile → intestin → réabsorption → veine porte → foie : le médicament repasse, la durée d'action est prolongée."]
 ];
 
 /* ===== QCM et flashcards : partie 2, Pr Farh ===== */
@@ -2087,6 +2168,346 @@ VIEWS.systeme = (app) => {
 };
 
 /* ===== COURS ===== */
+/* ===== ANIMATIONS DU COURS (chapitre 5) ===== */
+const VIZ = {
+ adme(box){
+  box.innerHTML = `<div class="vizc"><div class="row" style="justify-content:space-between;gap:6px"><div class="row" style="gap:6px"><button class="btn sm primary" data-v="po">Voie orale</button><button class="btn sm" data-v="iv">Voie IV</button></div><div class="row" style="gap:6px">${["A","D","M","E"].map(k => `<button class="btn sm" data-s="${k}">${k}</button>`).join("")}<button class="btn sm ghost" data-s="">Tout</button></div></div>
+  <svg class="plot vz" viewBox="0 0 640 330" role="img" aria-label="Trajet du médicament dans l'organisme">
+   <g class="seg" data-g="A"><path id="pA" d="M70 52 L70 240" class="pipe"/><path d="M70 240 L240 240" class="pipe"/></g>
+   <g class="seg" data-g="M"><path d="M240 240 L360 165" class="pipe"/><path d="M360 165 C 320 205, 280 225, 258 232" class="pipe dash"/></g>
+   <g class="seg" data-g="D"><path d="M360 165 L560 60" class="pipe"/><path d="M360 165 L560 165" class="pipe"/></g>
+   <g class="seg" data-g="E"><path d="M360 165 L560 275" class="pipe"/><path d="M240 240 L150 300" class="pipe"/></g>
+   <g class="nodes">
+    <g data-g="A"><rect x="20" y="22" width="100" height="40" rx="8"/><text x="70" y="47">Bouche, estomac</text></g>
+    <g data-g="A"><rect x="20" y="220" width="100" height="40" rx="8"/><text x="70" y="237">Duodénum,</text><text x="70" y="251">intestin</text></g>
+    <text x="160" y="258" class="lbl">veine porte</text>
+    <g data-g="M"><rect x="200" y="218" width="80" height="44" rx="20" class="liver"/><text x="240" y="244">Foie</text></g>
+    <text x="240" y="208" class="lbl">1er passage</text><text x="345" y="222" class="lbl">2e passage</text>
+    <g data-g="D"><circle cx="360" cy="165" r="30" class="heart"/><text x="360" y="162">Cœur,</text><text x="360" y="175">sang</text></g>
+    <g data-g="D"><rect x="530" y="40" width="100" height="40" rx="8"/><text x="580" y="57">Tissus cibles</text><text x="580" y="71" class="lbl">effet</text></g>
+    <g data-g="D"><rect x="530" y="145" width="100" height="40" rx="8"/><text x="580" y="169">Autres tissus</text></g>
+    <g data-g="E"><rect x="530" y="255" width="100" height="40" rx="8"/><text x="580" y="272">Rein</text><text x="580" y="286" class="lbl">urines</text></g>
+    <g data-g="E"><rect x="100" y="290" width="100" height="32" rx="8"/><text x="150" y="310">Bile, fèces</text></g>
+    <g class="ivg"><path d="M360 20 L360 132" class="pipe iv"/><text x="372" y="34" class="lbl" style="text-anchor:start">injection IV</text></g>
+   </g>
+   <g class="dots"></g>
+  </svg>
+  <div class="fb info" data-cap></div>
+  <div class="row small" style="gap:14px"><span><i class="dot ok"></i> PA actif</span><span><i class="dot met"></i> métabolisé par le foie</span><span class="muted" data-cnt></span></div></div>`;
+  const svg = $("svg", box), G = $(".dots", svg), NS = "http://www.w3.org/2000/svg";
+  const mk = d => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); return p; };
+  const P = {po:mk("M70 52 L70 240 L240 240 L360 165"), iv:mk("M360 20 L360 165"), t1:mk("M360 165 L560 60"), t2:mk("M360 165 L560 165"), ren:mk("M360 165 L560 275"), back:mk("M360 165 C 320 205, 280 225, 240 240"), bile:mk("M240 240 L150 300")};
+  const L = {}; for (const k in P) L[k] = P[k].getTotalLength();
+  const LIVER = 70 + 188 + 170 - 2; // longueur jusqu'au foie sur le trajet oral
+  const CAP = {
+   "":"<b>Le trajet complet.</b> Voie orale : estomac → duodénum → veine porte → <b>foie (1er passage)</b> → cœur → tissus. Puis le sang repasse par le foie (<b>2e passage</b>) et le rein élimine. Compare avec la voie IV : elle part directement du cœur.",
+   A:"<b>A · Absorption</b> : passage du PA de son site d'administration vers le sang. Par voie orale, surtout dans l'<b>intestin</b> (200-300 m²). Paramètres : F, Cmax, Tmax, ASC.",
+   D:"<b>D · Distribution</b> : le sang transporte le PA vers les tissus. Seule la <b>forme libre</b> diffuse et agit. Paramètres : Vd, fixation aux protéines.",
+   M:"<b>M · Métabolisme</b> : le foie transforme le PA en métabolites plus hydrosolubles. Une première fois avant la circulation (<b>1er passage</b>, voie orale), puis à chaque tour du sang (<b>2e passage</b>, toutes les voies).",
+   E:"<b>E · Élimination</b> : le rein (urines) et le foie (bile, fèces) sortent le PA et ses métabolites. Paramètres : clairance, demi-vie."};
+  let route = "po", step = "", parts = [], last = 0, born = 0, out = {met:0, ren:0};
+  const setStep = s => { step = s; $$("[data-s]", box).forEach(b => b.classList.toggle("primary", b.dataset.s === s && s !== "")); svg.classList.toggle("focus", !!s); $$("[data-g]", svg).forEach(g => g.classList.toggle("on", g.dataset.g === s)); $("[data-cap]", box).innerHTML = CAP[s]; };
+  const setRoute = r => { route = r; parts.forEach(p => p.c.remove()); parts = []; out = {met:0, ren:0}; born = 0; $$("[data-v]", box).forEach(b => b.classList.toggle("primary", b.dataset.v === r)); svg.classList.toggle("isiv", r === "iv"); };
+  $$("[data-s]", box).forEach(b => b.onclick = () => setStep(b.dataset.s));
+  $$("[data-v]", box).forEach(b => b.onclick = () => setRoute(b.dataset.v));
+  const spawn = () => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", 5); c.setAttribute("class", "pa"); G.appendChild(c); parts.push({c, leg:route, s:0, v:95 + Math.random() * 40, met:false}); born++; };
+  const at = (p, s) => P[p].getPointAtLength(Math.min(s, L[p]));
+  const tick = now => {
+   if (!box.isConnected) return;
+   const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+   if (!reduce && Math.random() < dt * 2.2 && parts.length < 40) spawn();
+   for (const p of parts) {
+    p.s += p.v * dt;
+    if (p.leg === "po" && !p.chk && p.s >= LIVER) { p.chk = true; if (Math.random() < .35) { p.leg = "bile"; p.s = 0; p.met = true; out.met++; p.c.setAttribute("class", "pa met"); } }
+    if (p.s >= L[p.leg]) {
+     if (p.leg === "po" || p.leg === "iv") { const r = Math.random(); p.leg = r < .4 ? "t1" : r < .65 ? "t2" : r < .82 ? "back" : "ren"; p.s = 0; }
+     else if (p.leg === "back") { p.met = true; out.met++; p.c.setAttribute("class", "pa met"); p.leg = "bile"; p.s = 0; }
+     else { if (p.leg === "ren") out.ren++; p.dead = true; }
+    }
+    if (!p.dead) { const q = at(p.leg, p.s); p.c.setAttribute("cx", q.x); p.c.setAttribute("cy", q.y); }
+   }
+   parts = parts.filter(p => { if (p.dead) p.c.remove(); return !p.dead; });
+   $("[data-cnt]", box).textContent = born > 5 ? `Sur ${born} molécules parties : ${out.met} métabolisées par le foie, ${out.ren} éliminées par le rein` : "";
+   requestAnimationFrame(tick);
+  };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setStep(""); setRoute("po");
+  if (reduce) $("[data-cnt]", box).textContent = "Animation désactivée (réglage « réduire les animations » de ton appareil).";
+  requestAnimationFrame(tick);
+ },
+
+ membrane(box){
+  box.innerHTML = `<div class="vizc"><div class="row" style="gap:6px"><button class="btn sm primary" data-m="a">Acide faible · aspirine (pKa 3,5)</button><button class="btn sm" data-m="b">Base faible · morphine (pKa 8)</button></div>
+  <div class="row" style="gap:6px"><button class="btn sm" data-ph="2">Estomac pH 2</button><button class="btn sm" data-ph="6.5">Intestin pH 6,5</button><button class="btn sm" data-ph="7.4">Plasma pH 7,4</button><button class="btn sm ghost" data-re>Recommencer</button></div>
+  <label class="field">pH du milieu <span class="mono" data-o></span><input type="range" min="1" max="9" step="0.1" value="2" data-r></label>
+  <svg class="plot vz" viewBox="0 0 600 240" role="img" aria-label="Passage d'un médicament à travers une membrane selon le pH">
+   <rect x="0" y="0" width="600" height="100" class="lumen"/><text x="10" y="18" class="lbl" style="text-anchor:start" data-lt>Lumière digestive</text>
+   <rect x="0" y="100" width="600" height="34" class="memb"/><text x="590" y="122" class="lbl" style="text-anchor:end">membrane (bicouche lipidique)</text>
+   <rect x="0" y="134" width="600" height="106" class="blood"/><text x="10" y="232" class="lbl" style="text-anchor:start">Sang</text>
+   <g data-p></g></svg>
+  <div class="fb info" data-out></div>
+  <div class="row small" style="gap:14px"><span><i class="dot ok"></i> forme non ionisée (traverse)</span><span><i class="dot ion"></i> forme ionisée (bloquée)</span></div></div>`;
+  const svg = $("svg", box), G = $("[data-p]", svg), NS = "http://www.w3.org/2000/svg";
+  let mode = "a", pH = 2, ps = [], crossed = 0, last = 0;
+  const pKa = () => mode === "a" ? 3.5 : 8;
+  const fNI = () => mode === "a" ? 1 / (1 + Math.pow(10, pH - pKa())) : 1 / (1 + Math.pow(10, pKa() - pH));
+  const reset = () => { ps.forEach(p => p.c.remove()); ps = []; crossed = 0;
+   for (let i = 0; i < 30; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", 6); G.appendChild(c); ps.push({c, x:20 + Math.random() * 560, y:15 + Math.random() * 75, vx:(Math.random() - .5) * 70, vy:(Math.random() - .5) * 70, ni:Math.random() < fNI(), side:0}); }
+   upd(); };
+  const upd = () => { const f = fNI();
+   $("[data-o]", box).textContent = fr(pH, 1); $("[data-r]", box).value = pH;
+   $$("[data-m]", box).forEach(b => b.classList.toggle("primary", b.dataset.m === mode));
+   $$("[data-ph]", box).forEach(b => b.classList.toggle("primary", +b.dataset.ph === pH));
+   const where = pH < 4 ? "l'estomac" : pH < 7.2 ? "l'intestin" : "un milieu basique";
+   $("[data-out]", box).innerHTML = `${mode === "a" ? "Acide faible" : "Base faible"} à pH ${fr(pH, 1)} (pKa ${fr(pKa(), 1)}) : <b>${fr(f * 100, f > .995 || f < .005 ? 2 : 1)} % non ionisé</b>. ${f > .5 ? `Majorité non ionisée : la molécule <b>traverse bien</b> la membrane dans ${where}.` : `Majorité ionisée : la molécule est <b>retenue</b> dans ${where}.`} ${mode === "a" ? "Acide faible : non ionisé en milieu acide." : "Base faible : non ionisée en milieu basique."}${mode === "a" && pH >= 5 && pH < 7.2 ? " <br><b>Mais</b> la surface de l'intestin (200-300 m²) est si grande que la petite fraction non ionisée suffit : c'est là que l'aspirine est surtout absorbée." : ""}`; };
+  $$("[data-m]", box).forEach(b => b.onclick = () => { mode = b.dataset.m; reset(); });
+  $$("[data-ph]", box).forEach(b => b.onclick = () => { pH = +b.dataset.ph; reset(); });
+  $("[data-r]", box).oninput = e => { pH = +e.target.value; upd(); };
+  $("[data-re]", box).onclick = reset;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = now => {
+   if (!box.isConnected) return;
+   const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; const f = fNI();
+   for (const p of ps) {
+    if (p.side === 0 && Math.random() < dt * .8) p.ni = Math.random() < f;
+    if (!reduce) { p.x += p.vx * dt; p.y += p.vy * dt; }
+    if (p.x < 8 || p.x > 592) { p.vx *= -1; p.x = Math.max(8, Math.min(592, p.x)); }
+    if (p.side === 0) {
+     if (p.y < 10) { p.vy = Math.abs(p.vy); }
+     if (p.y > 94) { if (p.ni && p.vy > 0) { p.side = 1; crossed++; } else { p.vy = -Math.abs(p.vy); p.y = 94; } }
+    } else if (p.side === 1) { if (p.y > 140) { p.side = 2; p.vy = Math.abs(p.vy) * .6 + 10; } }
+    else if (p.y > 232 || p.y < 142) { p.vy *= -1; p.y = Math.max(142, Math.min(232, p.y)); }
+    p.c.setAttribute("cx", p.x); p.c.setAttribute("cy", p.y); p.c.setAttribute("class", p.side ? "pa" : p.ni ? "pa" : "pa ion");
+   }
+   requestAnimationFrame(tick);
+  };
+  reset(); requestAnimationFrame(tick);
+ },
+
+ transport(box){
+  box.innerHTML = `<svg class="plot vz" viewBox="0 0 640 230" role="img" aria-label="Les 4 mécanismes de passage membranaire"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+   <rect x="0" y="0" width="640" height="85" class="lumen"/><rect x="0" y="85" width="640" height="40" class="memb"/><rect x="0" y="125" width="640" height="105" class="blood"/>
+   <text x="162" y="18" class="lbl">plus concentré</text><text x="162" y="142" class="lbl">moins concentré</text>
+   <g transform="translate(85,0)"><circle cx="0" cy="40" r="7" class="pa"/><circle cx="-14" cy="60" r="7" class="pa"/><circle cx="12" cy="66" r="7" class="pa"/><path d="M0 50 L0 150" class="arw"/><circle cx="0" cy="160" r="7" class="pa"/><text x="0" y="185">Diffusion passive</text><text x="0" y="199" class="lbl">gradient, sans énergie</text><text x="0" y="212" class="lbl">molécules lipophiles</text></g>
+   <g transform="translate(240,0)"><rect x="-10" y="85" width="20" height="40" class="pore"/><circle cx="0" cy="55" r="4" class="pa h2o"/><circle cx="-10" cy="68" r="4" class="pa h2o"/><path d="M0 62 L0 150" class="arw"/><circle cx="0" cy="158" r="4" class="pa h2o"/><text x="0" y="185">Filtration</text><text x="0" y="199" class="lbl">pores, flux d'eau</text><text x="0" y="212" class="lbl">petites hydrosolubles</text></g>
+   <g transform="translate(395,0)"><rect x="-16" y="80" width="32" height="50" rx="10" class="prot"/><circle cx="0" cy="45" r="7" class="pa ion"/><circle cx="-14" cy="62" r="7" class="pa ion"/><path d="M0 52 L0 150" class="arw"/><circle cx="0" cy="160" r="7" class="pa ion"/><text x="0" y="185">Diffusion facilitée</text><text x="0" y="199" class="lbl">transporteur, gradient</text><text x="0" y="212" class="lbl">sans ATP, saturable</text></g>
+   <g transform="translate(545,0)"><rect x="-16" y="80" width="32" height="50" rx="10" class="prot act"/><circle cx="0" cy="40" r="7" class="pa act"/><circle cx="-14" cy="60" r="7" class="pa act"/><circle cx="12" cy="66" r="7" class="pa act"/><circle cx="0" cy="160" r="7" class="pa act"/><path d="M0 145 L0 50" class="arw act"/><text x="28" y="108" class="lbl" style="text-anchor:start">ATP</text><text x="0" y="185">Transport actif</text><text x="0" y="199" class="lbl">contre le gradient, ATP</text><text x="0" y="212" class="lbl">saturable (fer, a. aminés)</text></g>
+  </svg>`;
+ }
+};
+
+/* ===== ANIMATIONS 2 : marge, distribution, rein, récepteur ===== */
+const NSV = "http://www.w3.org/2000/svg";
+const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NSV, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const RM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+Object.assign(VIZ, {
+ marge(box){
+  box.innerHTML = `<div class="vizc"><div class="row" style="gap:6px"><button class="btn sm primary" data-w="large">Marge large (pénicilline)</button><button class="btn sm" data-w="etroite">Marge étroite (digoxine, lithium)</button></div>
+  <label class="field">Dose <span class="mono" data-od></span><input type="range" min="20" max="200" step="5" value="100" data-d></label>
+  <div class="row" style="gap:6px"><button class="btn sm" data-slow aria-pressed="false">Patient métaboliseur lent (demi-vie × 2)</button></div>
+  <svg class="plot vz" viewBox="0 0 600 270" role="img" aria-label="Concentration plasmatique et marge thérapeutique"></svg>
+  <div class="fb info" data-out></div></div>`;
+  const svg = $("svg", box); let w = "large", dose = 100, slow = false;
+  const draw = () => {
+   const Z = w === "large" ? {cme:15, ct:85} : {cme:35, ct:52};
+   const X0 = 50, X1 = 585, Y0 = 235, Y1 = 15, T = 24, sx = t => X0 + t / T * (X1 - X0), sy = c => Y0 - Math.min(c, 110) / 110 * (Y0 - Y1);
+   const ka = 1.2, ke = Math.LN2 / (slow ? 8 : 4), C = t => dose / 100 * 60 * ka / (ka - ke) * (Math.exp(-ke * t) - Math.exp(-ka * t));
+   svg.innerHTML = "";
+   svgEl("rect", {x:X0, y:sy(110), width:X1 - X0, height:sy(Z.ct) - sy(110), style:"fill:var(--tox-soft)"}, svg);
+   svgEl("rect", {x:X0, y:sy(Z.ct), width:X1 - X0, height:sy(Z.cme) - sy(Z.ct), style:"fill:var(--green-soft)"}, svg);
+   svgEl("line", {class:"ax", x1:X0, y1:Y0, x2:X1, y2:Y0}, svg); svgEl("line", {class:"ax", x1:X0, y1:Y0, x2:X0, y2:Y1}, svg);
+   const lab = (y, t, c) => { const e = svgEl("text", {x:X1 - 6, y, style:`text-anchor:end;fill:${c}`}, svg); e.textContent = t; };
+   lab(sy(Z.ct) - 6, "seuil de toxicité (concentration toxique)", "var(--tox)"); lab(sy(Z.cme) - 6, "seuil d'efficacité (concentration minimale efficace)", "var(--muted)");
+   if (sy(Z.cme) - sy(Z.ct) > 40) lab((sy(Z.ct) + sy(Z.cme)) / 2 + 4, "MARGE THÉRAPEUTIQUE", "var(--green)"); else { const e = svgEl("text", {x:X0 + 8, y:(sy(Z.ct) + sy(Z.cme)) / 2 + 4, style:"text-anchor:start;fill:var(--green);font-weight:600"}, svg); e.textContent = "marge"; }
+   let d = ""; let cmax = 0, tin = 0; for (let i = 0; i <= 240; i++) { const t = i / 10, c = C(t); cmax = Math.max(cmax, c); if (c >= Z.cme && c <= Z.ct) tin += .1; d += (i ? "L" : "M") + sx(t).toFixed(1) + " " + sy(c).toFixed(1); }
+   svgEl("path", {d, style:"fill:none;stroke:var(--ink);stroke-width:2.5"}, svg);
+   const yl = svgEl("text", {x:X0 - 6, y:Y1 + 8, style:"text-anchor:end"}, svg); yl.textContent = "C"; const xl = svgEl("text", {x:X1, y:Y0 + 18, style:"text-anchor:end"}, svg); xl.textContent = "temps (24 h) →";
+   $("[data-od]", box).textContent = dose + " %";
+   $$("[data-w]", box).forEach(b => b.classList.toggle("primary", b.dataset.w === w)); $("[data-slow]", box).classList.toggle("primary", slow);
+   const zone = cmax > Z.ct ? `<b style="color:var(--tox)">dépasse le seuil de toxicité</b> : effets toxiques` : cmax < Z.cme ? `<b>n'atteint pas le seuil d'efficacité</b> : traitement inefficace` : `<b style="color:var(--green)">reste dans la marge thérapeutique</b> : efficace sans toxicité`;
+   $("[data-out]", box).innerHTML = `Le pic de concentration ${zone}. ${w === "large" ? "Marge large : la dose peut varier beaucoup sans danger." : "Marge étroite : une petite erreur de dose, ou un patient qui élimine moins vite, suffit à sortir de la marge. D'où le <b>dosage précis</b> et la <b>surveillance des concentrations sanguines</b>."}`;
+  };
+  $$("[data-w]", box).forEach(b => b.onclick = () => { w = b.dataset.w; draw(); });
+  $("[data-d]", box).oninput = e => { dose = +e.target.value; draw(); };
+  $("[data-slow]", box).onclick = () => { slow = !slow; draw(); };
+  draw();
+ },
+
+ libre(box){
+  box.innerHTML = `<div class="vizc"><div class="row" style="gap:6px"><button class="btn sm primary" data-a="6">Albumine normale</button><button class="btn sm" data-a="2">Peu d'albumine (dénutrition, insuffisance hépatique)</button><button class="btn sm" data-x aria-pressed="false">Ajouter un 2e médicament qui déplace le 1er</button></div>
+  <svg class="plot vz" viewBox="0 0 600 260" role="img" aria-label="Forme libre et forme liée du médicament">
+   <rect x="0" y="0" width="600" height="150" class="blood"/><text x="10" y="16" class="lbl" style="text-anchor:start">Sang (compartiment central)</text>
+   <rect x="0" y="150" width="600" height="10" class="memb"/>
+   <rect x="0" y="160" width="600" height="100" class="lumen"/><text x="10" y="252" class="lbl" style="text-anchor:start">Tissus : site d'action</text>
+   <g data-alb></g><g data-p></g></svg>
+  <div class="row" style="gap:14px;align-items:center"><span class="small">Forme <b>libre</b> dans le sang :</span><div class="meter"><i data-bar></i></div><b class="mono" data-pct></b></div>
+  <div class="fb info" data-out></div>
+  <div class="row small" style="gap:14px"><span><i class="dot ok"></i> médicament libre (actif, diffuse)</span><span><i class="dot alb"></i> albumine</span><span><i class="dot x"></i> 2e médicament</span></div></div>`;
+  const svg = $("svg", box), GA = $("[data-alb]", svg), GP = $("[data-p]", svg);
+  let nA = 6, X = false, alb = [], ps = [], last = 0, hist = [];
+  const build = () => {
+   GA.innerHTML = ""; GP.innerHTML = ""; alb = []; ps = []; hist = [];
+   for (let i = 0; i < nA; i++) { const a = {x:60 + (i % 6) * 95 + (nA < 6 ? 150 : 0), y:50 + (i % 2) * 55, vx:(Math.random() - .5) * 12, sites:[null, null, null]}; a.g = svgEl("circle", {r:22, class:"albu"}, GA); alb.push(a); }
+   const mol = (kind, n) => { for (let i = 0; i < n; i++) ps.push({kind, x:20 + Math.random() * 560, y:20 + Math.random() * 110, vx:(Math.random() - .5) * 80, vy:(Math.random() - .5) * 80, b:null, tis:false, c:svgEl("circle", {r:5, class:kind === "d" ? "pa" : "pa xd"}, GP)}); };
+   mol("d", 20); if (X) mol("x", 14);
+   for (const p of ps) if (Math.random() < .8) bind(p);
+   upd();
+  };
+  const bind = p => { const free = []; alb.forEach(a => a.sites.forEach((s, k) => { if (!s) free.push([a, k]); })); if (!free.length) return false; const [a, k] = free[Math.floor(Math.random() * free.length)]; a.sites[k] = p; p.b = [a, k]; p.tis = false; return true; };
+  const unbind = p => { const [a, k] = p.b; a.sites[k] = null; p.b = null; const ang = k * 2.1; p.x = a.x + Math.cos(ang) * 30; p.y = a.y + Math.sin(ang) * 30; };
+  const upd = () => {
+   $$("[data-a]", box).forEach(b => b.classList.toggle("primary", +b.dataset.a === nA)); $("[data-x]", box).classList.toggle("primary", X);
+   $("[data-out]", box).innerHTML = nA < 6 ? "Moins d'albumine = moins de sites : la <b>forme libre augmente</b>, plus de médicament diffuse dans les tissus et agit. Risque d'<b>intoxication</b> : il faut <b>diminuer la dose</b>." : X ? "Le 2e médicament a plus d'affinité pour l'albumine : il <b>prend les sites</b> et <b>chasse le 1er</b>. Sa forme libre augmente : risque toxique (interaction <b>pharmacocinétique</b> au niveau de la distribution)." : "Situation normale : la plus grande partie est <b>liée</b> à l'albumine (forme de <b>réserve et de transport</b>, inactive). Seule la petite fraction <b>libre</b> traverse vers les tissus et agit. Les deux formes s'échangent en permanence (équilibre réversible).";
+  };
+  $$("[data-a]", box).forEach(b => b.onclick = () => { nA = +b.dataset.a; build(); });
+  $("[data-x]", box).onclick = () => { X = !X; build(); };
+  const tick = now => {
+   if (!box.isConnected) return;
+   const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; const rm = RM();
+   for (const a of alb) { if (!rm) a.x += a.vx * dt; if (a.x < 30 || a.x > 570) a.vx *= -1; a.g.setAttribute("cx", a.x); a.g.setAttribute("cy", a.y); }
+   for (const p of ps) {
+    if (p.b) {
+     const koff = p.kind === "x" ? .08 : X ? .9 : .35;
+     if (Math.random() < koff * dt) unbind(p);
+     else { const [a, k] = p.b, ang = k * 2.1 - 1; p.x = a.x + Math.cos(ang) * 22; p.y = a.y + Math.sin(ang) * 22; }
+    } else {
+     if (!rm) { p.x += p.vx * dt; p.y += p.vy * dt; }
+     if (p.x < 6 || p.x > 594) { p.vx *= -1; p.x = Math.max(6, Math.min(594, p.x)); }
+     if (!p.tis) {
+      if (p.y < 22) p.vy = Math.abs(p.vy);
+      if (p.y > 144) { if (p.kind === "d" && Math.random() < .5) { p.tis = true; p.y = 166; p.vy = Math.abs(p.vy); } else { p.vy = -Math.abs(p.vy); p.y = 144; } }
+      if (Math.random() < (p.kind === "x" ? 2.5 : 1.2) * dt) bind(p);
+     } else {
+      if (p.y > 250) p.vy = -Math.abs(p.vy);
+      if (p.y < 166) { if (Math.random() < .5) { p.tis = false; p.y = 144; p.vy = -Math.abs(p.vy); } else { p.vy = Math.abs(p.vy); p.y = 166; } }
+     }
+    }
+    p.c.setAttribute("cx", p.x); p.c.setAttribute("cy", p.y);
+   }
+   const D = ps.filter(p => p.kind === "d"), fr0 = D.filter(p => !p.b).length / D.length;
+   hist.push(fr0); if (hist.length > 90) hist.shift(); const m = hist.reduce((a, b) => a + b, 0) / hist.length;
+   $("[data-bar]", box).style.width = Math.round(m * 100) + "%"; $("[data-pct]", box).textContent = Math.round(m * 100) + " %";
+   requestAnimationFrame(tick);
+  };
+  build(); requestAnimationFrame(tick);
+ },
+
+ rein(box){
+  box.innerHTML = `<div class="vizc"><div class="row" style="justify-content:space-between;gap:6px"><div class="row" style="gap:6px"><button class="btn sm" data-ph="5">Urine acide (pH 5)</button><button class="btn sm primary" data-ph="6">Urine normale (pH 6)</button><button class="btn sm" data-ph="8">Urine alcalinisée (pH 8)</button></div>
+  <div class="row" style="gap:6px">${[["F","Filtration"],["S","Sécrétion"],["R","Réabsorption"]].map(([k, l]) => `<button class="btn sm" data-s="${k}">${l}</button>`).join("")}<button class="btn sm ghost" data-s="">Tout</button></div></div>
+  <svg class="plot vz" viewBox="0 0 640 300" role="img" aria-label="Les trois processus rénaux">
+   <g class="seg" data-g="F"><path d="M10 50 L120 50 L120 100" class="pipe art"/></g>
+   <path d="M150 130 L610 130 L610 280" class="pipe tub"/>
+   <path d="M120 160 L120 220 L610 220 L630 220" class="pipe cap"/>
+   <g class="seg" data-g="S"><path d="M260 214 L260 136" class="pipe act"/></g>
+   <g class="seg" data-g="R"><path d="M450 136 L450 214" class="pipe reab"/></g>
+   <g class="nodes"><g data-g="F"><circle cx="120" cy="130" r="32" class="glom"/><text x="120" y="127">Glomérule</text><text x="120" y="140" class="lbl">filtration</text></g></g>
+   <text x="15" y="42" class="lbl" style="text-anchor:start">sang (artère)</text><text x="380" y="122" class="lbl">tubule rénal → urine primitive</text><text x="380" y="240" class="lbl">capillaire : retour au sang</text>
+   <text x="268" y="180" class="lbl" style="text-anchor:start" data-g="S">sécrétion (active, ATP)</text><text x="458" y="180" class="lbl" style="text-anchor:start" data-g="R">réabsorption</text>
+   <text x="600" y="296" class="lbl" style="text-anchor:end">URINE</text>
+   <g data-p></g></svg>
+  <div class="fb info" data-cap></div>
+  <div class="row small" style="gap:14px"><span><i class="dot ok"></i> forme libre non ionisée</span><span><i class="dot ion"></i> forme ionisée</span><span><i class="dot alb"></i> liée aux protéines (non filtrée)</span><span class="muted" data-cnt></span></div></div>`;
+  const svg = $("svg", box), G = $("[data-p]", svg);
+  const mk = d => svgEl("path", {d});
+  const P = {art:mk("M10 50 L120 50 L120 100"), filt:mk("M120 100 L120 130 L190 130"), cap1:mk("M120 100 L120 220 L260 220"), cap2:mk("M260 220 L450 220"), cap3:mk("M450 220 L630 220"), tub1:mk("M190 130 L260 130"), tub2:mk("M260 130 L450 130"), tub3:mk("M450 130 L610 130 L610 285"), secr:mk("M260 220 L260 130"), reab:mk("M450 130 L450 220")};
+  const L = {}; for (const k in P) L[k] = P[k].getTotalLength();
+  const pKa = 7.2; let pH = 6, step = "", parts = [], last = 0, cnt = {u:0, b:0};
+  const fNI = () => 1 / (1 + Math.pow(10, pH - pKa));
+  const CAP = {
+   "":"",
+   F:"<b>Filtration glomérulaire</b> : passive, non sélective, ≈ 1/5 du plasma. <b>Seule la forme libre</b> et de faible poids moléculaire passe : les molécules liées aux protéines (bleues) restent dans le sang.",
+   S:"<b>Sécrétion tubulaire</b> : le PA passe activement du sang vers le tubule. Active (<b>ATP</b>), saturable, inhibable par compétition (probénécide).",
+   R:"<b>Réabsorption tubulaire</b> : retour du tubule vers le sang. Passive pour les formes <b>non ionisées</b> (vertes) ; les formes ionisées (rouges) restent dans l'urine."};
+  const setCap = () => { const f = fNI();
+   $("[data-cap]", box).innerHTML = (step ? CAP[step] + "<br>" : "<b>Excrétion urinaire = filtration + sécrétion − réabsorption.</b> ") + `Acide faible (ex. phénobarbital, pKa 7,2) dans une urine à pH ${pH} : <b>${Math.round(f * 100)} % non ionisé</b>. ${pH >= 8 ? "En <b>alcalinisant</b>, le médicament s'ionise, n'est plus réabsorbé : il part dans l'urine. C'est le traitement d'un <b>surdosage</b> (ex. du cours : l'aspirine)." : pH <= 5 ? "Urine acide : l'acide faible reste non ionisé, il est <b>réabsorbé</b> et retourne dans le sang : excrétion ralentie." : "Change le pH de l'urine pour voir la réabsorption changer."}`; };
+  const setStep = s => { step = s; $$("[data-s]", box).forEach(b => b.classList.toggle("primary", b.dataset.s === s && s !== "")); svg.classList.toggle("focus", !!s); $$("[data-g]", svg).forEach(g => g.classList.toggle("on", g.dataset.g === s)); setCap(); };
+  $$("[data-s]", box).forEach(b => b.onclick = () => setStep(b.dataset.s));
+  $$("[data-ph]", box).forEach(b => b.onclick = () => { pH = +b.dataset.ph; cnt = {u:0, b:0}; $$("[data-ph]", box).forEach(x => x.classList.toggle("primary", +x.dataset.ph === pH)); setCap(); });
+  const spawn = () => { const bound = Math.random() < .3; const c = svgEl("circle", {r:bound ? 8 : 5, class:bound ? "pa bnd" : "pa"}, G); parts.push({c, leg:"art", s:0, v:90 + Math.random() * 40, bound}); };
+  const tick = now => {
+   if (!box.isConnected) return;
+   const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+   if (!RM() && Math.random() < dt * 2.5 && parts.length < 40) spawn();
+   for (const p of parts) {
+    p.s += p.v * dt;
+    if (p.s >= L[p.leg]) {
+     const r = Math.random(); p.s = 0;
+     switch (p.leg) {
+      case "art": p.leg = !p.bound && r < .55 ? "filt" : "cap1"; break;
+      case "filt": p.leg = "tub1"; break;
+      case "tub1": p.leg = "tub2"; break;
+      case "secr": p.leg = "tub2"; p.ion = null; break;
+      case "cap1": p.leg = !p.bound && r < .45 ? "secr" : "cap2"; break;
+      case "cap2": p.leg = "cap3"; break;
+      case "tub2": if (p.ion == null) p.ion = Math.random() > fNI(); p.leg = !p.ion && r < .85 ? "reab" : "tub3"; break;
+      case "reab": p.leg = "cap3"; p.ion = false; break;
+      case "tub3": cnt.u++; p.dead = true; break;
+      case "cap3": cnt.b++; p.dead = true; break;
+     }
+     if (p.leg === "tub2" && p.ion == null) p.ion = Math.random() > fNI();
+    }
+    if (!p.dead) { const q = P[p.leg].getPointAtLength(Math.min(p.s, L[p.leg])); p.c.setAttribute("cx", q.x); p.c.setAttribute("cy", q.y); p.c.setAttribute("class", p.bound ? "pa bnd" : p.ion && ["tub2","tub3"].includes(p.leg) ? "pa ion" : "pa"); }
+   }
+   parts = parts.filter(p => { if (p.dead) p.c.remove(); return !p.dead; });
+   const tot = cnt.u + cnt.b; $("[data-cnt]", box).textContent = tot > 4 ? `${cnt.u} dans l'urine, ${cnt.b} retournées au sang` : "";
+   requestAnimationFrame(tick);
+  };
+  setStep(""); requestAnimationFrame(tick);
+ },
+
+ recepteur(box){
+  const LIG = {ent:["Agoniste entier","α = 1",1], par:["Agoniste partiel","α = 0,4",.4], ant:["Antagoniste","α = 0",0], mix:["Agoniste + antagoniste","compétition",null]};
+  box.innerHTML = `<div class="vizc"><div class="row" style="gap:6px">${Object.entries(LIG).map(([k, v]) => `<button class="btn sm ${k === "ent" ? "primary" : ""}" data-l="${k}">${v[0]} <span style="opacity:.7">(${v[1]})</span></button>`).join("")}</div>
+  <label class="field">Concentration du ligand <span class="mono" data-oc></span><input type="range" min="2" max="30" step="1" value="10" data-c></label>
+  <svg class="plot vz" viewBox="0 0 600 230" role="img" aria-label="Liaison des ligands aux récepteurs">
+   <rect x="0" y="0" width="600" height="150" class="lumen" style="opacity:.5"/><text x="10" y="16" class="lbl" style="text-anchor:start">Milieu extracellulaire</text>
+   <rect x="0" y="150" width="600" height="22" class="memb"/><rect x="0" y="172" width="600" height="58" class="blood" style="opacity:.35"/><text x="10" y="222" class="lbl" style="text-anchor:start">Cellule</text>
+   <g data-r></g><g data-p></g></svg>
+  <div class="row" style="gap:14px;align-items:center"><span class="small">Récepteurs occupés</span><div class="meter"><i data-occ style="background:var(--blue)"></i></div><b class="mono" data-po></b></div>
+  <div class="row" style="gap:14px;align-items:center"><span class="small"><b>Réponse (effet)</b></span><div class="meter"><i data-rep></i></div><b class="mono" data-pr></b></div>
+  <div class="fb info" data-out></div>
+  <div class="row small" style="gap:14px"><span><i class="dot ok"></i> agoniste</span><span><i class="dot" style="background:var(--amber)"></i> agoniste partiel</span><span><i class="dot ion"></i> antagoniste</span></div></div>`;
+  const svg = $("svg", box), GR = $("[data-r]", svg), GP = $("[data-p]", svg);
+  const N = 8, R = []; for (let i = 0; i < N; i++) { const x = 45 + i * 73; const g = svgEl("g", {}, GR); svgEl("path", {d:`M${x - 14} 150 L${x - 14} 132 Q${x} 118 ${x + 14} 132 L${x + 14} 150 Z`, class:"rec"}, g); const glow = svgEl("rect", {x:x - 14, y:152, width:28, height:18, rx:4, class:"rglow"}, g); R.push({x, b:null, glow}); }
+  let mode = "ent", conc = 10, ps = [], last = 0, hist = [];
+  const A = k => k === "ent" ? 1 : k === "par" ? .4 : 0;
+  const build = () => { GP.innerHTML = ""; ps = []; R.forEach(r => r.b = null); hist = [];
+   const add = (k, n) => { for (let i = 0; i < n; i++) ps.push({k, x:20 + Math.random() * 560, y:20 + Math.random() * 100, vx:(Math.random() - .5) * 90, vy:(Math.random() - .5) * 90, r:null, c:svgEl("circle", {r:7, class:"pa " + (k === "par" ? "pp" : k === "ant" ? "ion" : "")}, GP)}); };
+   if (mode === "mix") { add("ent", conc); add("ant", conc); } else add(mode, conc);
+   $$("[data-l]", box).forEach(b => b.classList.toggle("primary", b.dataset.l === mode)); $("[data-oc]", box).textContent = conc;
+   const T = {ent:"<b>Agoniste entier (α = 1)</b> : il se fixe et <b>active pleinement</b> le récepteur. Avec assez de ligand, tous les récepteurs sont occupés : <b>effet maximal (Emax = 100 %)</b>.",
+    par:"<b>Agoniste partiel (0 &lt; α &lt; 1)</b> : il se fixe mais n'active le récepteur qu'à moitié. Même avec <b>100 % des récepteurs occupés</b>, la réponse plafonne à ≈ 40 % : il <b>ne peut pas produire l'effet maximal</b>.",
+    ant:"<b>Antagoniste (α = 0)</b> : il se fixe bien (<b>affinité</b>) mais <b>n'active pas</b> le récepteur : récepteurs occupés, <b>réponse nulle</b>. Affinité et activité intrinsèque sont deux propriétés différentes.",
+    mix:"<b>Agoniste + antagoniste</b> : les deux se disputent les mêmes récepteurs (<b>compétition</b>). Chaque récepteur pris par l'antagoniste est perdu pour l'agoniste : la réponse diminue. C'est le principe de la <b>naloxone</b> contre la morphine."};
+   $("[data-out]", box).innerHTML = T[mode]; };
+  $$("[data-l]", box).forEach(b => b.onclick = () => { mode = b.dataset.l; build(); });
+  $("[data-c]", box).oninput = e => { conc = +e.target.value; build(); };
+  const tick = now => {
+   if (!box.isConnected) return;
+   const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; const rm = RM();
+   for (const p of ps) {
+    if (p.r) { if (Math.random() < (p.k === "ant" ? .12 : .25) * dt) { p.r.b = null; p.r = null; p.vy = -60; p.y = 110; } else { p.x = p.r.x; p.y = 112; } }
+    else {
+     if (!rm) { p.x += p.vx * dt; p.y += p.vy * dt; }
+     if (p.x < 8 || p.x > 592) { p.vx *= -1; p.x = Math.max(8, Math.min(592, p.x)); }
+     if (p.y < 22) p.vy = Math.abs(p.vy);
+     if (p.y > 112) { const r = R.find(r => !r.b && Math.abs(r.x - p.x) < 36); if (r) { r.b = p; p.r = r; } else { p.vy = -Math.abs(p.vy); p.y = 112; } }
+    }
+    p.c.setAttribute("cx", p.x); p.c.setAttribute("cy", p.y);
+   }
+   const occ = R.filter(r => r.b).length / N, rep = R.reduce((s, r) => s + (r.b ? A(r.b.k) : 0), 0) / N;
+   R.forEach(r => r.glow.style.opacity = r.b ? .15 + .85 * A(r.b.k) : 0);
+   hist.push([occ, rep]); if (hist.length > 60) hist.shift();
+   const mo = hist.reduce((a, h) => a + h[0], 0) / hist.length, mr = hist.reduce((a, h) => a + h[1], 0) / hist.length;
+   $("[data-occ]", box).style.width = Math.round(mo * 100) + "%"; $("[data-po]", box).textContent = Math.round(mo * 100) + " %";
+   $("[data-rep]", box).style.width = Math.round(mr * 100) + "%"; $("[data-pr]", box).textContent = Math.round(mr * 100) + " %";
+   requestAnimationFrame(tick);
+  };
+  build(); requestAnimationFrame(tick);
+ }
+});
+
 VIEWS.cours = (app, cid) => {
   const c = CH[cid] || CHAPTERS[0], i = CHAPTERS.indexOf(c);
   const prev = CHAPTERS[i - 1], next = CHAPTERS[i + 1];
@@ -2105,6 +2526,7 @@ VIEWS.cours = (app, cid) => {
   const mt = $("#mecaTable", app); if (mt) mt.innerHTML = `<div class="tbl"><table><tr><th>Médicament</th><th>Type</th><th>Mode d'action</th></tr>${MECA.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</table></div>`;
   const applyKinds = () => $$("section[data-k]", app).forEach(s => { s.hidden = !s.dataset.k.split(" ").some(k => ST.kinds.includes(k)); });
   applyKinds();
+  $$("[data-viz]", app).forEach(x => { const v = x.dataset.viz; try { if (v.startsWith("lab:")) LABF[v.slice(4)](x); else if (VIZ[v]) VIZ[v](x); } catch (e) { console.error(e); } });
   $$("[data-kind]", app).forEach(b => b.onclick = () => { const k = b.dataset.kind; ST.kinds = ST.kinds.includes(k) ? ST.kinds.filter(x => x !== k) : [...ST.kinds, k]; if (!ST.kinds.length) ST.kinds = [k]; save(); $$("[data-kind]", app).forEach(x => x.setAttribute("aria-pressed", ST.kinds.includes(x.dataset.kind))); applyKinds(); });
   $$(".ask", app).forEach(a => { const ta = $("textarea", a); ta.oninput = () => { ST.asks[a.dataset.key] = ta.value; save(); }; $("[data-reveal]", a).onclick = () => { $(".ans", a).hidden = false; }; });
   $$("[data-chain]", app).forEach(b => b.onclick = () => { b.closest(".w").querySelector("small").hidden = false; b.remove(); });

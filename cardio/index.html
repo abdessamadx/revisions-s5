@@ -336,7 +336,7 @@ const CHAPTERS = [
  {h:"Les fibres musculaires striées cardiaques", b:`<p>Trois types de muscle : squelettique (<b>rhabdomyocyte</b>), lisse (<b>léiomyocyte</b>), cardiaque (<b>cardiomyocyte</b>).</p>
  <ul><li><b>Noyau central</b> : 1 par cellule.</li><li><b>Sarcomère</b> : unité contractile, donne l'aspect strié.</li>
  <li><b>Traits scalariformes</b> (disques intercalaires) : cohésion mécanique entre cellules.</li>
- <li><b>Jonctions gap</b> (communicantes) : passage d'ions et <b>synchronisation électrique</b> ; laissent passer les molécules &lt; 1 kDa ; un connexon = 6 connexines.</li></ul>
+ <li><b>Jonctions gap</b> (communicantes) : passage d'ions et <b>synchronisation électrique</b> ; laissent passer les molécules jusqu'à 1,5 kDa ; un connexon = 6 connexines.</li></ul>
  <p>Ces structures assurent la cohésion et la transmission de la contraction, une conduction rapide et coordonnée, et une contraction <b>rythmique et involontaire</b>.</p>`},
  {h:"La paroi : 3 tuniques (de l'extérieur vers l'intérieur)", b:`<p><b>1. Péricarde</b> (tunique externe de protection) : membrane séreuse à deux feuillets.</p>
  <ul><li><b>Feuillet externe = pariétal</b> : lâche et souple, laisse le cœur bouger.</li><li><b>Feuillet interne = viscéral = épicarde</b> : au contact direct du cœur.</li>
@@ -392,6 +392,14 @@ const CHAPTERS = [
  {h:"Définitions", b:`<p>La <b>révolution cardiaque</b> est l'ensemble des événements <b>mécaniques et électriques</b> d'un battement complet, du début d'une contraction au début de la suivante. Le sang est reçu dans les oreillettes, transféré aux ventricules, puis éjecté dans les artères.</p>
  <ul><li><b>Systole</b> = phase de <b>contraction</b> ; <b>diastole</b> = phase de <b>relâchement et de remplissage</b>.</li>
  <li>Cycle complet = systole + diastole. Au repos (FC ≈ 75 bpm), un cycle dure ≈ <b>0,8 s</b> : systole auriculaire ≈ 0,1 s, systole ventriculaire ≈ 0,3 s, diastole générale ≈ 0,4 s.</li></ul>`},
+ {h:"Volumes et pressions du cycle : VTD, VTS, VES, PAS, PAD", b:`<table><tr><th>Terme</th><th>Définition</th><th>Valeur (repos)</th></tr>
+ <tr><td><b>VTD</b> (volume télédiastolique)</td><td>Volume de sang dans le ventricule <b>à la fin de la diastole</b>, juste avant la contraction : le volume <b>maximal</b></td><td>≈ 120–130 mL</td></tr>
+ <tr><td><b>Précharge</b></td><td>Degré d'<b>étirement des fibres</b> avant la contraction, représenté par le VTD. Plus elle augmente, plus la force et le VES augmentent (<b>Frank-Starling</b>). Elle augmente avec le <b>retour veineux</b>.</td><td>= VTD</td></tr>
+ <tr><td><b>VTS</b> (volume télésystolique)</td><td>Volume qui <b>reste</b> dans le ventricule <b>à la fin de la systole</b>, après l'éjection : le volume <b>minimal</b></td><td>≈ 50–55 mL</td></tr>
+ <tr><td><b>VES</b> (volume d'éjection systolique)</td><td>Volume éjecté par <b>un</b> ventricule à <b>chaque battement</b> : <b>VES = VTD − VTS</b>. Sert à calculer <b>DC = FC × VES</b> et <b>FE = VES / VTD</b> (normale 55–70 %).</td><td>≈ 70–75 mL</td></tr>
+ <tr><td><b>PAS</b> (pression artérielle systolique)</td><td>Pression <b>maximale</b> dans les artères, atteinte pendant l'<b>éjection</b></td><td>≈ 120 mmHg</td></tr>
+ <tr><td><b>PAD</b> (pression artérielle diastolique)</td><td>Pression <b>minimale</b> dans les artères, à la <b>fin de la diastole</b>, juste avant l'éjection suivante. Elle reste élevée grâce à l'<b>élasticité de l'aorte</b>, qui rend en diastole le sang stocké en systole.</td><td>≈ 80 mmHg</td></tr></table>
+ <div class="note"><b>Repère :</b> VES = VTD − VTS ≈ 130 − 55 = 75 mL ; FE ≈ 58 %.<br><b>Astuce :</b> « télé » veut dire « à la fin » : <b>télé-diastolique</b> = à la fin du remplissage (plein), <b>télé-systolique</b> = à la fin de l'éjection (ce qui reste).</div>`},
  {h:"La systole", b:`<p><b>1. Systole auriculaire</b> : les oreillettes se contractent en premier et complètent le remplissage des ventricules (≈ <b>20 %</b> du volume). Valves AV <b>ouvertes</b>, sigmoïdes <b>fermées</b>.</p>
  <p><b>2. Systole ventriculaire</b>, en deux temps :</p>
  <ul><li><b>Contraction isovolumétrique</b> : les ventricules commencent à se contracter ; <b>fermeture des valves mitrale et tricuspide</b> → <b>1er bruit (B1)</b> ; toutes les valves sont fermées → le volume reste constant, la pression monte.</li>
@@ -409,8 +417,8 @@ const CHAPTERS = [
  <li><b>B2</b> (« TA / PAP ») : <b>fermeture des valves sigmoïdes</b> (aortique, pulmonaire) → fin de la systole, début de la diastole ventriculaire.</li>
  <li>Entendus à l'<b>auscultation</b> cardiaque.</li></ul>`}
  ],
- retenir:["Cycle ≈ 0,8 s à 75 bpm","Systole auriculaire = 20 % du remplissage","Isovolumétrique = toutes les valves fermées","B1 = fermeture AV (début systole) ; B2 = fermeture sigmoïdes (début diastole)","Remplissage ventriculaire surtout passif"],
- pieges:["Les bruits sont dus à la FERMETURE des valves, pas à leur ouverture.","Pendant l'éjection, les valves AV sont fermées (sinon le sang refluerait vers les oreillettes)."]
+ retenir:["Cycle ≈ 0,8 s à 75 bpm","Systole auriculaire = 20 % du remplissage","Isovolumétrique = toutes les valves fermées","B1 = fermeture AV (début systole) ; B2 = fermeture sigmoïdes (début diastole)","Remplissage ventriculaire surtout passif","VES = VTD − VTS ; FE = VES / VTD ; PAS ≈ 120 (max, éjection), PAD ≈ 80 (min, fin de diastole)"],
+ pieges:["Les bruits sont dus à la FERMETURE des valves, pas à leur ouverture.","Pendant l'éjection, les valves AV sont fermées (sinon le sang refluerait vers les oreillettes).","Le VTS n'est pas nul : le ventricule ne se vide jamais complètement."]
 },
 { id:"electro", n:5, t:"Tissu nodal, propriétés électriques et ECG", s:"Automatisme, conduction, périodes réfractaires, ECG",
  sections:[
@@ -596,16 +604,27 @@ const CHAPTERS = [
  <ol><li><b>Autorégulation</b> : entre <b>70 et 140 mmHg</b> de pression de perfusion, le Qco reste stable (pression ↑ → vasoconstriction ; pression ↓ → vasodilatation).</li>
  <li><b>Régulation myogénique</b> : étirement de la paroi (PA ↑) → contraction réflexe du muscle lisse → vasoconstriction ; ↓ pression → relâchement → vasodilatation ; protection rapide.</li>
  <li><b>Régulation nerveuse</b> (rôle secondaire) : récepteurs <b>α</b> → vasoconstriction ; <b>β</b> → vasodilatation ; parasympathique (ACh) → vasodilatation modeste, indirecte, via le <b>NO</b> (monoxyde d'azote).</li>
- <li><b>Régulation métabolique (principale)</b> : <b>hypoxie</b> → vasodilatation ; <b>adénosine</b> (issue de l'hydrolyse de l'ATP) → puissant vasodilatateur ; aussi ↑ CO₂, H⁺ (acidose), K⁺ extracellulaire. À l'effort : ↑ MVO₂ → ↑ adénosine et métabolites → vasodilatation massive → Qco × 4–5.</li></ol>`}
+ <li><b>Régulation métabolique (principale)</b> : <b>hypoxie</b> → vasodilatation ; <b>adénosine</b> (issue de l'hydrolyse de l'ATP) → puissant vasodilatateur ; aussi ↑ CO₂, H⁺ (acidose), K⁺ extracellulaire. À l'effort : ↑ MVO₂ → ↑ adénosine et métabolites → vasodilatation massive → Qco × 4–5.</li></ol>`},
+ {h:"Ischémie ou infarctus : quelle différence ?", b:`<p>Le cœur extrait déjà 70–80 % de l'O₂ au repos : il dépend <b>strictement</b> du Qco. Quand l'apport ne suit plus les besoins, on parle d'abord d'<b>ischémie</b> ; si elle dure, elle aboutit à l'<b>infarctus</b>.</p>
+ <table><tr><th></th><th>Ischémie myocardique</th><th>Infarctus du myocarde</th></tr>
+ <tr><td><b>Définition</b></td><td><b>Déséquilibre</b> entre l'apport d'O₂ (Qco) et les besoins (MVO₂) : le myocarde manque d'O₂</td><td><b>Nécrose</b> (mort cellulaire) d'une zone du myocarde, conséquence d'une ischémie <b>prolongée</b></td></tr>
+ <tr><td><b>Cause typique</b></td><td><b>Sténose</b> coronaire (athérosclérose) : le débit suffit au repos mais pas quand la MVO₂ ↑ (effort, tachycardie)</td><td><b>Occlusion</b> complète d'une coronaire (thrombose sur une plaque d'athérome) : plus aucun débit dans le territoire</td></tr>
+ <tr><td><b>Réversibilité</b></td><td><b>Réversible</b> : les cellules souffrent mais vivent ; tout rentre dans l'ordre si l'apport est rétabli</td><td><b>Irréversible</b> : les cardiomyocytes morts ne se régénèrent pas, remplacés par une cicatrice fibreuse (non contractile)</td></tr>
+ <tr><td><b>Douleur</b></td><td><b>Angor</b> (angine de poitrine) : à l'effort, brève, <b>cède au repos</b> (ou à la trinitrine)</td><td>Douleur intense, prolongée, <b>ne cède pas au repos</b></td></tr>
+ <tr><td><b>ECG</b></td><td>Modifications du <b>segment ST</b> et de l'onde T (sous-décalage le plus souvent), transitoires</td><td><b>Sus-décalage du ST</b> dans le territoire touché (ischémie aiguë transmurale), puis onde Q de nécrose</td></tr>
+ <tr><td><b>Conséquence</b></td><td>Baisse transitoire de la contractilité de la zone</td><td>Perte définitive de myocarde → ↓ contractilité, ↓ VES et FE, risque d'insuffisance cardiaque et de troubles du rythme</td></tr></table>
+ <div class="note"><b>Enchaînement à retenir :</b> athérosclérose → sténose → <b>ischémie</b> d'effort (angor) → rupture de plaque + thrombose → occlusion → ischémie prolongée → <b>nécrose = infarctus</b>. Toute nécrose vient d'une ischémie, mais toute ischémie n'aboutit pas à une nécrose.</div>
+ <p><b>Phrase type d'examen :</b> « L'ischémie est un apport en O₂ insuffisant par rapport aux besoins du myocarde, réversible si le flux est rétabli ; l'infarctus est la nécrose irréversible d'un territoire myocardique due à une ischémie prolongée, le plus souvent par occlusion coronaire. »</p>
+ <p class="small muted">Complément (hors diapositives) : la nécrose s'installe après environ 20 à 30 min d'occlusion ; elle libère dans le sang des marqueurs (troponines) qui confirment l'infarctus. Ton cours cite ischémie, angor et infarctus comme conséquences de la dépendance stricte du cœur au Qco.</p>`}
  ],
  retenir:["Qco ≈ 250 mL/min ≈ 5 % du DC ≈ 83 mL/min/100 g","Extraction d'O₂ 70–80 % au repos → seule adaptation = ↑ Qco","Coronaire gauche = diastolique ; 70 % du Qco en diastole ; tachycardie ↓ perfusion","PPC = PAD − PTDVG ; Fick MVO₂ = Qc × DAV","Régulation principale = métabolique (adénosine) ; autorégulation 70–140 mmHg"],
- pieges:["Le cœur ne peut pas compenser par l'extraction : elle est déjà quasi maximale au repos.","La tachycardie est doublement défavorable : ↑ MVO₂ et ↓ temps de perfusion diastolique."]
+ pieges:["Le cœur ne peut pas compenser par l'extraction : elle est déjà quasi maximale au repos.","La tachycardie est doublement défavorable : ↑ MVO₂ et ↓ temps de perfusion diastolique.","Ischémie ≠ infarctus : l'ischémie est réversible (manque d'O₂), l'infarctus est une nécrose irréversible (ischémie prolongée)."]
 }
 ];
 
 const KEYNUMS = [
  ["Masse du cœur","≈ 300 g (H) · 250 g (F)"],["Position","2/3 à gauche, médiastin inférieur"],["Cycle cardiaque","≈ 0,8 s à 75 bpm"],["Phases","SA 0,1 s · SV 0,3 s · diastole 0,4 s"],
- ["Systole auriculaire","≈ 20 % du remplissage"],["Capillaires","5 – 10 µm"],["Volume dans les veines","≈ 70 %"],["Jonctions gap","molécules < 1 kDa ; 6 connexines"],
+ ["Systole auriculaire","≈ 20 % du remplissage"],["Capillaires","5 – 10 µm"],["Volume dans les veines","≈ 70 %"],["Jonctions gap","molécules jusqu'à 1,5 kDa ; 6 connexines"],
  ["Repos non nodal","≈ −90 mV"],["Durée PA ventriculaire","≈ 300 ms"],["Rythme nodal","70 – 100 bpm"],["Fraction d'éjection","55 – 70 %"],
  ["DC repos","70 × 70 mL ≈ 5 L/min"],["DC effort","160 × 120 mL ≈ 19 L/min"],["PAS / PAD / PAM","120 / 80 / ≈ 93 mmHg"],["RPT","≈ 20 mmHg·min/L"],
  ["Poiseuille","R ∝ 1/r⁴ (r ÷ 2 → R × 16)"],["Sympathique","T1–T5, NA, β1"],["Parasympathique","nerf X, ACh, M2"],["Sportif","FC ≈ 50 bpm (tonus vagal)"],
@@ -616,6 +635,7 @@ const KEYNUMS = [
 /* ===== BANQUE DE QCM : CARDIOVASCULAIRE =====
  l: 1 connaissance · 2 compréhension · 3 classement ; a: indices justes */
 const QCM = [
+{id:"co_isch",c:"coro",l:2,q:"Concernant l'ischémie et l'infarctus du myocarde :",o:["L'ischémie est un déséquilibre entre l'apport et les besoins en O₂ du myocarde","L'ischémie est toujours irréversible","L'infarctus correspond à une nécrose d'une zone du myocarde","L'infarctus résulte d'une ischémie prolongée, le plus souvent par occlusion coronaire","La douleur de l'angor cède au repos"],a:[0,2,3,4],e:"L'ischémie est réversible si le flux est rétabli ; prolongée, elle aboutit à la nécrose (infarctus), irréversible. L'angor d'effort cède au repos."},
 /* 1. CIRCULATION */
 {id:"g1",c:"circ",l:1,q:"Le système cardiovasculaire a été décrit comme un circuit fermé par :",o:["William Harvey","Claude Bernard","Galien","Starling"],a:[0],e:"William Harvey, physiologiste anglais, XVIIᵉ siècle."},
 {id:"g2",c:"circ",l:1,q:"La circulation pulmonaire :",o:["Est à basse pression","Commence dans le ventricule droit","Se termine dans l'oreillette gauche","Commence dans le ventricule gauche"],a:[0,1,2],e:"VD → artère pulmonaire → poumons → veines pulmonaires → OG."},
@@ -770,13 +790,14 @@ const QCM = [
 
 /* ===== FLASHCARDS ===== */
 const CARDS = [
+{c:"coro",k:"def",f:"Ischémie vs infarctus",b:"Ischémie : apport d'O₂ insuffisant par rapport aux besoins du myocarde (sténose), réversible, angor qui cède au repos. Infarctus : nécrose irréversible d'une zone du myocarde due à une ischémie prolongée (occlusion coronaire), douleur qui ne cède pas, sus-décalage du ST."},
 {c:"circ",k:"def",f:"Double circulation",b:"Deux circuits qui partent du cœur et y reviennent : pulmonaire (VD → poumons → OG, basse pression) et systémique (VG → organes → OD, haute pression)."},
 {c:"circ",k:"def",f:"Fonction endocrine du cœur",b:"Sécrétion d'ANP (oreillettes) et de BNP (ventricules) quand les parois sont étirées : natriurèse, diurèse, vasodilatation → ↓ volume et PA."},
 {c:"circ",k:"pq",f:"Pourquoi la circulation pulmonaire est-elle à basse pression ?",b:"Elle n'irrigue que les poumons, tout proches, et doit éviter de faire sortir du liquide dans les alvéoles ; la systémique doit irriguer tout le corps, d'où une haute pression."},
 {c:"coeur",k:"def",f:"Valves auriculo-ventriculaires",b:"Tricuspide (OD/VD, 3 cuspides) et mitrale ou bicuspide (OG/VG, 2 cuspides) : le sang passe des oreillettes aux ventricules, pas l'inverse."},
 {c:"coeur",k:"def",f:"Valves sigmoïdes",b:"Pulmonaire (VD/tronc pulmonaire) et aortique (VG/aorte) : le sang passe des ventricules aux artères, pas l'inverse."},
 {c:"coeur",k:"def",f:"Disques intercalaires (traits scalariformes)",b:"Jonctions entre cardiomyocytes : cohésion mécanique (desmosomes) et couplage électrique (jonctions gap)."},
-{c:"coeur",k:"def",f:"Jonctions gap",b:"Canaux (connexons = 6 connexines) qui laissent passer ions et molécules < 1 kDa : synchronisation électrique des cardiomyocytes."},
+{c:"coeur",k:"def",f:"Jonctions gap",b:"Canaux (connexons = 6 connexines) qui laissent passer ions et molécules jusqu'à 1,5 kDa : synchronisation électrique des cardiomyocytes."},
 {c:"coeur",k:"def",f:"Épicarde",b:"Feuillet viscéral du péricarde séreux, au contact direct du myocarde."},
 {c:"coeur",k:"def",f:"Liquide péricardique",b:"Liquide de la cavité péricardique : réduit les frottements, amortit les chocs, maintient le cœur dans le médiastin."},
 {c:"coeur",k:"pq",f:"Pourquoi les valves cardiaques n'ont-elles pas besoin de muscle ?",b:"Elles s'ouvrent et se ferment passivement selon la différence de pression entre amont et aval, comme des clapets automatiques."},
